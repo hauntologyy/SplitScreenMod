@@ -1,113 +1,148 @@
 using BmSDK;
 using BmSDK.BmGame;
-using BmSDK.Engine;
 
 namespace Etkramer.SplitScreen.World;
 
-// Door interactions assume there is only one player. Without these redirects,
-// when P2 uses a door the engine plays the open-door animation on P1 (because
-// the door's internals call WorldInfo.Game.GetPC() which always returns P1). The door
-// also picks which way to send the player from P1's side of it, so with P1 already
-// through, P2 was sent back into the room they were in. RLevelTransitionDoor (e.g.
-// building entrances) takes every player through together based on P1, so an extra
-// player opening one just makes P1 open it.
+// Doors for every character (2026-12-13; user: P2 couldn't open certain doors inside an interior, the Cargo Ship).
+// Doors that change area (RLevelTransitionDoorBase) carry one flag per character (bUsableByBatman, bUsableByNinjaBruce,
+// bUsableByDeathStroke, ...) and the game asks IsDoorUsableBy(pawn) before offering or opening them. Story doors are
+// made for Batman, so an extra player picked as another character (Ninja Bruce, Deathstroke...) is refused.
+// Fix: when the game says no to an extra player (P2-P4) and the door is usable by Batman, the answer becomes yes.
+// Locked doors stay locked: they're refused elsewhere (DoorLocked / IsActive), not by this check.
+// Option door_any_character = true. Logged as "Doors:" once per door and player.
+// Not confirmed in game yet that this is the check that refused P2 (the dev 'doors' debug command lists it).
 [Script]
-public class SplitScreenDoors : Script
+public sealed class SplitScreenDoors : Script
 {
-    private static readonly Dictionary<
-        RLevelTransitionDoorBase,
-        RPlayerController
-    > InteractingByDoor = [];
+    private static readonly HashSet<(nint, int)> s_logged = new();
 
-    [Redirect(
-        typeof(RLevelTransitionDoorBase),
-        nameof(RLevelTransitionDoorBase.Interact),
-        AllowSubtypes = true
-    )]
-    private static void InteractRedirect(RLevelTransitionDoorBase self, RPlayerController PC)
+    private static bool Enabled()
     {
-        var engine = Game.GetEngine();
-        if (self is BmSDK.BmScript.RLevelTransitionDoor && engine.GamePlayers[0]?.Actor is RPlayerController { Pawn: not null } p1)
-        {
-            PC = p1;
-        }
-
-        InteractingByDoor[self] = PC;
-
-        var pcIndex = FindPlayerIndex(engine, PC);
-        var saved = engine.GamePlayers[0];
-        if (pcIndex > 0)
-        {
-            engine.GamePlayers[0] = engine.GamePlayers[pcIndex];
-            engine.GamePlayers[pcIndex] = saved;
-        }
-
         try
         {
-            self.Interact(PC);
-        }
-        finally
-        {
-            if (pcIndex > 0)
+            var o = SplitScreen.Instance?.Options;
+            if (o != null && o.TryGetValue("door_any_character", out var v))
             {
-                engine.GamePlayers[pcIndex] = engine.GamePlayers[0];
-                engine.GamePlayers[0] = saved;
+                return Convert.ToBoolean(v);
             }
-
-            InteractingByDoor.Remove(self);
         }
+        catch
+        {
+            // default
+        }
+        return true;
     }
 
-    [Redirect(
-        typeof(RLevelTransitionDoorBase),
-        nameof(RLevelTransitionDoorBase.TriggerPlayerAnim),
-        AllowSubtypes = true
-    )]
-    private static void TriggerPlayerAnimRedirect(
-        RLevelTransitionDoorBase self,
-        RSpecialMoveConfig SpecialMove,
-        RPawnPlayer.EnvironmentAnimationDirection AnimDir,
-        SkeletalMeshComponent SyncSkelMeshComp,
-        FName SyncSkelMeshAnim
-    )
+    private static int PlayerIndex(RPawnPlayer? pawn)
     {
-        if (!InteractingByDoor.TryGetValue(self, out var pc) || pc == null)
+        if (pawn == null)
         {
-            self.TriggerPlayerAnim(SpecialMove, AnimDir, SyncSkelMeshComp, SyncSkelMeshAnim);
-            return;
+            return -1;
         }
-
-        var engine = Game.GetEngine();
-        var pcIndex = FindPlayerIndex(engine, pc);
-        if (pcIndex <= 0)
+        var e = Game.GetEngine();
+        for (var i = 0; i < e.GamePlayers.Count; i++)
         {
-            self.TriggerPlayerAnim(SpecialMove, AnimDir, SyncSkelMeshComp, SyncSkelMeshAnim);
-            return;
-        }
-
-        var saved = engine.GamePlayers[0];
-        engine.GamePlayers[0] = engine.GamePlayers[pcIndex];
-        engine.GamePlayers[pcIndex] = saved;
-        try
-        {
-            self.TriggerPlayerAnim(SpecialMove, AnimDir, SyncSkelMeshComp, SyncSkelMeshAnim);
-        }
-        finally
-        {
-            engine.GamePlayers[pcIndex] = engine.GamePlayers[0];
-            engine.GamePlayers[0] = saved;
-        }
-    }
-
-    private static int FindPlayerIndex(GameEngine engine, RPlayerController pc)
-    {
-        for (var i = 0; i < engine.GamePlayers.Count; i++)
-        {
-            if (ReferenceEquals(engine.GamePlayers[i]?.Actor, pc))
+            if (ReferenceEquals(e.GamePlayers[i]?.Actor?.Pawn, pawn))
             {
                 return i;
             }
         }
         return -1;
+    }
+
+    [Redirect(typeof(RLevelTransitionDoorBase), nameof(RLevelTransitionDoorBase.IsDoorUsableBy), IncludeOverrides = true)]
+    private static bool IsDoorUsableBy(RLevelTransitionDoorBase self, RPawnPlayer pawn)
+    {
+        var usable = self.IsDoorUsableBy(pawn);
+        if (usable || !Enabled())
+        {
+            return usable;
+        }
+        try
+        {
+            var i = PlayerIndex(pawn);
+            if (i < 1 || !self.bUsableByBatman)
+            {
+                return usable;
+            }
+            if (s_logged.Add((self.Ptr, i)))
+            {
+                ModLog.Write($"Doors: {self.Name} is made for Batman and refused P{i + 1} ({pawn.Class.Name}): let them use it");
+            }
+            return true;
+        }
+        catch (Exception e)
+        {
+            ModLog.Write($"Doors: check failed: {e.GetType().Name}: {e.Message}");
+            return usable;
+        }
+    }
+
+    // Items for every character (2026-12-17; user: make items directly interactable for other players). Bytecode read
+    // in game: every interactable item (RInteractableItem: wall panels, switches, vents, grates, posters...) asks
+    // IsUsableBy(PC) from IsActive, which matches PC.CombatPawn.CharacterName against the same per-character flags as
+    // doors (bUsableByBatman, ...). The rest of the item's use already runs on the player who pressed it (UsedBy(PC.Pawn),
+    // the use move on PC.Pawn), so only this check kept P2-P4 out when they aren't Batman. Same rule as doors: an item
+    // Batman may use is usable by P2-P4 whatever character they are. Option item_any_character = true. Logged "Items:".
+    private static bool ItemsEnabled()
+    {
+        try
+        {
+            var o = SplitScreen.Instance?.Options;
+            if (o != null && o.TryGetValue("item_any_character", out var v))
+            {
+                return Convert.ToBoolean(v);
+            }
+        }
+        catch
+        {
+            // default
+        }
+        return true;
+    }
+
+    private static int PcIndex(RPlayerController? pc)
+    {
+        if (pc == null)
+        {
+            return -1;
+        }
+        var e = Game.GetEngine();
+        for (var i = 0; i < e.GamePlayers.Count; i++)
+        {
+            if (ReferenceEquals(e.GamePlayers[i]?.Actor, pc))
+            {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    [Redirect(typeof(RInteractableItem), nameof(RInteractableItem.IsUsableBy), IncludeOverrides = true)]
+    private static bool IsItemUsableBy(RInteractableItem self, RPlayerController pc)
+    {
+        var usable = self.IsUsableBy(pc);
+        if (usable || !ItemsEnabled())
+        {
+            return usable;
+        }
+        try
+        {
+            var i = PcIndex(pc);
+            if (i < 1 || !self.bUsableByBatman)
+            {
+                return usable;
+            }
+            if (s_logged.Add((self.Ptr, i)))
+            {
+                ModLog.Write($"Items: {self.Name} ({self.Class.Name}) is made for Batman and refused P{i + 1} ({pc.Pawn?.Class.Name}): let them use it");
+            }
+            return true;
+        }
+        catch (Exception e)
+        {
+            ModLog.Write($"Items: check failed: {e.GetType().Name}: {e.Message}");
+            return usable;
+        }
     }
 }

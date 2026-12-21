@@ -1,0 +1,9 @@
+﻿# Private test repo: everything dev is kept (scripts, backups, probes, layouts, mod.toml copies).
+# Only fast-changing runtime output is left out.
+Logs/
+Debug/cmd.txt
+Debug/out.txt
+
+# build output
+bin/
+obj/

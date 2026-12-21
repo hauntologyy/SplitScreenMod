@@ -1,0 +1,16 @@
+# <piece> <player> <x> <y> <scale>  (written by the in-game HUD keys; delete to go back to the game's spots)
+health 1 -745 -31 1.4999995
+combo 1 0 0 1
+levelup 1 -1205 -7 1.1499999
+compass 1 -6 -76 1.7999992
+room 1 0 0 1
+health 2 -68 602 1.1999998
+combo 2 0 0 1
+levelup 2 -546 690 1.0999999
+compass 2 -506 -26 0.6499999
+health 3 -108 0 1
+combo 3 0 0 1
+levelup 3 -18 1 1
+compass 3 0 0 1
+room 2 0 0 1
+room 3 0 0 1

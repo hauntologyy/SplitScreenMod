@@ -1,0 +1,16 @@
+# <piece> <player> <x> <y> <scale>  (written by the in-game HUD keys; delete to go back to the game's spots)
+boss 1 -84 -200 1.5999994
+boss 2 170 0 1
+health 1 -29 -142 1.2999997
+health 2 -253 0 1
+combo 1 46 -77 1.3499997
+combo 2 -252 -6 1
+levelup 1 -378 -195 1
+levelup 2 412 0 1
+compass 1 0 -223 0.8999999
+compass 2 2 0 1
+room 1 0 -187 1.1999998
+wheel 1 17 271 1.0999999
+wheel 2 704 264 1.0999999
+gadgetname 1 0 1 1
+gadgetname 2 -169 0 1

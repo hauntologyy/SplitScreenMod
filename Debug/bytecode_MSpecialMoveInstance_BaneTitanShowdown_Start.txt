@@ -1,0 +1,452 @@
+===== MSpecialMoveInstance_BaneTitanShowdown_Start.TriggerSpecialMove flags=131074 iNative=0
+BmScript.MSpecialMoveInstance_BaneTitanShowdown_Start.TriggerSpecialMove: 118 bytes (script array at +0x44)
+  @001 op=01 StructProperty:TargetPosition
+  @006 op=35 StructProperty:Location
+  @00A op=31 ScriptStruct:EnvironmentSpecialMoveLocator
+  @011 op=00 StructProperty:MoveLocation
+  @017 op=01 StructProperty:TargetRotation
+  @01E op=35 StructProperty:Normal
+  @022 op=31 ScriptStruct:EnvironmentSpecialMoveLocator
+  @029 op=00 StructProperty:MoveLocation
+  @02E op=1C Function:TriggerSpecialMove
+  @033 op=00 StructProperty:MoveLocation
+  @03A op=01 ObjectProperty:BanePawn
+  @03F op=2E Class:MPawnBossBaneTitan
+  @045 op=01 ObjectProperty:PlayerController
+  @04B op=00 ObjectProperty:CurrentBossPawn
+  @051 op=01 ObjectProperty:CurrentBossPawn
+  @057 op=01 ObjectProperty:MyConfig
+  @05C op=2E Class:MSpecialMoveConfig_BaneTitanShowdown_Start
+  @061 op=01 ObjectProperty:Config
+  raw:
+  0000: 0F 01 A0 F5 CE 45 35 80 16 F3 31 80 5C F7 31 00 
+  0010: 00 00 C0 F3 CE 45 0F 01 00 F6 CE 45 38 50 35 20 
+  0020: 16 F3 31 80 5C F7 31 00 00 00 C0 F3 CE 45 1C 00 
+  0030: 6E 51 32 00 C0 F3 CE 45 16 0F 01 20 F4 CE 45 2E 
+  0040: 00 1C FF 42 50 01 80 AF 32 32 05 00 00 87 DD 31 
+  0050: 00 01 00 87 DD 31 0F 01 80 F4 CE 45 2E 00 07 FF 
+  0060: 42 01 60 B7 B5 13 71 21 7E A4 01 00 00 00 00 00 
+  0070: 4A 4A 4A 16 04 0B 
+
+===== MSpecialMoveInstance_BaneTitanShowdown_Start.TriggerShowdownThrow flags=131074 iNative=0
+BmScript.MSpecialMoveInstance_BaneTitanShowdown_Start.TriggerShowdownThrow: 1459 bytes (script array at +0x44)
+  @002 op=01 BoolProperty:IntroIsOver
+  @009 op=01 FloatProperty:IntroTimeout
+  @00F op=01 ObjectProperty:MyConfig
+  @015 op=00 FloatProperty:IntroFailedSafeTimeout
+  @01B op=01 FloatProperty:IntroFailedSafeTimeout
+  @021 op=01 ObjectProperty:Player
+  @02D op=1C Function:BeginChangePose
+  @034 op=35 NameProperty:MovementStance
+  @038 op=31 ScriptStruct:PoseDescription
+  @040 op=01 ObjectProperty:Player
+  @046 op=00 StructProperty:Pose
+  @04C op=01 StructProperty:Pose
+  @05B op=35 NameProperty:WeaponStance
+  @05F op=31 ScriptStruct:PoseDescription
+  @067 op=01 ObjectProperty:Player
+  @06D op=00 StructProperty:Pose
+  @073 op=01 StructProperty:Pose
+  @082 op=35 StructProperty:CustomTransition
+  @086 op=31 ScriptStruct:PoseDescription
+  @08E op=01 ObjectProperty:Player
+  @094 op=00 StructProperty:Pose
+  @09A op=01 StructProperty:Pose
+  @0A0 op=01 ObjectProperty:Player
+  @0A6 op=00 StructProperty:ReturnValue
+  @0AC op=1C Function:GetFullBodyAnim
+  @0B2 op=01 ObjectProperty:MyConfig
+  @0B8 op=00 NameProperty:FakeDeath_Out
+  @0BE op=01 NameProperty:FakeDeath_Out
+  @0C4 op=01 ObjectProperty:MyConfig
+  @0CA op=00 ObjectProperty:ShowdownPlayerAnimSet
+  @0D0 op=01 ObjectProperty:ShowdownPlayerAnimSet
+  @0DA op=35 StructProperty:CustomIdle
+  @0DE op=31 ScriptStruct:PoseDescription
+  @0E6 op=01 ObjectProperty:Player
+  @0EC op=00 StructProperty:Pose
+  @0F2 op=01 StructProperty:Pose
+  @0F7 op=35 StructProperty:Config
+  @0FB op=31 ScriptStruct:CustomIdleConfig
+  @103 op=01 ObjectProperty:Player
+  @109 op=00 StructProperty:ReturnValue
+  @10F op=1C Function:GetFullBodyIdle
+  @115 op=01 ObjectProperty:MyConfig
+  @11B op=00 NameProperty:FinalThrow
+  @121 op=01 NameProperty:FinalThrow
+  @127 op=01 ObjectProperty:MyConfig
+  @12D op=00 ObjectProperty:ShowdownPlayerAnimSet
+  @133 op=01 ObjectProperty:ShowdownPlayerAnimSet
+  @13E op=35 BoolProperty:Mirrored
+  @142 op=31 ScriptStruct:PoseDescription
+  @14A op=01 ObjectProperty:Player
+  @150 op=00 StructProperty:Pose
+  @156 op=01 StructProperty:Pose
+  @15D op=35 ByteProperty:TransitionType
+  @161 op=31 ScriptStruct:PoseDescription
+  @169 op=01 ObjectProperty:Player
+  @16F op=00 StructProperty:Pose
+  @175 op=01 StructProperty:Pose
+  @17D op=35 StructProperty:TransitionTargetPosition
+  @181 op=31 ScriptStruct:PoseDescription
+  @189 op=01 ObjectProperty:Player
+  @18F op=00 StructProperty:Pose
+  @195 op=01 StructProperty:Pose
+  @19A op=01 StructProperty:TargetPosition
+  @1A0 op=35 StructProperty:TransitionTargetRotation
+  @1A4 op=31 ScriptStruct:PoseDescription
+  @1AC op=01 ObjectProperty:Player
+  @1B2 op=00 StructProperty:Pose
+  @1B8 op=01 StructProperty:Pose
+  @1BD op=01 StructProperty:TargetRotation
+  @1C3 op=01 StructProperty:PlayerTransition
+  @1C9 op=01 ObjectProperty:Player
+  @1CF op=00 StructProperty:ReturnValue
+  @1D5 op=1C Function:EndChangePose
+  @1DC op=01 ObjectProperty:BanePawn
+  @1E8 op=1C Function:BeginChangePose
+  @1EF op=35 NameProperty:MovementStance
+  @1F3 op=31 ScriptStruct:PoseDescription
+  @1FB op=01 ObjectProperty:BanePawn
+  @201 op=00 StructProperty:Pose
+  @207 op=01 StructProperty:Pose
+  @216 op=35 NameProperty:WeaponStance
+  @21A op=31 ScriptStruct:PoseDescription
+  @222 op=01 ObjectProperty:BanePawn
+  @228 op=00 StructProperty:Pose
+  @22E op=01 StructProperty:Pose
+  @23D op=35 StructProperty:CustomTransition
+  @241 op=31 ScriptStruct:PoseDescription
+  @249 op=01 ObjectProperty:BanePawn
+  @24F op=00 StructProperty:Pose
+  @255 op=01 StructProperty:Pose
+  @25B op=01 ObjectProperty:BanePawn
+  @261 op=00 StructProperty:ReturnValue
+  @267 op=1C Function:GetFullBodyAnim
+  @26D op=01 ObjectProperty:MyConfig
+  @273 op=00 NameProperty:FakeDeath_Out
+  @279 op=01 NameProperty:FakeDeath_Out
+  @27F op=01 ObjectProperty:MyConfig
+  @285 op=00 ObjectProperty:ShowdownBossAnimSet
+  @28B op=01 ObjectProperty:ShowdownBossAnimSet
+  @295 op=35 StructProperty:CustomIdle
+  @299 op=31 ScriptStruct:PoseDescription
+  @2A1 op=01 ObjectProperty:BanePawn
+  @2A7 op=00 StructProperty:Pose
+  @2AD op=01 StructProperty:Pose
+  @2B3 op=01 ObjectProperty:BanePawn
+  @2B9 op=00 StructProperty:ReturnValue
+  @2BF op=1C Function:GetFullBodyAnim
+  @2C5 op=01 ObjectProperty:MyConfig
+  @2CB op=00 NameProperty:FinalThrow
+  @2D1 op=01 NameProperty:FinalThrow
+  @2D7 op=01 ObjectProperty:MyConfig
+  @2DD op=00 ObjectProperty:ShowdownBossAnimSet
+  @2E3 op=01 ObjectProperty:ShowdownBossAnimSet
+  @2EE op=35 BoolProperty:Mirrored
+  @2F2 op=31 ScriptStruct:PoseDescription
+  @2FA op=01 ObjectProperty:BanePawn
+  @300 op=00 StructProperty:Pose
+  @306 op=01 StructProperty:Pose
+  @30D op=35 ByteProperty:TransitionType
+  @311 op=31 ScriptStruct:PoseDescription
+  @319 op=01 ObjectProperty:BanePawn
+  @31F op=00 StructProperty:Pose
+  @325 op=01 StructProperty:Pose
+  @32D op=35 ObjectProperty:Actor
+  @331 op=31 ScriptStruct:SlavedToTransitionDescription
+  @338 op=35 StructProperty:TransitionSlavedTo
+  @33C op=31 ScriptStruct:PoseDescription
+  @344 op=01 ObjectProperty:BanePawn
+  @34A op=00 StructProperty:Pose
+  @350 op=01 StructProperty:Pose
+  @355 op=01 ObjectProperty:Player
+  @35B op=35 StructProperty:Transition
+  @35F op=31 ScriptStruct:SlavedToTransitionDescription
+  @366 op=35 StructProperty:TransitionSlavedTo
+  @36A op=31 ScriptStruct:PoseDescription
+  @372 op=01 ObjectProperty:BanePawn
+  @378 op=00 StructProperty:Pose
+  @37E op=01 StructProperty:Pose
+  @383 op=01 StructProperty:PlayerTransition
+  @389 op=01 StructProperty:BossTransition
+  @38F op=01 ObjectProperty:BanePawn
+  @395 op=00 StructProperty:ReturnValue
+  @39B op=1C Function:EndChangePose
+  @3A4 op=01 ObjectProperty:PlayerController
+  @3AA op=00 ObjectProperty:CinematicCamera
+  @3B0 op=01 ObjectProperty:CinematicCamera
+  @3B6 op=00 FloatProperty:MaximumUserCameraPitch
+  @3BC op=01 FloatProperty:MaximumUserCameraPitch
+  @3C3 op=01 ObjectProperty:PlayerController
+  @3C9 op=00 ObjectProperty:CinematicCamera
+  @3CF op=01 ObjectProperty:CinematicCamera
+  @3D5 op=00 FloatProperty:MaximumUserCameraPitch
+  @3DB op=02 FloatProperty:MaximumUserCameraPitch
+  @3E3 op=01 ObjectProperty:PlayerController
+  @3E9 op=00 ObjectProperty:CinematicCamera
+  @3EF op=01 ObjectProperty:CinematicCamera
+  @3F5 op=00 FloatProperty:MaximumUserCameraYaw
+  @3FB op=01 FloatProperty:MaximumUserCameraYaw
+  @402 op=01 ObjectProperty:PlayerController
+  @408 op=00 ObjectProperty:CinematicCamera
+  @40E op=01 ObjectProperty:CinematicCamera
+  @414 op=00 FloatProperty:MaximumUserCameraYaw
+  @41A op=02 FloatProperty:MaximumUserCameraYaw
+  @422 op=01 ObjectProperty:PlayerController
+  @428 op=00 ObjectProperty:CinematicCamera
+  @42E op=01 ObjectProperty:CinematicCamera
+  @434 op=00 StructProperty:RootLocation
+  @43A op=01 StructProperty:RootLocation
+  @43F op=01 StructProperty:TargetPosition
+  @447 op=01 ObjectProperty:PlayerController
+  @44D op=00 ObjectProperty:CinematicCamera
+  @453 op=01 ObjectProperty:CinematicCamera
+  @459 op=00 StructProperty:RootRotation
+  @45F op=01 StructProperty:RootRotation
+  @464 op=01 StructProperty:TargetRotation
+  @46C op=01 ObjectProperty:PlayerController
+  @472 op=00 ObjectProperty:CinematicCamera
+  @478 op=01 ObjectProperty:CinematicCamera
+  @47E op=00 FloatProperty:FOVAngle
+  @484 op=01 FloatProperty:FOVAngle
+  @48A op=01 ObjectProperty:MyConfig
+  @490 op=00 FloatProperty:FakeDeathFOV
+  @496 op=01 FloatProperty:FakeDeathFOV
+  @49E op=01 ObjectProperty:PlayerController
+  @4A4 op=00 ObjectProperty:CinematicCamera
+  @4AA op=01 ObjectProperty:CinematicCamera
+  @4B0 op=00 BoolProperty:bExitPlayingWhenFinished
+  @4B7 op=01 BoolProperty:bExitPlayingWhenFinished
+  @4C2 op=01 ObjectProperty:PlayerController
+  @4C8 op=00 ObjectProperty:CinematicCamera
+  @4CE op=01 ObjectProperty:CinematicCamera
+  @4D4 op=00 BoolProperty:ReturnValue
+  @4DA op=1C Function:PlayAnim
+  @4E0 op=01 ObjectProperty:MyConfig
+  @4E6 op=00 NameProperty:FakeDeath_Out
+  @4EC op=01 NameProperty:FakeDeath_Out
+  @4F4 op=01 ObjectProperty:MyConfig
+  @4FA op=00 ObjectProperty:ShowdownCamAnimSet
+  @500 op=01 ObjectProperty:ShowdownCamAnimSet
+  @507 op=01 ObjectProperty:MyConfig
+  @50D op=00 FloatProperty:FakeDeathFOV
+  @513 op=01 FloatProperty:FakeDeathFOV
+  @51E op=00 ObjectProperty:CameraAnimSequence
+  @525 op=01 ObjectProperty:MyConfig
+  @52B op=00 ObjectProperty:ShowdownPlayerAnimSet
+  @531 op=01 ObjectProperty:ShowdownPlayerAnimSet
+  @537 op=00 ObjectProperty:ReturnValue
+  @53D op=1C Function:FindAnimSequence
+  @543 op=01 ObjectProperty:MyConfig
+  @549 op=00 NameProperty:FakeDeath_Out
+  @54F op=01 NameProperty:FakeDeath_Out
+  @556 op=01 ObjectProperty:Player
+  @55C op=00 ObjectProperty:ReturnValue
+  @562 call GetCameraStartNotify
+  @56B op=00 ObjectProperty:CameraAnimSequence
+  @570 op=00 FloatProperty:BlendInTime
+  @578 op=01 ObjectProperty:PlayerController
+  @57E op=00 ObjectProperty:PlayerCamera
+  @584 op=01 ObjectProperty:PlayerCamera
+  @590 op=1C Function:BlendToCameraTarget
+  @596 op=01 ObjectProperty:PlayerController
+  @59C op=00 ObjectProperty:CinematicCamera
+  @5A2 op=01 ObjectProperty:CinematicCamera
+  @5A7 op=00 FloatProperty:BlendInTime
+  raw:
+  0000: 14 2D 01 60 F6 CE 45 27 0F 01 C0 F6 CE 45 19 01 
+  0010: 80 F4 CE 45 05 00 40 83 62 45 00 01 40 83 62 45 
+  0020: 19 01 20 AF 32 32 06 00 00 00 00 00 00 1C E0 1A 
+  0030: D4 31 16 0F 35 E0 A6 D8 31 40 1A D4 31 00 01 19 
+  0040: 01 20 AF 32 32 05 00 80 A6 D8 31 00 01 80 A6 D8 
+  0050: 31 21 06 02 00 00 00 00 00 00 0F 35 20 A6 D8 31 
+  0060: 40 1A D4 31 00 01 19 01 20 AF 32 32 05 00 80 A6 
+  0070: D8 31 00 01 80 A6 D8 31 21 F5 01 00 00 00 00 00 
+  0080: 00 0F 35 C0 72 D8 31 40 1A D4 31 00 01 19 01 20 
+  0090: AF 32 32 05 00 80 A6 D8 31 00 01 80 A6 D8 31 19 
+  00A0: 01 20 AF 32 32 2D 00 80 8B D8 31 00 1C 60 FE D7 
+  00B0: 31 19 01 80 F4 CE 45 05 00 A0 80 62 45 00 01 A0 
+  00C0: 80 62 45 19 01 80 F4 CE 45 05 00 60 81 62 45 00 
+  00D0: 01 60 81 62 45 4A 4A 4A 16 0F 35 20 73 D8 31 40 
+  00E0: 1A D4 31 00 01 19 01 20 AF 32 32 05 00 80 A6 D8 
+  00F0: 31 00 01 80 A6 D8 31 35 00 84 D8 31 E0 FB D7 31 
+  0100: 01 00 19 01 20 AF 32 32 2D 00 E0 85 D8 31 00 1C 
+  0110: 80 FC D7 31 19 01 80 F4 CE 45 05 00 00 81 62 45 
+  0120: 00 01 00 81 62 45 19 01 80 F4 CE 45 05 00 60 81 
+  0130: 62 45 00 01 60 81 62 45 4A 4A 4A 16 14 2D 35 C0 
+  0140: A5 D8 31 40 1A D4 31 00 01 19 01 20 AF 32 32 05 
+  0150: 00 80 A6 D8 31 00 01 80 A6 D8 31 28 0F 35 A0 77 
+  0160: D8 31 40 1A D4 31 00 01 19 01 20 AF 32 32 05 00 
+  0170: 80 A6 D8 31 00 01 80 A6 D8 31 24 03 0F 35 40 77 
+  0180: D8 31 40 1A D4 31 00 01 19 01 20 AF 32 32 05 00 
+  0190: 80 A6 D8 31 00 01 80 A6 D8 31 01 A0 F5 CE 45 0F 
+  01A0: 35 E0 76 D8 31 40 1A D4 31 00 01 19 01 20 AF 32 
+  01B0: 32 05 00 80 A6 D8 31 00 01 80 A6 D8 31 01 00 F6 
+  01C0: CE 45 0F 01 E0 F4 CE 45 19 01 20 AF 32 32 06 00 
+  01D0: 80 79 D8 31 00 1C A0 19 D4 31 16 19 01 20 F4 CE 
+  01E0: 45 06 00 00 00 00 00 00 1C E0 1A D4 31 16 0F 35 
+  01F0: E0 A6 D8 31 40 1A D4 31 00 01 19 01 20 F4 CE 45 
+  0200: 05 00 80 A6 D8 31 00 01 80 A6 D8 31 21 FD 01 00 
+  0210: 00 00 00 00 00 0F 35 20 A6 D8 31 40 1A D4 31 00 
+  0220: 01 19 01 20 F4 CE 45 05 00 80 A6 D8 31 00 01 80 
+  0230: A6 D8 31 21 F5 01 00 00 00 00 00 00 0F 35 C0 72 
+  0240: D8 31 40 1A D4 31 00 01 19 01 20 F4 CE 45 05 00 
+  0250: 80 A6 D8 31 00 01 80 A6 D8 31 19 01 20 F4 CE 45 
+  0260: 2D 00 80 8B D8 31 00 1C 60 FE D7 31 19 01 80 F4 
+  0270: CE 45 05 00 A0 80 62 45 00 01 A0 80 62 45 19 01 
+  0280: 80 F4 CE 45 05 00 C0 81 62 45 00 01 C0 81 62 45 
+  0290: 4A 4A 4A 16 0F 35 20 73 D8 31 40 1A D4 31 00 01 
+  02A0: 19 01 20 F4 CE 45 05 00 80 A6 D8 31 00 01 80 A6 
+  02B0: D8 31 19 01 20 F4 CE 45 2D 00 80 8B D8 31 00 1C 
+  02C0: 60 FE D7 31 19 01 80 F4 CE 45 05 00 00 81 62 45 
+  02D0: 00 01 00 81 62 45 19 01 80 F4 CE 45 05 00 C0 81 
+  02E0: 62 45 00 01 C0 81 62 45 4A 4A 4A 16 14 2D 35 C0 
+  02F0: A5 D8 31 40 1A D4 31 00 01 19 01 20 F4 CE 45 05 
+  0300: 00 80 A6 D8 31 00 01 80 A6 D8 31 28 0F 35 A0 77 
+  0310: D8 31 40 1A D4 31 00 01 19 01 20 F4 CE 45 05 00 
+  0320: 80 A6 D8 31 00 01 80 A6 D8 31 24 05 0F 35 C0 06 
+  0330: D6 31 E0 42 D4 31 00 00 35 A0 74 D8 31 40 1A D4 
+  0340: 31 00 01 19 01 20 F4 CE 45 05 00 80 A6 D8 31 00 
+  0350: 01 80 A6 D8 31 01 20 AF 32 32 0F 35 20 07 D6 31 
+  0360: E0 42 D4 31 00 00 35 A0 74 D8 31 40 1A D4 31 00 
+  0370: 01 19 01 20 F4 CE 45 05 00 80 A6 D8 31 00 01 80 
+  0380: A6 D8 31 01 E0 F4 CE 45 0F 01 40 F5 CE 45 19 01 
+  0390: 20 F4 CE 45 06 00 80 79 D8 31 00 1C A0 19 D4 31 
+  03A0: 16 0F 19 19 01 80 AF 32 32 05 00 40 74 05 32 00 
+  03B0: 01 40 74 05 32 05 00 C0 B1 7C 32 00 01 C0 B1 7C 
+  03C0: 32 19 19 01 80 AF 32 32 05 00 40 74 05 32 00 01 
+  03D0: 40 74 05 32 05 00 C0 B1 7C 32 00 02 C0 B1 7C 32 
+  03E0: 0F 19 19 01 80 AF 32 32 05 00 40 74 05 32 00 01 
+  03F0: 40 74 05 32 05 00 20 B2 7C 32 00 01 20 B2 7C 32 
+  0400: 19 19 01 80 AF 32 32 05 00 40 74 05 32 00 01 40 
+  0410: 74 05 32 05 00 20 B2 7C 32 00 02 20 B2 7C 32 0F 
+  0420: 19 19 01 80 AF 32 32 05 00 40 74 05 32 00 01 40 
+  0430: 74 05 32 05 00 E0 73 05 32 00 01 E0 73 05 32 01 
+  0440: A0 F5 CE 45 0F 19 19 01 80 AF 32 32 05 00 40 74 
+  0450: 05 32 00 01 40 74 05 32 05 00 80 73 05 32 00 01 
+  0460: 80 73 05 32 01 00 F6 CE 45 0F 19 19 01 80 AF 32 
+  0470: 32 05 00 40 74 05 32 00 01 40 74 05 32 05 00 00 
+  0480: 30 F7 33 00 01 00 30 F7 33 19 01 80 F4 CE 45 05 
+  0490: 00 80 82 62 45 00 01 80 82 62 45 14 19 19 01 80 
+  04A0: AF 32 32 05 00 40 74 05 32 00 01 40 74 05 32 06 
+  04B0: 00 C0 AE 7C 32 00 2D 01 C0 AE 7C 32 27 07 B1 05 
+  04C0: 19 19 01 80 AF 32 32 05 00 40 74 05 32 00 01 40 
+  04D0: 74 05 32 43 00 20 73 05 32 00 1C 00 DC 06 32 19 
+  04E0: 01 80 F4 CE 45 05 00 A0 80 62 45 00 01 A0 80 62 
+  04F0: 45 28 28 19 01 80 F4 CE 45 05 00 20 82 62 45 00 
+  0500: 01 20 82 62 45 4A 19 01 80 F4 CE 45 05 00 80 82 
+  0510: 62 45 00 01 80 82 62 45 4A 4A 4A 4A 16 0F 00 00 
+  0520: F3 CE 45 19 19 01 80 F4 CE 45 05 00 60 81 62 45 
+  0530: 00 01 60 81 62 45 18 00 E0 1F F6 33 00 1C 00 78 
+  0540: F5 33 19 01 80 F4 CE 45 05 00 A0 80 62 45 00 01 
+  0550: A0 80 62 45 16 19 01 20 AF 32 32 14 00 C0 78 F3 
+  0560: 31 00 1B BA ED 00 00 00 00 00 00 00 00 F3 CE 45 
+  0570: 00 60 F3 CE 45 16 50 19 01 80 AF 32 32 05 00 E0 
+  0580: 4F 31 31 00 01 E0 4F 31 31 21 00 00 00 00 00 00 
+  0590: 1C A0 82 E8 31 19 01 80 AF 32 32 05 00 40 74 05 
+  05A0: 32 00 01 40 74 05 32 00 60 F3 CE 45 4A 4A 4A 4A 
+  05B0: 16 04 0B 
+
+===== MSpecialMoveInstance_BaneTitanShowdown_Start.SlowMoStart flags=131074 iNative=0
+BmScript.MSpecialMoveInstance_BaneTitanShowdown_Start.SlowMoStart: 86 bytes (script array at +0x44)
+  @002 op=01 ObjectProperty:WorldInfo
+  @008 op=00 ObjectProperty:Game
+  @00E op=01 ObjectProperty:Game
+  @01A call SetGameSpeed
+  @02B op=01 ObjectProperty:WorldInfo
+  @031 op=00 ObjectProperty:Game
+  @037 op=01 ObjectProperty:Game
+  @043 op=1C Function:ChangeGameSpeedOverTime
+  raw:
+  0000: 19 19 01 00 39 BD 33 05 00 80 61 33 31 00 01 80 
+  0010: 61 33 31 0F 00 00 00 00 00 00 1B 5C 83 00 00 00 
+  0020: 00 00 00 1E 9A 99 99 3E 16 19 19 01 00 39 BD 33 
+  0030: 05 00 80 61 33 31 00 01 80 61 33 31 11 00 00 00 
+  0040: 00 00 00 1C 80 02 8E 59 1E 00 00 80 3F 1E 00 00 
+  0050: 80 3F 4A 16 04 0B 
+
+===== MSpecialMoveInstance_BaneTitanShowdown_Start.SlowMoStop flags=131074 iNative=0
+BmScript.MSpecialMoveInstance_BaneTitanShowdown_Start.SlowMoStop: 43 bytes (script array at +0x44)
+  @002 op=01 ObjectProperty:WorldInfo
+  @008 op=00 ObjectProperty:Game
+  @00E op=01 ObjectProperty:Game
+  @01A call SetGameSpeed
+  raw:
+  0000: 19 19 01 00 39 BD 33 05 00 80 61 33 31 00 01 80 
+  0010: 61 33 31 0F 00 00 00 00 00 00 1B 5C 83 00 00 00 
+  0020: 00 00 00 1E 00 00 80 3F 16 04 0B 
+
+===== MSpecialMoveInstance_BaneTitanShowdown_Start.HitImpact flags=131074 iNative=0
+BmScript.MSpecialMoveInstance_BaneTitanShowdown_Start.HitImpact: 93 bytes (script array at +0x44)
+  @001 op=01 ObjectProperty:PlayerController
+  @00D op=1C Function:PlayImpactRumble
+  @025 op=01 ObjectProperty:PlayerController
+  @02B op=00 ObjectProperty:PlayerCamera
+  @031 op=01 ObjectProperty:PlayerCamera
+  @037 op=00 ObjectProperty:ScreenShakeModifier
+  @03D op=01 ObjectProperty:ScreenShakeModifier
+  @043 op=00 IntProperty:ReturnValue
+  @049 call AddScreenShake
+  @052 op=01 StructProperty:ImpactScreenShake
+  raw:
+  0000: 19 01 80 AF 32 32 15 00 00 00 00 00 00 1C A0 0A 
+  0010: E8 31 1E 00 00 16 43 1E 00 00 16 43 1E 00 00 C0 
+  0020: 3F 16 19 19 19 01 80 AF 32 32 05 00 E0 4F 31 31 
+  0030: 00 01 E0 4F 31 31 05 00 00 8A B5 13 00 01 00 8A 
+  0040: B5 13 12 00 A0 89 B5 13 00 1B EA 47 00 00 00 00 
+  0050: 00 00 01 20 F7 CE 45 4A 4A 4A 16 04 0B 
+
+===== MSpecialMoveInstance_BaneTitanShowdown_Start.CancelSpecialMove flags=133122 iNative=0
+BmScript.MSpecialMoveInstance_BaneTitanShowdown_Start.CancelSpecialMove: 91 bytes (script array at +0x44)
+  @002 op=01 ObjectProperty:PlayerController
+  @008 op=00 ObjectProperty:CinematicCamera
+  @00E op=01 ObjectProperty:CinematicCamera
+  @01A op=1C Function:Finished
+  @022 op=01 ObjectProperty:PlayerController
+  @028 op=00 ObjectProperty:PlayerCamera
+  @02E op=01 ObjectProperty:PlayerCamera
+  @03A op=1C Function:BlendToCameraTarget
+  @03F op=01 ObjectProperty:Player
+  @04E op=1C Function:CancelSpecialMove
+  @053 op=00 ObjectProperty:NextSpecialMove
+  raw:
+  0000: 19 19 01 80 AF 32 32 05 00 40 74 05 32 00 01 40 
+  0010: 74 05 32 06 00 00 00 00 00 00 1C 80 25 3F 32 16 
+  0020: 19 19 01 80 AF 32 32 05 00 E0 4F 31 31 00 01 E0 
+  0030: 4F 31 31 14 00 00 00 00 00 00 1C A0 82 E8 31 01 
+  0040: 20 AF 32 32 1E 00 00 80 3E 28 4A 27 4A 16 1C 80 
+  0050: 66 51 32 00 C0 ED CE 45 16 04 0B 
+
+===== MSpecialMoveInstance_BaneTitanShowdown_Start.DisallowPlayerMove flags=131074 iNative=0
+BmScript.MSpecialMoveInstance_BaneTitanShowdown_Start.DisallowPlayerMove: 8 bytes (script array at +0x44)
+  @003 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 27 04 3A 00 ED CE 45 
+
+===== MSpecialMoveInstance_BaneTitanShowdown_Start.IsInteruptable flags=131074 iNative=0
+BmScript.MSpecialMoveInstance_BaneTitanShowdown_Start.IsInteruptable: 8 bytes (script array at +0x44)
+  @003 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 28 04 3A A0 EC CE 45 
+
+===== MSpecialMoveInstance_BaneTitanShowdown_Start.FinishSpecialMove flags=131074 iNative=0
+BmScript.MSpecialMoveInstance_BaneTitanShowdown_Start.FinishSpecialMove: 86 bytes (script array at +0x44)
+  @002 op=01 ObjectProperty:PlayerController
+  @008 op=00 ObjectProperty:CinematicCamera
+  @00E op=01 ObjectProperty:CinematicCamera
+  @01A op=1C Function:Finished
+  @022 op=01 ObjectProperty:PlayerController
+  @028 op=00 ObjectProperty:PlayerCamera
+  @02E op=01 ObjectProperty:PlayerCamera
+  @03A op=1C Function:BlendToCameraTarget
+  @03F op=01 ObjectProperty:Player
+  @04E op=1C Function:FinishSpecialMove
+  raw:
+  0000: 19 19 01 80 AF 32 32 05 00 40 74 05 32 00 01 40 
+  0010: 74 05 32 06 00 00 00 00 00 00 1C 80 25 3F 32 16 
+  0020: 19 19 01 80 AF 32 32 05 00 E0 4F 31 31 00 01 E0 
+  0030: 4F 31 31 14 00 00 00 00 00 00 1C A0 82 E8 31 01 
+  0040: 20 AF 32 32 1E 00 00 80 3E 28 4A 27 4A 16 1C 40 
+  0050: 6A 51 32 16 04 0B 
+

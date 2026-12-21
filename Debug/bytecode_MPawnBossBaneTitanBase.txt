@@ -1,0 +1,1924 @@
+===== MPawnBossBaneTitanBase.FindAndPlayOverridePlayerDeathAnim flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.FindAndPlayOverridePlayerDeathAnim: 6 bytes (script array at +0x44)
+  @001 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 3A E0 8E EA 31 
+
+===== MPawnBossBaneTitanBase.IsAwareOfPlayer flags=148736 iNative=0
+BmGame.MPawnBossBaneTitanBase.IsAwareOfPlayer: 20 bytes (script array at +0x44)
+  @003 op=20 Class:RDmgType_Takedown
+  @009 op=29 ObjectProperty:aPlayerPawn
+  @00E op=29 ClassProperty:dmgType
+  raw:
+  0000: 49 06 00 20 00 C4 E8 26 15 29 00 0F 42 32 29 60 
+  0010: 0F 42 32 0B 
+
+===== MPawnBossBaneTitanBase.PostInitCharacter flags=131330 iNative=0
+BmGame.MPawnBossBaneTitanBase.PostInitCharacter: 108 bytes (script array at +0x44)
+  @000 op=1C Function:PostInitCharacter
+  @007 op=01 ObjectProperty:PC
+  @00E op=01 ObjectProperty:WorldInfo
+  @014 op=00 ObjectProperty:Game
+  @01A op=01 ObjectProperty:Game
+  @020 op=00 ObjectProperty:ReturnValue
+  @026 op=1C Function:GetPC
+  @02D op=01 ObjectProperty:PC
+  @039 call SetCurrentBoss
+  @045 op=01 ObjectProperty:PlayerPawn
+  @04C op=01 ObjectProperty:WorldInfo
+  @052 op=00 ObjectProperty:Game
+  @058 op=01 ObjectProperty:Game
+  @05E op=00 ObjectProperty:ReturnValue
+  @064 op=1C Function:GetPlayerPawn
+  raw:
+  0000: 1C C0 3A 3F 32 16 0F 01 E0 3D 42 32 19 19 01 00 
+  0010: 39 BD 33 05 00 80 61 33 31 00 01 80 61 33 31 06 
+  0020: 00 A0 02 29 31 00 1C E0 E7 D1 31 16 19 01 E0 3D 
+  0030: 42 32 0B 00 00 00 00 00 00 1B 70 31 01 00 00 00 
+  0040: 00 00 17 16 0F 01 80 3D 42 32 19 19 01 00 39 BD 
+  0050: 33 05 00 80 61 33 31 00 01 80 61 33 31 06 00 00 
+  0060: E4 D0 31 00 1C C0 C1 D1 31 16 04 0B 
+
+===== MPawnBossBaneTitanBase.ShouldBeInCombatStance flags=133120 iNative=0
+BmGame.MPawnBossBaneTitanBase.ShouldBeInCombatStance: 6 bytes (script array at +0x44)
+  @001 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 3A A0 0E 42 32 
+
+===== MPawnBossBaneTitanBase.TriggerGlideKick flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.TriggerGlideKick: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MPawnBossBaneTitanBase.KickedByBatman flags=131328 iNative=0
+BmGame.MPawnBossBaneTitanBase.KickedByBatman: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MPawnBossBaneTitanBase.AlertToBrokenGlassSound flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.AlertToBrokenGlassSound: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MPawnBossBaneTitanBase.PlayerHitByObject flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.PlayerHitByObject: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MPawnBossBaneTitanBase.ElectricFloorHit flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.ElectricFloorHit: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MPawnBossBaneTitanBase.GetBossTakedown flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.GetBossTakedown: 20 bytes (script array at +0x44)
+  @004 op=00 ByteProperty:takedown_stage
+  @009 op=01 ArrayProperty:BaneTitanTakeDowns
+  @00F op=3A ClassProperty:ReturnValue
+  raw:
+  0000: 04 10 38 3A 00 60 0C 42 32 01 80 43 42 32 04 3A 
+  0010: C0 0C 42 32 
+
+===== MPawnBossBaneTitanBase.IsVulnerableToTakedown flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.IsVulnerableToTakedown: 6 bytes (script array at +0x44)
+  @001 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 3A 00 0C 42 32 
+
+===== MPawnBossBaneTitanBase.BeginTrapTakedown flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.BeginTrapTakedown: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MPawnBossBaneTitanBase.IgnoreDetectiveModeCamChange flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.IgnoreDetectiveModeCamChange: 6 bytes (script array at +0x44)
+  @001 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 3A 40 0B 42 32 
+
+===== MPawnBossBaneTitanBase.ActivateChaseCam flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.ActivateChaseCam: 290 bytes (script array at +0x44)
+  @005 op=1C Function:GetPDD
+  @00C op=00 BoolProperty:bBaneTitan_NoChaseCam
+  @013 op=01 BoolProperty:bBaneTitan_NoChaseCam
+  @01D op=01 ObjectProperty:CombatManager
+  @023 op=00 ObjectProperty:PawnToKeepInView
+  @029 op=01 ObjectProperty:PawnToKeepInView
+  @033 op=1C Function:ClearTimer
+  @048 op=01 ObjectProperty:PC
+  @04E op=00 BoolProperty:ReturnValue
+  @054 op=1C Function:IsInAir
+  @05F op=1C Function:GetPDD
+  @066 op=00 BoolProperty:bBaneTitan_ActivateChaseCam
+  @06D op=01 BoolProperty:bBaneTitan_ActivateChaseCam
+  @08C op=01 ObjectProperty:CombatManager
+  @092 op=00 ObjectProperty:PawnToKeepInView
+  @098 op=01 ObjectProperty:PawnToKeepInView
+  @0A0 op=01 ObjectProperty:PlayerPawn
+  @0A6 op=00 ByteProperty:KeepInViewSpeed
+  @0AC op=01 ByteProperty:KeepInViewSpeed
+  @0B4 op=01 FloatProperty:PreviousMaxYaw
+  @0BB op=01 ObjectProperty:PlayerPawn
+  @0C1 op=00 ObjectProperty:CombatManager
+  @0C7 op=01 ObjectProperty:CombatManager
+  @0CD op=00 FloatProperty:MaxYawOffsetRad
+  @0D3 op=01 FloatProperty:MaxYawOffsetRad
+  @0DB op=01 ObjectProperty:PlayerPawn
+  @0E1 op=00 ObjectProperty:CombatManager
+  @0E7 op=01 ObjectProperty:CombatManager
+  @0ED op=00 FloatProperty:MaxYawOffsetRad
+  @0F3 op=01 FloatProperty:MaxYawOffsetRad
+  @0F9 op=01 FloatProperty:ChaseCamMaxYaw
+  @106 op=01 ObjectProperty:PC
+  @10C op=00 NameProperty:OverrideWalkCamera
+  @112 op=01 NameProperty:OverrideWalkCamera
+  raw:
+  0000: 07 33 00 84 19 1C 00 FA D4 31 16 06 00 C0 60 F1 
+  0010: 31 00 2D 01 C0 60 F1 31 18 16 00 77 19 01 C0 EA 
+  0020: F0 31 05 00 C0 F0 09 32 00 01 C0 F0 09 32 2A 16 
+  0030: 16 04 0B 1C 60 7C BC 33 21 CD 26 01 00 00 00 00 
+  0040: 00 4A 16 07 8A 00 84 19 01 E0 3D 42 32 06 00 A0 
+  0050: CE EA 31 00 1C E0 15 CC 31 16 18 17 00 81 19 1C 
+  0060: 00 FA D4 31 16 06 00 20 5E F1 31 00 2D 01 20 5E 
+  0070: F1 31 16 16 61 18 1E 00 00 00 3F 28 21 E3 9E 00 
+  0080: 00 00 00 00 00 4A 16 06 20 01 0F 19 01 C0 EA F0 
+  0090: 31 05 00 C0 F0 09 32 00 01 C0 F0 09 32 17 0F 19 
+  00A0: 01 80 3D 42 32 05 00 20 3D E7 31 00 01 20 3D E7 
+  00B0: 31 24 02 0F 01 80 22 42 32 19 19 01 80 3D 42 32 
+  00C0: 05 00 C0 EA F0 31 00 01 C0 EA F0 31 05 00 20 F1 
+  00D0: 09 32 00 01 20 F1 09 32 0F 19 19 01 80 3D 42 32 
+  00E0: 05 00 C0 EA F0 31 00 01 C0 EA F0 31 05 00 20 F1 
+  00F0: 09 32 00 01 20 F1 09 32 AB 01 40 20 42 32 1E 35 
+  0100: FA 8E 3C 16 0F 19 01 E0 3D 42 32 05 00 E0 0A 42 
+  0110: 32 00 01 E0 0A 42 32 21 8B A7 00 00 00 00 00 00 
+  0120: 04 0B 
+
+===== MPawnBossBaneTitanBase.UpdateHealthBar flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.UpdateHealthBar: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MPawnBossBaneTitanBase.DeactivateChaseCam flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.DeactivateChaseCam: 147 bytes (script array at +0x44)
+  @004 op=1C Function:GetPDD
+  @00B op=00 BoolProperty:bBaneTitan_NoChaseCam
+  @012 op=01 BoolProperty:bBaneTitan_NoChaseCam
+  @01C op=1C Function:IsTimerActive
+  @02C op=1C Function:ClearTimer
+  @03F op=01 ObjectProperty:PlayerPawn
+  @045 op=00 ObjectProperty:CombatManager
+  @04B op=01 ObjectProperty:CombatManager
+  @051 op=00 FloatProperty:MaxYawOffsetRad
+  @057 op=01 FloatProperty:MaxYawOffsetRad
+  @05C op=01 FloatProperty:PreviousMaxYaw
+  @063 op=01 ObjectProperty:CombatManager
+  @069 op=00 ObjectProperty:PawnToKeepInView
+  @06F op=01 ObjectProperty:PawnToKeepInView
+  @077 op=01 ObjectProperty:PC
+  @07D op=00 NameProperty:OverrideWalkCamera
+  @083 op=01 NameProperty:OverrideWalkCamera
+  raw:
+  0000: 07 19 00 19 1C 00 FA D4 31 16 06 00 C0 60 F1 31 
+  0010: 00 2D 01 C0 60 F1 31 04 0B 07 3C 00 1C 80 7A BC 
+  0020: 33 21 E3 9E 00 00 00 00 00 00 4A 16 1C 60 7C BC 
+  0030: 33 21 E3 9E 00 00 00 00 00 00 4A 16 0F 19 19 01 
+  0040: 80 3D 42 32 05 00 C0 EA F0 31 00 01 C0 EA F0 31 
+  0050: 05 00 20 F1 09 32 00 01 20 F1 09 32 01 80 22 42 
+  0060: 32 0F 19 01 C0 EA F0 31 05 00 C0 F0 09 32 00 01 
+  0070: C0 F0 09 32 2A 0F 19 01 E0 3D 42 32 05 00 E0 0A 
+  0080: 42 32 00 01 E0 0A 42 32 21 00 00 00 00 00 00 00 
+  0090: 00 04 0B 
+
+===== MPawnBossBaneTitanBase.ShouldUpdateCombatPP flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.ShouldUpdateCombatPP: 8 bytes (script array at +0x44)
+  @003 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 28 04 3A 80 0A 42 32 
+
+===== MPawnBossBaneTitanBase.SpawnBatclawCounter flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.SpawnBatclawCounter: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MPawnBossBaneTitanBase.NotifyHarpoonHit flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.NotifyHarpoonHit: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MPawnBossBaneTitanBase.TickFootprints flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.TickFootprints: 218 bytes (script array at +0x44)
+  @001 op=01 FloatProperty:fTimeSinceFootprintPlaced
+  @006 op=00 FloatProperty:DeltaTime
+  @010 op=01 FloatProperty:fTimeSinceFootprintPlaced
+  @015 op=01 FloatProperty:fFootprintPlacementPeriod
+  @021 op=01 ObjectProperty:PlayerPawn
+  @027 op=00 ObjectProperty:Base
+  @02D op=01 ObjectProperty:Base
+  @039 op=01 ObjectProperty:PlayerPawn
+  @03F op=00 BoolProperty:IsSlidingUnderVolume
+  @046 op=01 BoolProperty:IsSlidingUnderVolume
+  @04D call PlaceFootprint
+  @05D op=01 ArrayProperty:aFootprints
+  @068 call GetFootprintAge
+  @073 op=01 FloatProperty:fFootprintLifetime
+  @07E op=35 ObjectProperty:PlacedStep
+  @082 op=32 ScriptStruct:Footprint
+  @08B op=01 ArrayProperty:aFootprints
+  @093 op=35 ObjectProperty:PlacedStep
+  @097 op=32 ScriptStruct:Footprint
+  @0A0 op=01 ArrayProperty:aFootprints
+  @0A6 op=00 BoolProperty:ReturnValue
+  @0B0 op=01 ArrayProperty:aFootprints
+  @0BD op=01 ObjectProperty:PlayerPawn
+  @0C3 op=00 ObjectProperty:Base
+  @0C9 op=01 ObjectProperty:Base
+  @0D2 op=01 BoolProperty:NextFootprintCanBeConsideredContinuous
+  raw:
+  0000: B8 01 A0 32 42 32 00 20 0A 42 32 16 07 57 00 B1 
+  0010: 01 A0 32 42 32 01 80 34 42 32 16 07 57 00 82 77 
+  0020: 19 01 80 3D 42 32 05 00 A0 0B BD 33 00 01 A0 0B 
+  0030: BD 33 2A 16 18 16 00 81 19 01 80 3D 42 32 06 00 
+  0040: 40 5C EA 31 00 2D 01 40 5C EA 31 16 16 1B 34 1C 
+  0050: 01 00 00 00 00 00 16 07 B8 00 82 97 36 01 C0 42 
+  0060: 42 32 25 16 18 13 00 B1 1B 28 EF 00 00 00 00 00 
+  0070: 00 25 16 01 E0 34 42 32 16 16 07 AF 00 77 35 40 
+  0080: 11 42 32 80 F7 48 32 00 00 10 25 01 C0 42 42 32 
+  0090: 2A 16 19 35 40 11 42 32 80 F7 48 32 00 00 10 25 
+  00A0: 01 C0 42 42 32 03 00 20 8E 33 31 00 61 17 16 40 
+  00B0: 01 C0 42 42 32 25 26 16 07 D8 00 72 19 01 80 3D 
+  00C0: 42 32 05 00 A0 0B BD 33 00 01 A0 0B BD 33 2A 16 
+  00D0: 14 2D 01 00 30 42 32 28 04 0B 
+
+===== MPawnBossBaneTitanBase.GetFootprintColour flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.GetFootprintColour: 45 bytes (script array at +0x44)
+  @00B call GetFootprintAge
+  @014 op=00 IntProperty:footprint_index
+  @01A op=01 FloatProperty:fFootprintLifetime
+  @028 op=3A IntProperty:ReturnValue
+  raw:
+  0000: 04 38 44 AB AF 1E 00 00 80 3F AC 1B 28 EF 00 00 
+  0010: 00 00 00 00 00 60 09 42 32 16 01 E0 34 42 32 16 
+  0020: 16 1E 00 00 48 43 16 04 3A C0 09 42 32 
+
+===== MPawnBossBaneTitanBase.GetFootprintLocation flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.GetFootprintLocation: 29 bytes (script array at +0x44)
+  @001 op=35 StructProperty:Location
+  @005 op=32 ScriptStruct:Footprint
+  @00D op=00 IntProperty:footprint_index
+  @012 op=01 ArrayProperty:aFootprints
+  @018 op=3A StructProperty:ReturnValue
+  raw:
+  0000: 04 35 20 10 42 32 80 F7 48 32 00 00 10 00 A0 08 
+  0010: 42 32 01 C0 42 42 32 04 3A 00 09 42 32 
+
+===== MPawnBossBaneTitanBase.GetFootprintTimestamp flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.GetFootprintTimestamp: 29 bytes (script array at +0x44)
+  @001 op=35 FloatProperty:TimeStamp
+  @005 op=32 ScriptStruct:Footprint
+  @00D op=00 IntProperty:footprint_index
+  @012 op=01 ArrayProperty:aFootprints
+  @018 op=3A FloatProperty:ReturnValue
+  raw:
+  0000: 04 35 80 10 42 32 80 F7 48 32 00 00 10 00 E0 07 
+  0010: 42 32 01 C0 42 42 32 04 3A 40 08 42 32 
+
+===== MPawnBossBaneTitanBase.GetFootprintAge flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.GetFootprintAge: 49 bytes (script array at +0x44)
+  @003 op=01 ObjectProperty:WorldInfo
+  @009 op=00 FloatProperty:TimeSeconds
+  @00F op=01 FloatProperty:TimeSeconds
+  @014 op=35 FloatProperty:TimeStamp
+  @018 op=32 ScriptStruct:Footprint
+  @020 op=00 IntProperty:footprint_index
+  @025 op=01 ArrayProperty:aFootprints
+  @02C op=3A FloatProperty:ReturnValue
+  raw:
+  0000: 04 AF 19 01 00 39 BD 33 05 00 60 6F 31 31 00 01 
+  0010: 60 6F 31 31 35 80 10 42 32 80 F7 48 32 00 00 10 
+  0020: 00 20 07 42 32 01 C0 42 42 32 16 04 3A 80 07 42 
+  0030: 32 
+
+===== MPawnBossBaneTitanBase.GetFootprintCreationIndex flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.GetFootprintCreationIndex: 29 bytes (script array at +0x44)
+  @001 op=35 IntProperty:FootprintCreationIndex
+  @005 op=32 ScriptStruct:Footprint
+  @00D op=00 IntProperty:footprint_index
+  @012 op=01 ArrayProperty:aFootprints
+  @018 op=3A IntProperty:ReturnValue
+  raw:
+  0000: 04 35 E0 10 42 32 80 F7 48 32 00 00 10 00 60 06 
+  0010: 42 32 01 C0 42 42 32 04 3A C0 06 42 32 
+
+===== MPawnBossBaneTitanBase.IsFootprintInRange flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.IsFootprintInRange: 109 bytes (script array at +0x44)
+  @006 op=35 StructProperty:Location
+  @00A op=32 ScriptStruct:Footprint
+  @012 op=00 IntProperty:footprint_index
+  @017 op=01 ArrayProperty:aFootprints
+  @01C op=01 StructProperty:Location
+  @024 op=01 FloatProperty:fFootprintDetectionRadiusLongRange
+  @02D op=35 FloatProperty:Z
+  @031 op=22 ScriptStruct:Vector
+  @038 op=35 StructProperty:Location
+  @03C op=32 ScriptStruct:Footprint
+  @044 op=00 IntProperty:footprint_index
+  @049 op=01 ArrayProperty:aFootprints
+  @04F op=35 FloatProperty:Z
+  @053 op=22 ScriptStruct:Vector
+  @05A op=01 StructProperty:Location
+  @068 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 07 65 00 B0 E4 D8 35 20 10 42 32 80 F7 48 32 00 
+  0010: 00 10 00 A0 05 42 32 01 C0 42 42 32 01 00 06 BD 
+  0020: 33 16 16 C2 01 A0 35 42 32 16 16 04 B0 35 A0 2C 
+  0030: E3 22 E0 D3 63 2B 00 00 35 20 10 42 32 80 F7 48 
+  0040: 32 00 00 10 00 A0 05 42 32 01 C0 42 42 32 AE 35 
+  0050: A0 2C E3 22 E0 D3 63 2B 00 00 01 00 06 BD 33 38 
+  0060: 3F 2C C8 16 16 04 28 04 3A 00 06 42 32 
+
+===== MPawnBossBaneTitanBase.HasLineOfSightToFootprint flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.HasLineOfSightToFootprint: 37 bytes (script array at +0x44)
+  @001 op=1C Function:CanSeePos
+  @006 op=35 StructProperty:Location
+  @00A op=32 ScriptStruct:Footprint
+  @012 op=00 IntProperty:footprint_index
+  @017 op=01 ArrayProperty:aFootprints
+  @020 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 1C C0 4E 08 32 35 20 10 42 32 80 F7 48 32 00 
+  0010: 00 10 00 E0 04 42 32 01 C0 42 42 32 4A 4A 16 04 
+  0020: 3A 40 05 42 32 
+
+===== MPawnBossBaneTitanBase.IsFootprintAboveGroundOrIsBaneAwareOfUnderground flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.IsFootprintAboveGroundOrIsBaneAwareOfUnderground: 41 bytes (script array at +0x44)
+  @004 op=35 BoolProperty:IsUnderGrate
+  @008 op=32 ScriptStruct:Footprint
+  @010 op=00 IntProperty:footprint_index
+  @015 op=01 ArrayProperty:aFootprints
+  @01C op=01 BoolProperty:bBaneThinksBatmanIsUnderground
+  @024 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 07 21 00 2D 35 00 12 42 32 80 F7 48 32 00 00 10 
+  0010: 00 20 04 42 32 01 C0 42 42 32 04 2D 01 C0 30 42 
+  0020: 32 04 27 04 3A 80 04 42 32 
+
+===== MPawnBossBaneTitanBase.GetYoungestFootprintInRange flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.GetYoungestFootprintInRange: 532 bytes (script array at +0x44)
+  @001 op=00 IntProperty:footprint_index
+  @008 op=01 ArrayProperty:aFootprints
+  @013 op=00 IntProperty:footprint_index
+  @01E call GetFootprintTimestamp
+  @027 op=00 IntProperty:footprint_index
+  @02D op=01 FloatProperty:fCurrentTargetTimeStamp
+  @03E call IsFootprintInRange
+  @047 op=00 IntProperty:footprint_index
+  @050 call IsFootprintAboveGroundOrIsBaneAwareOfUnderground
+  @059 op=00 IntProperty:footprint_index
+  @066 call GetFootprintLocation
+  @06F op=00 IntProperty:footprint_index
+  @081 op=01 BoolProperty:bFootprintCheatUsed
+  @08A op=01 IntProperty:CurrentFootprintCreationIndex
+  @08F call GetFootprintCreationIndex
+  @098 op=00 IntProperty:footprint_index
+  @0A2 op=01 BoolProperty:bFootprintCheatUsed
+  @0A8 op=1C Function:AddToThoughtHistory
+  @0D3 op=1C Function:AddToThoughtHistory
+  @0FE op=01 IntProperty:CurrentFootprintCreationIndex
+  @104 op=01 IntProperty:CurrentFootprintCreationIndex
+  @109 call GetFootprintCreationIndex
+  @112 op=00 IntProperty:footprint_index
+  @11A op=00 IntProperty:footprint_index
+  @126 call GetFootprintCreationIndex
+  @12F op=00 IntProperty:footprint_index
+  @136 op=01 IntProperty:CurrentFootprintCreationIndex
+  @144 op=35 FloatProperty:Z
+  @148 op=22 ScriptStruct:Vector
+  @14F op=35 StructProperty:Location
+  @153 op=32 ScriptStruct:Footprint
+  @15B op=00 IntProperty:footprint_index
+  @160 op=01 ArrayProperty:aFootprints
+  @165 op=35 FloatProperty:Z
+  @169 op=22 ScriptStruct:Vector
+  @170 op=01 StructProperty:Location
+  @177 op=01 FloatProperty:fFootprintDetectionCheatVerticalRange
+  @17D op=1C Function:AddToThoughtHistory
+  @1AE op=1C Function:AddToThoughtHistory
+  @1D6 op=01 BoolProperty:bFootprintCheatUsed
+  @1DD op=01 IntProperty:CurrentFootprintCreationIndex
+  @1E3 op=01 IntProperty:CurrentFootprintCreationIndex
+  @1E8 call GetFootprintCreationIndex
+  @1F1 op=00 IntProperty:footprint_index
+  @1F9 op=00 IntProperty:footprint_index
+  @1FF op=00 IntProperty:footprint_index
+  @20F op=3A IntProperty:ReturnValue
+  raw:
+  0000: 0F 00 C0 03 42 32 93 36 01 C0 42 42 32 26 16 07 
+  0010: 08 02 99 00 C0 03 42 32 25 16 07 39 00 B0 1B 2D 
+  0020: EF 00 00 00 00 00 00 00 C0 03 42 32 16 01 40 3B 
+  0030: 42 32 16 04 1D FF FF FF FF 07 FE 01 82 82 1B E1 
+  0040: FE 00 00 00 00 00 00 00 C0 03 42 32 16 18 10 00 
+  0050: 1B E0 FE 00 00 00 00 00 00 00 C0 03 42 32 16 16 
+  0060: 18 15 00 81 65 DD 1B 2C EF 00 00 00 00 00 00 00 
+  0070: C0 03 42 32 16 16 16 16 07 22 01 27 07 FD 00 82 
+  0080: 2D 01 60 30 42 32 18 17 00 98 01 C0 33 42 32 1B 
+  0090: 2B EF 00 00 00 00 00 00 00 C0 03 42 32 16 16 16 
+  00A0: 14 2D 01 60 30 42 32 28 1C 80 D9 E2 31 1F 43 68 
+  00B0: 65 61 74 20 66 6F 6F 74 70 72 69 6E 74 20 28 6F 
+  00C0: 72 20 6E 65 77 65 72 29 20 73 70 6F 74 74 65 64 
+  00D0: 00 4A 16 1C 80 D9 E2 31 1F 20 2D 20 72 65 73 65 
+  00E0: 74 74 69 6E 67 20 66 6F 6F 74 70 72 69 6E 74 20 
+  00F0: 63 68 65 61 74 20 66 6C 61 67 00 4A 16 0F 01 C0 
+  0100: 33 42 32 FA 01 C0 33 42 32 1B 2B EF 00 00 00 00 
+  0110: 00 00 00 C0 03 42 32 16 16 04 00 C0 03 42 32 06 
+  0120: FE 01 07 FE 01 9A 1B 2B EF 00 00 00 00 00 00 00 
+  0130: C0 03 42 32 16 92 01 C0 33 42 32 26 16 16 07 FE 
+  0140: 01 B0 BA AF 35 A0 2C E3 22 E0 D3 63 2B 00 00 35 
+  0150: 20 10 42 32 80 F7 48 32 00 00 10 00 C0 03 42 32 
+  0160: 01 C0 42 42 32 35 A0 2C E3 22 E0 D3 63 2B 00 00 
+  0170: 01 00 06 BD 33 16 16 01 00 36 42 32 16 1C 80 D9 
+  0180: E2 31 1F 4E 65 78 74 20 66 6F 6F 74 70 72 69 6E 
+  0190: 74 20 77 69 74 68 69 6E 20 72 61 6E 67 65 20 62 
+  01A0: 75 74 20 6F 62 73 63 75 72 65 64 00 4A 16 1C 80 
+  01B0: D9 E2 31 1F 20 2D 20 63 68 65 61 74 69 6E 67 20 
+  01C0: 74 6F 20 61 63 71 75 69 72 65 20 74 61 72 67 65 
+  01D0: 74 00 4A 16 14 2D 01 60 30 42 32 27 0F 01 C0 33 
+  01E0: 42 32 FA 01 C0 33 42 32 1B 2B EF 00 00 00 00 00 
+  01F0: 00 00 C0 03 42 32 16 16 04 00 C0 03 42 32 A6 00 
+  0200: C0 03 42 32 16 06 0F 00 04 1D FF FF FF FF 04 3A 
+  0210: 60 03 42 32 
+
+===== MPawnBossBaneTitanBase.GetYoungestFootprint flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.GetYoungestFootprint: 113 bytes (script array at +0x44)
+  @001 op=00 IntProperty:footprint_index
+  @008 op=01 ArrayProperty:aFootprints
+  @013 op=00 IntProperty:footprint_index
+  @01E call GetFootprintTimestamp
+  @027 op=00 IntProperty:footprint_index
+  @02D op=01 FloatProperty:fCurrentTargetTimeStamp
+  @03A op=01 IntProperty:CurrentFootprintCreationIndex
+  @040 op=01 IntProperty:CurrentFootprintCreationIndex
+  @045 call GetFootprintCreationIndex
+  @04E op=00 IntProperty:footprint_index
+  @056 op=00 IntProperty:footprint_index
+  @05C op=00 IntProperty:footprint_index
+  @06C op=3A IntProperty:ReturnValue
+  raw:
+  0000: 0F 00 00 03 42 32 93 36 01 C0 42 42 32 26 16 07 
+  0010: 65 00 99 00 00 03 42 32 25 16 07 39 00 B0 1B 2D 
+  0020: EF 00 00 00 00 00 00 00 00 03 42 32 16 01 40 3B 
+  0030: 42 32 16 04 1D FF FF FF FF 0F 01 C0 33 42 32 FA 
+  0040: 01 C0 33 42 32 1B 2B EF 00 00 00 00 00 00 00 00 
+  0050: 03 42 32 16 16 04 00 00 03 42 32 A6 00 00 03 42 
+  0060: 32 16 06 0F 00 04 1D FF FF FF FF 04 3A A0 02 42 
+  0070: 32 
+
+===== MPawnBossBaneTitanBase.GetNextFootprintDirectionAfterXDist flags=4341762 iNative=0
+BmGame.MPawnBossBaneTitanBase.GetNextFootprintDirectionAfterXDist: 325 bytes (script array at +0x44)
+  @003 op=00 IntProperty:footprint_index
+  @00D op=00 IntProperty:footprint_index
+  @013 op=01 ArrayProperty:aFootprints
+  @01D call GetFootprintTimestamp
+  @026 op=00 IntProperty:footprint_index
+  @02C op=01 FloatProperty:fCurrentTargetTimeStamp
+  @033 op=00 FloatProperty:footprintDist
+  @038 op=1C Function:VSizeSq2D
+  @03E call GetFootprintLocation
+  @047 op=00 IntProperty:footprint_index
+  @04D op=01 StructProperty:Location
+  @058 op=00 FloatProperty:footprintDist
+  @05D op=00 FloatProperty:fPastDistanceSq
+  @067 op=48 StructProperty:vFirstFootPrint
+  @07B op=48 StructProperty:vFirstFootPrint
+  @080 call GetFootprintLocation
+  @089 op=00 IntProperty:footprint_index
+  @094 op=00 IntProperty:footprint_index
+  @09B op=01 ArrayProperty:aFootprints
+  @0A7 op=00 IntProperty:footprint_index
+  @0B0 op=48 StructProperty:vSecondFootprint
+  @0B5 call GetFootprintLocation
+  @0BF op=00 IntProperty:footprint_index
+  @0CE op=48 StructProperty:vSecondFootprint
+  @0D3 call GetFootprintLocation
+  @0DC op=00 IntProperty:footprint_index
+  @0E6 op=00 IntProperty:footprint_index
+  @0F4 op=48 StructProperty:vFirstFootPrint
+  @10B op=48 StructProperty:vSecondFootprint
+  @122 op=48 StructProperty:vSecondFootprint
+  @127 op=48 StructProperty:vFirstFootPrint
+  @140 op=3A StructProperty:ReturnValue
+  raw:
+  0000: 0B 0B 0F 00 E0 01 42 32 25 07 EF 00 96 00 E0 01 
+  0010: 42 32 36 01 C0 42 42 32 16 07 E5 00 B1 1B 2D EF 
+  0020: 00 00 00 00 00 00 00 E0 01 42 32 16 01 40 3B 42 
+  0030: 32 16 0F 00 40 02 42 32 1C C0 67 63 2B D8 1B 2C 
+  0040: EF 00 00 00 00 00 00 00 E0 01 42 32 16 01 00 06 
+  0050: BD 33 16 16 07 E5 00 B1 00 40 02 42 32 00 60 00 
+  0060: 42 32 16 07 CD 00 D9 48 C0 00 42 32 23 00 00 00 
+  0070: 00 00 00 00 00 00 00 00 00 16 0F 48 C0 00 42 32 
+  0080: 1B 2C EF 00 00 00 00 00 00 00 E0 01 42 32 16 07 
+  0090: CA 00 82 9A 00 E0 01 42 32 93 36 01 C0 42 42 32 
+  00A0: 26 16 16 18 09 00 9B 00 E0 01 42 32 25 16 16 0F 
+  00B0: 48 20 01 42 32 1B 2C EF 00 00 00 00 00 00 93 00 
+  00C0: E0 01 42 32 26 16 16 06 EF 00 06 E5 00 0F 48 20 
+  00D0: 01 42 32 1B 2C EF 00 00 00 00 00 00 00 E0 01 42 
+  00E0: 32 16 06 EF 00 A5 00 E0 01 42 32 16 06 09 00 07 
+  00F0: 31 01 82 DA 48 C0 00 42 32 23 00 00 00 00 00 00 
+  0100: 00 00 00 00 00 00 16 18 15 00 DA 48 20 01 42 32 
+  0110: 23 00 00 00 00 00 00 00 00 00 00 00 00 16 16 04 
+  0120: E2 D8 48 20 01 42 32 48 C0 00 42 32 16 16 06 3F 
+  0130: 01 04 23 00 00 00 00 00 00 00 00 00 00 00 00 04 
+  0140: 3A 80 01 42 32 
+
+===== MPawnBossBaneTitanBase.AreFootprintsLeadingBaneInCircles flags=8519682 iNative=0
+BmGame.MPawnBossBaneTitanBase.AreFootprintsLeadingBaneInCircles: 667 bytes (script array at +0x44)
+  @001 op=00 IntProperty:footprint_index
+  @007 op=00 IntProperty:current_footprint
+  @012 op=00 IntProperty:footprint_index
+  @020 op=35 FloatProperty:TimeStamp
+  @024 op=32 ScriptStruct:Footprint
+  @02C op=00 IntProperty:current_footprint
+  @031 op=01 ArrayProperty:aFootprints
+  @036 op=35 FloatProperty:TimeStamp
+  @03A op=32 ScriptStruct:Footprint
+  @042 op=00 IntProperty:footprint_index
+  @047 op=01 ArrayProperty:aFootprints
+  @058 op=35 StructProperty:Location
+  @05C op=32 ScriptStruct:Footprint
+  @064 op=00 IntProperty:current_footprint
+  @069 op=01 ArrayProperty:aFootprints
+  @06E op=35 StructProperty:Location
+  @072 op=32 ScriptStruct:Footprint
+  @07A op=00 IntProperty:footprint_index
+  @07F op=01 ArrayProperty:aFootprints
+  @092 call HasLineOfSightToFootprint
+  @09B op=00 IntProperty:footprint_index
+  @0A3 op=00 FloatProperty:angle_traversed
+  @0A8 call GetFootprintCircleAngleTraversed
+  @0B1 op=00 IntProperty:footprint_index
+  @0B6 op=00 IntProperty:current_footprint
+  @0BB op=00 StructProperty:CircleCentre
+  @0C0 op=00 StructProperty:CircleBounds
+  @0CB op=00 FloatProperty:angle_traversed
+  @0DF op=00 FloatProperty:FootPrintAngle
+  @0E4 call GetAngleToFootprint
+  @0ED op=00 StructProperty:CircleCentre
+  @0F2 op=35 StructProperty:Location
+  @0F6 op=32 ScriptStruct:Footprint
+  @0FE op=00 IntProperty:current_footprint
+  @103 op=01 ArrayProperty:aFootprints
+  @10C call IsSameCircleAsPrevious
+  @115 op=00 IntProperty:current_footprint
+  @11A op=00 StructProperty:CircleCentre
+  @11F op=00 StructProperty:CircleBounds
+  @126 op=01 StructProperty:vFootprintCircleCentre
+  @12D op=01 StructProperty:vFootprintCircleCentre
+  @132 op=00 StructProperty:CircleCentre
+  @13E op=01 FloatProperty:fFootprintCircleRadiusSquared
+  @145 op=01 FloatProperty:fFootprintCircleRadiusSquared
+  @14C op=00 StructProperty:CircleBounds
+  @15E op=01 FloatProperty:fFootprintCircleTotalBaneAngle
+  @163 call GetAngleIncrease
+  @16C op=01 FloatProperty:fFootprintCirclePreviousBaneAngle
+  @171 op=00 FloatProperty:FootPrintAngle
+  @17D op=01 FloatProperty:fFootprintCircleTotalBaneAngle
+  @18A op=00 IntProperty:CurrentCircleYaw
+  @192 call GetAngleToFootprint
+  @19B op=00 StructProperty:CircleCentre
+  @1A0 op=01 StructProperty:Location
+  @1AD op=35 IntProperty:Yaw
+  @1B1 op=22 ScriptStruct:Rotator
+  @1B8 op=00 StructProperty:PredictedBatmanRotator
+  @1C2 op=00 IntProperty:CurrentCircleYaw
+  @1D7 op=00 FloatProperty:angle_traversed
+  @1ED op=00 StructProperty:PredictedBatmanPosition
+  @1F3 op=00 StructProperty:CircleCentre
+  @1FC op=00 StructProperty:PredictedBatmanRotator
+  @201 op=00 StructProperty:CircleBounds
+  @209 op=01 FloatProperty:fCircularTrailDetectedCountdown
+  @214 op=01 StructProperty:vCircularTrailPredictedPosition
+  @219 call FindClosestFootprintLocationInRange
+  @222 op=00 StructProperty:PredictedBatmanPosition
+  @227 op=00 IntProperty:footprint_index
+  @22C op=00 IntProperty:current_footprint
+  @238 op=01 StructProperty:vFootprintCircleCentre
+  @23D op=00 StructProperty:CircleCentre
+  @243 op=01 FloatProperty:fFootprintCircleTotalBaneAngle
+  @24E op=01 FloatProperty:fFootprintCircleRadiusSquared
+  @255 op=00 StructProperty:CircleBounds
+  @261 op=01 FloatProperty:fFootprintCirclePreviousTimestamp
+  @266 op=35 FloatProperty:TimeStamp
+  @26A op=32 ScriptStruct:Footprint
+  @272 op=00 IntProperty:current_footprint
+  @277 op=01 ArrayProperty:aFootprints
+  @27D op=01 FloatProperty:fFootprintCirclePreviousBaneAngle
+  @282 op=00 FloatProperty:FootPrintAngle
+  @28A op=00 IntProperty:footprint_index
+  @296 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 0F 00 20 FD 49 32 93 00 60 FC 49 32 26 16 07 93 
+  0010: 02 99 00 20 FD 49 32 25 16 07 89 02 82 82 B1 AF 
+  0020: 35 80 10 42 32 80 F7 48 32 00 00 10 00 60 FC 49 
+  0030: 32 01 C0 42 42 32 35 80 10 42 32 80 F7 48 32 00 
+  0040: 00 10 00 20 FD 49 32 01 C0 42 42 32 16 38 3F 2C 
+  0050: 05 16 18 3A 00 B0 E4 D8 35 20 10 42 32 80 F7 48 
+  0060: 32 00 00 10 00 60 FC 49 32 01 C0 42 42 32 35 20 
+  0070: 10 42 32 80 F7 48 32 00 00 10 00 20 FD 49 32 01 
+  0080: C0 42 42 32 16 16 38 3F 1D 40 9C 00 00 16 16 18 
+  0090: 10 00 1B 9E F7 00 00 00 00 00 00 00 20 FD 49 32 
+  00A0: 16 16 0F 00 80 FD 49 32 1B 29 EF 00 00 00 00 00 
+  00B0: 00 00 20 FD 49 32 00 60 FC 49 32 00 E0 FD 49 32 
+  00C0: 00 40 FE 49 32 16 07 89 02 B1 BA 00 80 FD 49 32 
+  00D0: 16 AB 1E DB 0F 49 40 1E 00 00 C0 3F 16 16 0F 00 
+  00E0: 00 00 42 32 1B 37 ED 00 00 00 00 00 00 00 E0 FD 
+  00F0: 49 32 35 20 10 42 32 80 F7 48 32 00 00 10 00 60 
+  0100: FC 49 32 01 C0 42 42 32 16 07 37 02 1B 39 00 01 
+  0110: 00 00 00 00 00 00 60 FC 49 32 00 E0 FD 49 32 00 
+  0120: 40 FE 49 32 16 0F 01 60 36 42 32 D6 D7 01 60 36 
+  0130: 42 32 00 E0 FD 49 32 16 38 3F 2C 02 16 0F 01 C0 
+  0140: 36 42 32 AC AE 01 C0 36 42 32 E4 D6 00 40 FE 49 
+  0150: 32 38 3F 2C 02 16 16 16 38 3F 2C 02 16 B8 01 E0 
+  0160: 37 42 32 1B 36 ED 00 00 00 00 00 00 01 80 37 42 
+  0170: 32 00 00 00 42 32 16 16 07 34 02 B1 BA 01 E0 37 
+  0180: 42 32 16 1E DB 0F 49 40 16 0F 00 00 FF 49 32 38 
+  0190: 44 AB 1B 37 ED 00 00 00 00 00 00 00 E0 FD 49 32 
+  01A0: 01 00 06 BD 33 16 1E 83 F9 22 46 16 0F 35 A0 FE 
+  01B0: E3 22 20 D5 63 2B 00 01 00 60 FF 49 32 38 44 AE 
+  01C0: 38 3F 00 00 FF 49 32 AB AB 38 3F 2C 5A 1E 61 0B 
+  01D0: 36 43 16 38 3F 45 B1 00 80 FD 49 32 38 3F 25 16 
+  01E0: 05 00 1D FF FF FF FF 01 00 26 16 16 0F 00 A0 FE 
+  01F0: 49 32 D7 00 E0 FD 49 32 61 28 38 39 00 60 FF 49 
+  0200: 32 00 40 FE 49 32 16 16 0F 01 40 38 42 32 1E 00 
+  0210: 00 80 3F 0F 01 A0 38 42 32 1B 50 E5 00 00 00 00 
+  0220: 00 00 00 A0 FE 49 32 00 20 FD 49 32 00 60 FC 49 
+  0230: 32 16 04 27 06 60 02 0F 01 60 36 42 32 00 E0 FD 
+  0240: 49 32 0F 01 E0 37 42 32 1E 00 00 00 00 0F 01 C0 
+  0250: 36 42 32 E4 D6 00 40 FE 49 32 38 3F 2C 02 16 16 
+  0260: 0F 01 20 37 42 32 35 80 10 42 32 80 F7 48 32 00 
+  0270: 00 10 00 60 FC 49 32 01 C0 42 42 32 0F 01 80 37 
+  0280: 42 32 00 00 00 42 32 04 28 A6 00 20 FD 49 32 16 
+  0290: 06 0E 00 04 28 04 3A C0 FC 49 32 
+
+===== MPawnBossBaneTitanBase.IsSameCircleAsPrevious flags=8519682 iNative=0
+BmGame.MPawnBossBaneTitanBase.IsSameCircleAsPrevious: 106 bytes (script array at +0x44)
+  @004 op=01 FloatProperty:fFootprintCirclePreviousTimestamp
+  @014 op=35 FloatProperty:TimeStamp
+  @018 op=32 ScriptStruct:Footprint
+  @020 op=00 IntProperty:current_footprint
+  @025 op=01 ArrayProperty:aFootprints
+  @02A op=01 FloatProperty:fFootprintCirclePreviousTimestamp
+  @038 op=00 StructProperty:CentreDifference
+  @03E op=00 StructProperty:CircleCentre
+  @043 op=01 StructProperty:vFootprintCircleCentre
+  @04F op=00 StructProperty:CentreDifference
+  @05A op=01 FloatProperty:fFootprintCircleRadiusSquared
+  @065 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 07 0F 00 B0 01 20 37 42 32 38 3F 25 16 04 28 07 
+  0010: 37 00 B1 AF 35 80 10 42 32 80 F7 48 32 00 00 10 
+  0020: 00 80 FA 49 32 01 C0 42 42 32 01 20 37 42 32 16 
+  0030: 38 3F 2C 0A 16 04 28 0F 00 00 FC 49 32 D8 00 E0 
+  0040: FA 49 32 01 60 36 42 32 16 07 62 00 B1 E4 D6 00 
+  0050: 00 FC 49 32 38 3F 2C 02 16 16 01 C0 36 42 32 16 
+  0060: 04 28 04 27 04 3A A0 FB 49 32 
+
+===== MPawnBossBaneTitanBase.FindClosestFootprintLocationInRange flags=8519682 iNative=0
+BmGame.MPawnBossBaneTitanBase.FindClosestFootprintLocationInRange: 190 bytes (script array at +0x44)
+  @001 op=00 StructProperty:BestLocation
+  @006 op=35 StructProperty:Location
+  @00A op=32 ScriptStruct:Footprint
+  @012 op=00 IntProperty:starting_print
+  @017 op=01 ArrayProperty:aFootprints
+  @01D op=00 FloatProperty:BestSizeSq
+  @024 op=00 StructProperty:target_position
+  @029 op=00 StructProperty:BestLocation
+  @031 op=00 IntProperty:footprint_index
+  @037 op=00 IntProperty:starting_print
+  @042 op=00 IntProperty:footprint_index
+  @047 op=00 IntProperty:ending_print
+  @04E op=00 FloatProperty:TestSizeSq
+  @055 op=00 StructProperty:target_position
+  @05A op=35 StructProperty:Location
+  @05E op=32 ScriptStruct:Footprint
+  @066 op=00 IntProperty:footprint_index
+  @06B op=01 ArrayProperty:aFootprints
+  @076 op=00 FloatProperty:TestSizeSq
+  @07B op=00 FloatProperty:BestSizeSq
+  @082 op=00 FloatProperty:BestSizeSq
+  @087 op=00 FloatProperty:TestSizeSq
+  @08D op=00 StructProperty:BestLocation
+  @092 op=35 StructProperty:Location
+  @096 op=32 ScriptStruct:Footprint
+  @09E op=00 IntProperty:footprint_index
+  @0A3 op=01 ArrayProperty:aFootprints
+  @0A9 op=00 IntProperty:footprint_index
+  @0B3 op=00 StructProperty:BestLocation
+  @0B9 op=3A StructProperty:ReturnValue
+  raw:
+  0000: 0F 00 C0 F9 49 32 35 20 10 42 32 80 F7 48 32 00 
+  0010: 00 10 00 E0 F7 49 32 01 C0 42 42 32 0F 00 60 F9 
+  0020: 49 32 E4 D8 00 80 F7 49 32 00 C0 F9 49 32 16 16 
+  0030: 0F 00 20 FA 49 32 92 00 E0 F7 49 32 26 16 07 B2 
+  0040: 00 98 00 20 FA 49 32 00 40 F8 49 32 16 0F 00 00 
+  0050: F9 49 32 E4 D8 00 80 F7 49 32 35 20 10 42 32 80 
+  0060: F7 48 32 00 00 10 00 20 FA 49 32 01 C0 42 42 32 
+  0070: 16 16 07 A8 00 B0 00 00 F9 49 32 00 60 F9 49 32 
+  0080: 16 0F 00 60 F9 49 32 00 00 F9 49 32 0F 00 C0 F9 
+  0090: 49 32 35 20 10 42 32 80 F7 48 32 00 00 10 00 20 
+  00A0: FA 49 32 01 C0 42 42 32 A5 00 20 FA 49 32 16 06 
+  00B0: 3E 00 04 00 C0 F9 49 32 04 3A A0 F8 49 32 
+
+===== MPawnBossBaneTitanBase.GetFootprintCircleAngleTraversed flags=12713986 iNative=0
+BmGame.MPawnBossBaneTitanBase.GetFootprintCircleAngleTraversed: 609 bytes (script array at +0x44)
+  @001 op=00 StructProperty:size_min
+  @006 op=35 StructProperty:Location
+  @00A op=32 ScriptStruct:Footprint
+  @012 op=00 IntProperty:starting_print
+  @017 op=01 ArrayProperty:aFootprints
+  @01D op=00 StructProperty:size_max
+  @022 op=35 StructProperty:Location
+  @026 op=32 ScriptStruct:Footprint
+  @02E op=00 IntProperty:starting_print
+  @033 op=01 ArrayProperty:aFootprints
+  @039 op=00 IntProperty:footprint_index
+  @03F op=00 IntProperty:starting_print
+  @04A op=00 IntProperty:footprint_index
+  @04F op=00 IntProperty:ending_print
+  @056 op=35 FloatProperty:X
+  @05A op=22 ScriptStruct:Vector
+  @061 op=00 StructProperty:size_min
+  @067 op=35 FloatProperty:X
+  @06B op=22 ScriptStruct:Vector
+  @072 op=00 StructProperty:size_min
+  @077 op=35 FloatProperty:X
+  @07B op=22 ScriptStruct:Vector
+  @082 op=35 StructProperty:Location
+  @086 op=32 ScriptStruct:Footprint
+  @08E op=00 IntProperty:footprint_index
+  @093 op=01 ArrayProperty:aFootprints
+  @09A op=35 FloatProperty:Y
+  @09E op=22 ScriptStruct:Vector
+  @0A5 op=00 StructProperty:size_min
+  @0AB op=35 FloatProperty:Y
+  @0AF op=22 ScriptStruct:Vector
+  @0B6 op=00 StructProperty:size_min
+  @0BB op=35 FloatProperty:Y
+  @0BF op=22 ScriptStruct:Vector
+  @0C6 op=35 StructProperty:Location
+  @0CA op=32 ScriptStruct:Footprint
+  @0D2 op=00 IntProperty:footprint_index
+  @0D7 op=01 ArrayProperty:aFootprints
+  @0DE op=35 FloatProperty:X
+  @0E2 op=22 ScriptStruct:Vector
+  @0E9 op=00 StructProperty:size_max
+  @0EF op=35 FloatProperty:X
+  @0F3 op=22 ScriptStruct:Vector
+  @0FA op=00 StructProperty:size_max
+  @0FF op=35 FloatProperty:X
+  @103 op=22 ScriptStruct:Vector
+  @10A op=35 StructProperty:Location
+  @10E op=32 ScriptStruct:Footprint
+  @116 op=00 IntProperty:footprint_index
+  @11B op=01 ArrayProperty:aFootprints
+  @122 op=35 FloatProperty:Y
+  @126 op=22 ScriptStruct:Vector
+  @12D op=00 StructProperty:size_max
+  @133 op=35 FloatProperty:Y
+  @137 op=22 ScriptStruct:Vector
+  @13E op=00 StructProperty:size_max
+  @143 op=35 FloatProperty:Y
+  @147 op=22 ScriptStruct:Vector
+  @14E op=35 StructProperty:Location
+  @152 op=32 ScriptStruct:Footprint
+  @15A op=00 IntProperty:footprint_index
+  @15F op=01 ArrayProperty:aFootprints
+  @166 op=00 IntProperty:footprint_index
+  @170 op=48 StructProperty:CircleBounds
+  @176 op=00 StructProperty:size_max
+  @17B op=00 StructProperty:size_min
+  @186 op=48 StructProperty:CircleBounds
+  @19B op=48 StructProperty:CircleCentre
+  @1A2 op=00 StructProperty:size_min
+  @1A7 op=00 StructProperty:size_max
+  @1B3 op=00 FloatProperty:current_angle
+  @1B8 call GetAngleToFootprint
+  @1C1 op=48 StructProperty:CircleCentre
+  @1C6 op=35 StructProperty:Location
+  @1CA op=32 ScriptStruct:Footprint
+  @1D2 op=00 IntProperty:starting_print
+  @1D7 op=01 ArrayProperty:aFootprints
+  @1DE op=00 IntProperty:footprint_index
+  @1E4 op=00 IntProperty:starting_print
+  @1EF op=00 IntProperty:footprint_index
+  @1F4 op=00 IntProperty:ending_print
+  @1FB op=00 FloatProperty:test_angle
+  @200 call GetAngleToFootprint
+  @209 op=48 StructProperty:CircleCentre
+  @20E op=35 StructProperty:Location
+  @212 op=32 ScriptStruct:Footprint
+  @21A op=00 IntProperty:footprint_index
+  @21F op=01 ArrayProperty:aFootprints
+  @226 op=00 FloatProperty:total_angle
+  @22B call GetAngleIncrease
+  @234 op=00 FloatProperty:current_angle
+  @239 op=00 FloatProperty:test_angle
+  @241 op=00 FloatProperty:current_angle
+  @246 op=00 FloatProperty:test_angle
+  @24C op=00 IntProperty:footprint_index
+  @256 op=00 FloatProperty:total_angle
+  @25C op=3A FloatProperty:ReturnValue
+  raw:
+  0000: 0F 00 40 F5 49 32 35 20 10 42 32 80 F7 48 32 00 
+  0010: 00 10 00 60 F3 49 32 01 C0 42 42 32 0F 00 A0 F5 
+  0020: 49 32 35 20 10 42 32 80 F7 48 32 00 00 10 00 60 
+  0030: F3 49 32 01 C0 42 42 32 0F 00 20 F7 49 32 92 00 
+  0040: 60 F3 49 32 26 16 07 6F 01 98 00 20 F7 49 32 00 
+  0050: C0 F3 49 32 16 0F 35 60 FF E3 22 E0 D3 63 2B 00 
+  0060: 01 00 40 F5 49 32 F4 35 60 FF E3 22 E0 D3 63 2B 
+  0070: 00 00 00 40 F5 49 32 35 60 FF E3 22 E0 D3 63 2B 
+  0080: 00 00 35 20 10 42 32 80 F7 48 32 00 00 10 00 20 
+  0090: F7 49 32 01 C0 42 42 32 16 0F 35 80 DC E3 22 E0 
+  00A0: D3 63 2B 00 01 00 40 F5 49 32 F4 35 80 DC E3 22 
+  00B0: E0 D3 63 2B 00 00 00 40 F5 49 32 35 80 DC E3 22 
+  00C0: E0 D3 63 2B 00 00 35 20 10 42 32 80 F7 48 32 00 
+  00D0: 00 10 00 20 F7 49 32 01 C0 42 42 32 16 0F 35 60 
+  00E0: FF E3 22 E0 D3 63 2B 00 01 00 A0 F5 49 32 F5 35 
+  00F0: 60 FF E3 22 E0 D3 63 2B 00 00 00 A0 F5 49 32 35 
+  0100: 60 FF E3 22 E0 D3 63 2B 00 00 35 20 10 42 32 80 
+  0110: F7 48 32 00 00 10 00 20 F7 49 32 01 C0 42 42 32 
+  0120: 16 0F 35 80 DC E3 22 E0 D3 63 2B 00 01 00 A0 F5 
+  0130: 49 32 F5 35 80 DC E3 22 E0 D3 63 2B 00 00 00 A0 
+  0140: F5 49 32 35 80 DC E3 22 E0 D3 63 2B 00 00 35 20 
+  0150: 10 42 32 80 F7 48 32 00 00 10 00 20 F7 49 32 01 
+  0160: C0 42 42 32 16 A5 00 20 F7 49 32 16 06 46 00 0F 
+  0170: 48 80 F4 49 32 D8 00 A0 F5 49 32 00 40 F5 49 32 
+  0180: 16 07 9A 01 B0 E4 48 80 F4 49 32 16 38 3F 1D 40 
+  0190: 9C 00 00 16 04 1E 00 00 00 00 0F 48 20 F4 49 32 
+  01A0: D6 D7 00 40 F5 49 32 00 A0 F5 49 32 16 38 3F 2C 
+  01B0: 02 16 0F 00 00 F6 49 32 1B 37 ED 00 00 00 00 00 
+  01C0: 00 48 20 F4 49 32 35 20 10 42 32 80 F7 48 32 00 
+  01D0: 00 10 00 60 F3 49 32 01 C0 42 42 32 16 0F 00 20 
+  01E0: F7 49 32 92 00 60 F3 49 32 26 16 07 55 02 98 00 
+  01F0: 20 F7 49 32 00 C0 F3 49 32 16 0F 00 C0 F6 49 32 
+  0200: 1B 37 ED 00 00 00 00 00 00 48 20 F4 49 32 35 20 
+  0210: 10 42 32 80 F7 48 32 00 00 10 00 20 F7 49 32 01 
+  0220: C0 42 42 32 16 B8 00 60 F6 49 32 1B 36 ED 00 00 
+  0230: 00 00 00 00 00 00 F6 49 32 00 C0 F6 49 32 16 16 
+  0240: 0F 00 00 F6 49 32 00 C0 F6 49 32 A5 00 20 F7 49 
+  0250: 32 16 06 EB 01 04 00 60 F6 49 32 04 3A E0 F4 49 
+  0260: 32 
+
+===== MPawnBossBaneTitanBase.GetAngleToFootprint flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.GetAngleToFootprint: 41 bytes (script array at +0x44)
+  @004 op=35 IntProperty:Yaw
+  @008 op=22 ScriptStruct:Rotator
+  @012 op=00 StructProperty:footprint_loc
+  @017 op=00 StructProperty:centre
+  @024 op=3A FloatProperty:ReturnValue
+  raw:
+  0000: 04 AB 38 3F 35 A0 FE E3 22 20 D5 63 2B 01 00 38 
+  0010: 50 D8 00 A0 F2 49 32 00 40 F2 49 32 16 1E DB 0F 
+  0020: C9 38 16 04 3A 00 F3 49 32 
+
+===== MPawnBossBaneTitanBase.GetAngleIncrease flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.GetAngleIncrease: 167 bytes (script array at +0x44)
+  @001 op=00 FloatProperty:increase
+  @007 op=00 FloatProperty:next_angle
+  @00C op=00 FloatProperty:current_angle
+  @016 op=00 FloatProperty:increase
+  @022 op=00 FloatProperty:increase
+  @039 op=00 FloatProperty:increase
+  @05A op=00 FloatProperty:increase
+  @068 op=00 FloatProperty:increase
+  @080 op=00 FloatProperty:increase
+  @09C op=00 FloatProperty:increase
+  @0A2 op=3A FloatProperty:ReturnValue
+  raw:
+  0000: 0F 00 E0 F1 49 32 AF 00 20 F1 49 32 00 C0 F0 49 
+  0010: 32 16 07 56 00 B1 00 E0 F1 49 32 1E DB 0F 49 40 
+  0020: 16 B9 00 E0 F1 49 32 AB AB 38 3F 2C 02 1E DB 0F 
+  0030: 49 40 16 38 3F 38 44 AC AE 00 E0 F1 49 32 1E DB 
+  0040: 0F 49 40 16 AB 1E 00 00 00 40 1E DB 0F 49 40 16 
+  0050: 16 16 16 06 9B 00 07 9B 00 B0 00 E0 F1 49 32 A9 
+  0060: 1E DB 0F 49 40 16 16 B8 00 E0 F1 49 32 AB AB 38 
+  0070: 3F 2C 02 1E DB 0F 49 40 16 38 3F 38 44 AC AE A9 
+  0080: 00 E0 F1 49 32 16 1E DB 0F 49 40 16 AB 1E 00 00 
+  0090: 00 40 1E DB 0F 49 40 16 16 16 16 04 00 E0 F1 49 
+  00A0: 32 04 3A 80 F1 49 32 
+
+===== MPawnBossBaneTitanBase.PlaceFootprint flags=8519682 iNative=0
+BmGame.MPawnBossBaneTitanBase.PlaceFootprint: 939 bytes (script array at +0x44)
+  @007 call IsPlayerInGrate
+  @014 call IsPlayerInVent
+  @024 op=01 ObjectProperty:PlayerPawn
+  @02A op=00 ObjectProperty:Base
+  @030 op=01 ObjectProperty:Base
+  @03E op=01 ObjectProperty:PlayerPawn
+  @044 op=00 ObjectProperty:Controller
+  @04A op=01 ObjectProperty:Controller
+  @050 op=00 ObjectProperty:ReturnValue
+  @056 op=1C Function:GetCurrentHidePoint
+  @063 op=2E Class:StaticMeshActorBase
+  @069 op=01 ObjectProperty:PlayerPawn
+  @06F op=00 ObjectProperty:Base
+  @075 op=01 ObjectProperty:Base
+  @07B op=00 BoolProperty:bRailing
+  @082 op=01 BoolProperty:bRailing
+  @08F op=01 BoolProperty:NextFootprintCanBeConsideredContinuous
+  @096 op=01 IntProperty:FootprintCreationIndexCounter
+  @09E op=01 BoolProperty:NextFootprintCanBeConsideredContinuous
+  @0A5 op=00 IntProperty:array_index
+  @0AB op=01 ArrayProperty:aFootprints
+  @0B1 op=01 FloatProperty:fTimeSinceFootprintPlaced
+  @0BC op=01 ArrayProperty:aFootprints
+  @0C4 op=35 StructProperty:Location
+  @0C8 op=32 ScriptStruct:Footprint
+  @0D0 op=00 IntProperty:array_index
+  @0D5 op=01 ArrayProperty:aFootprints
+  @0DB op=01 ObjectProperty:PlayerPawn
+  @0E1 op=00 StructProperty:Location
+  @0E7 op=01 StructProperty:Location
+  @0ED op=35 FloatProperty:Z
+  @0F1 op=22 ScriptStruct:Vector
+  @0F8 op=35 StructProperty:Location
+  @0FC op=32 ScriptStruct:Footprint
+  @104 op=00 IntProperty:array_index
+  @109 op=01 ArrayProperty:aFootprints
+  @111 op=01 ObjectProperty:PlayerPawn
+  @117 op=00 ComponentProperty:CylinderComponent
+  @11D op=01 ComponentProperty:CylinderComponent
+  @123 op=00 FloatProperty:CollisionHeight
+  @129 op=01 FloatProperty:CollisionHeight
+  @135 op=35 FloatProperty:TimeStamp
+  @139 op=32 ScriptStruct:Footprint
+  @141 op=00 IntProperty:array_index
+  @146 op=01 ArrayProperty:aFootprints
+  @14C op=01 ObjectProperty:WorldInfo
+  @152 op=00 FloatProperty:TimeSeconds
+  @158 op=01 FloatProperty:TimeSeconds
+  @15E op=35 IntProperty:FootprintCreationIndex
+  @162 op=32 ScriptStruct:Footprint
+  @16A op=00 IntProperty:array_index
+  @16F op=01 ArrayProperty:aFootprints
+  @175 op=01 IntProperty:FootprintCreationIndexCounter
+  @17F op=00 IntProperty:array_index
+  @18C op=35 StructProperty:Location
+  @190 op=32 ScriptStruct:Footprint
+  @198 op=00 IntProperty:array_index
+  @19D op=01 ArrayProperty:aFootprints
+  @1A2 op=01 StructProperty:LastVisibleFootprintLocation
+  @1B2 op=00 StructProperty:dir_vector
+  @1B8 op=35 StructProperty:Location
+  @1BC op=32 ScriptStruct:Footprint
+  @1C4 op=00 IntProperty:array_index
+  @1C9 op=01 ArrayProperty:aFootprints
+  @1CE op=35 StructProperty:Location
+  @1D2 op=32 ScriptStruct:Footprint
+  @1DB op=00 IntProperty:array_index
+  @1E2 op=01 ArrayProperty:aFootprints
+  @1E9 op=00 StructProperty:leftright_vector
+  @1F0 op=00 StructProperty:dir_vector
+  @205 op=00 StructProperty:spawn_location
+  @20B op=01 ObjectProperty:PlayerPawn
+  @211 op=00 StructProperty:Location
+  @217 op=01 StructProperty:Location
+  @21D op=35 FloatProperty:Z
+  @221 op=22 ScriptStruct:Vector
+  @228 op=00 StructProperty:spawn_location
+  @230 op=01 ObjectProperty:PlayerPawn
+  @236 op=00 ComponentProperty:CylinderComponent
+  @23C op=01 ComponentProperty:CylinderComponent
+  @242 op=00 FloatProperty:CollisionHeight
+  @248 op=01 FloatProperty:CollisionHeight
+  @256 op=35 IntProperty:RailingIndex
+  @25A op=31 ScriptStruct:RailingInfo
+  @262 op=01 ObjectProperty:PlayerPawn
+  @268 op=00 StructProperty:CurrentRailing
+  @26E op=01 StructProperty:CurrentRailing
+  @27A op=00 StructProperty:spawn_direction
+  @27F call GetCurrentRailDirection
+  @288 op=00 StructProperty:dir_vector
+  @292 op=00 StructProperty:spawn_location
+  @298 op=00 StructProperty:leftright_vector
+  @2A2 op=01 IntProperty:FootprintCreationIndexCounter
+  @2BA op=00 StructProperty:spawn_direction
+  @2C2 op=00 StructProperty:leftright_vector
+  @2C8 op=01 ObjectProperty:PlayerPawn
+  @2CE op=00 StructProperty:Floor
+  @2D4 op=01 StructProperty:Floor
+  @2DB op=35 FloatProperty:Z
+  @2DF op=22 ScriptStruct:Vector
+  @2E6 op=00 StructProperty:spawn_location
+  @2ED op=35 FloatProperty:Z
+  @2F1 op=22 ScriptStruct:Vector
+  @2FA op=00 StructProperty:spawn_direction
+  @307 op=00 StructProperty:spawn_location
+  @30C call ReturnNavSafePosition
+  @315 op=00 StructProperty:spawn_location
+  @31D op=35 StructProperty:PrintSpawnLocation
+  @321 op=32 ScriptStruct:Footprint
+  @329 op=00 IntProperty:array_index
+  @32E op=01 ArrayProperty:aFootprints
+  @333 op=00 StructProperty:spawn_location
+  @339 op=35 IntProperty:Pitch
+  @33D op=22 ScriptStruct:Rotator
+  @344 op=00 StructProperty:spawn_direction
+  @34B op=35 StructProperty:PrintSpawnRotation
+  @34F op=32 ScriptStruct:Footprint
+  @357 op=00 IntProperty:array_index
+  @35C op=01 ArrayProperty:aFootprints
+  @361 op=00 StructProperty:spawn_direction
+  @368 op=35 BoolProperty:CanBeDisplayed
+  @36C op=32 ScriptStruct:Footprint
+  @374 op=00 IntProperty:array_index
+  @379 op=01 ArrayProperty:aFootprints
+  @386 op=00 IntProperty:array_index
+  @38E op=01 StructProperty:LastVisibleFootprintLocation
+  @393 op=35 StructProperty:Location
+  @397 op=32 ScriptStruct:Footprint
+  @39F op=00 IntProperty:array_index
+  @3A4 op=01 ArrayProperty:aFootprints
+  raw:
+  0000: 07 8A 00 84 84 84 84 1B E5 FF 00 00 00 00 00 00 
+  0010: 16 18 0B 00 1B E7 FF 00 00 00 00 00 00 16 16 18 
+  0020: 16 00 72 19 01 80 3D 42 32 05 00 A0 0B BD 33 00 
+  0030: 01 A0 0B BD 33 2A 16 16 18 24 00 77 19 19 01 80 
+  0040: 3D 42 32 05 00 80 58 33 31 00 01 80 58 33 31 06 
+  0050: 00 E0 B2 DD 31 00 1C 00 A0 DB 31 16 2A 16 16 18 
+  0060: 26 00 50 2E 00 70 A2 20 19 01 80 3D 42 32 05 00 
+  0070: A0 0B BD 33 00 01 A0 0B BD 33 06 00 E0 31 03 34 
+  0080: 00 2D 01 E0 31 03 34 16 04 0B 07 A4 00 81 2D 01 
+  0090: 00 30 42 32 16 A5 01 60 33 42 32 16 14 2D 01 00 
+  00A0: 30 42 32 27 0F 00 E0 EE 49 32 36 01 C0 42 42 32 
+  00B0: 0F 01 A0 32 42 32 1E 00 00 00 00 54 01 C0 42 42 
+  00C0: 32 26 16 0F 35 20 10 42 32 80 F7 48 32 00 01 10 
+  00D0: 00 E0 EE 49 32 01 C0 42 42 32 19 01 80 3D 42 32 
+  00E0: 05 00 00 06 BD 33 00 01 00 06 BD 33 B9 35 A0 2C 
+  00F0: E3 22 E0 D3 63 2B 00 00 35 20 10 42 32 80 F7 48 
+  0100: 32 00 01 10 00 E0 EE 49 32 01 C0 42 42 32 AF 19 
+  0110: 19 01 80 3D 42 32 05 00 40 71 F3 33 00 01 40 71 
+  0120: F3 33 05 00 E0 D0 31 31 00 01 E0 D0 31 31 38 3F 
+  0130: 2C 0A 16 16 0F 35 80 10 42 32 80 F7 48 32 00 01 
+  0140: 10 00 E0 EE 49 32 01 C0 42 42 32 19 01 00 39 BD 
+  0150: 33 05 00 60 6F 31 31 00 01 60 6F 31 31 0F 35 E0 
+  0160: 10 42 32 80 F7 48 32 00 01 10 00 E0 EE 49 32 01 
+  0170: C0 42 42 32 A5 01 60 33 42 32 16 07 82 03 9B 00 
+  0180: E0 EE 49 32 25 16 07 7F 03 B1 E4 D8 35 20 10 42 
+  0190: 32 80 F7 48 32 00 00 10 00 E0 EE 49 32 01 C0 42 
+  01A0: 42 32 01 20 34 42 32 16 16 38 3F 1D 84 03 00 00 
+  01B0: 16 0F 00 40 EF 49 32 D8 35 20 10 42 32 80 F7 48 
+  01C0: 32 00 00 10 00 E0 EE 49 32 01 C0 42 42 32 35 20 
+  01D0: 10 42 32 80 F7 48 32 00 00 10 93 00 E0 EE 49 32 
+  01E0: 26 16 01 C0 42 42 32 16 0F 00 00 F0 49 32 E2 DC 
+  01F0: 00 40 EF 49 32 23 00 00 00 00 00 00 00 00 00 00 
+  0200: 80 3F 16 16 0F 00 A0 EF 49 32 19 01 80 3D 42 32 
+  0210: 05 00 00 06 BD 33 00 01 00 06 BD 33 B9 35 A0 2C 
+  0220: E3 22 E0 D3 63 2B 00 01 00 A0 EF 49 32 AF 19 19 
+  0230: 01 80 3D 42 32 05 00 40 71 F3 33 00 01 40 71 F3 
+  0240: 33 05 00 E0 D0 31 31 00 01 E0 D0 31 31 38 3F 26 
+  0250: 16 16 07 91 02 9B 35 20 2E F9 31 60 FE DC 31 00 
+  0260: 00 19 01 80 3D 42 32 05 00 C0 2D F9 31 00 01 C0 
+  0270: 2D F9 31 1D FF FF FF FF 16 0F 00 60 F0 49 32 1B 
+  0280: 5D EE 00 00 00 00 00 00 00 40 EF 49 32 16 06 06 
+  0290: 03 DF 00 A0 EF 49 32 D4 00 00 F0 49 32 38 3F 45 
+  02A0: 9A FD 01 60 33 42 32 2C 02 16 25 16 02 00 2C 14 
+  02B0: 05 00 1D EC FF FF FF 16 16 0F 00 60 F0 49 32 38 
+  02C0: 50 DC 00 00 F0 49 32 19 01 80 3D 42 32 05 00 00 
+  02D0: 7E F6 33 00 01 00 7E F6 33 16 B9 35 A0 2C E3 22 
+  02E0: E0 D3 63 2B 00 01 00 A0 EF 49 32 AB BA 35 A0 2C 
+  02F0: E3 22 E0 D3 63 2B 01 00 38 39 00 60 F0 49 32 16 
+  0300: 38 3F 2C 28 16 16 0F 00 A0 EF 49 32 1B 08 2A 01 
+  0310: 00 00 00 00 00 00 A0 EF 49 32 4A 16 0F 35 60 12 
+  0320: 42 32 80 F7 48 32 00 01 10 00 E0 EE 49 32 01 C0 
+  0330: 42 42 32 00 A0 EF 49 32 0F 35 40 FE E3 22 20 D5 
+  0340: 63 2B 00 01 00 60 F0 49 32 25 0F 35 C0 12 42 32 
+  0350: 80 F7 48 32 00 01 10 00 E0 EE 49 32 01 C0 42 42 
+  0360: 32 00 60 F0 49 32 14 2D 35 A0 11 42 32 80 F7 48 
+  0370: 32 00 01 10 00 E0 EE 49 32 01 C0 42 42 32 27 06 
+  0380: A9 03 07 A9 03 9A 00 E0 EE 49 32 25 16 0F 01 20 
+  0390: 34 42 32 35 20 10 42 32 80 F7 48 32 00 00 10 00 
+  03A0: E0 EE 49 32 01 C0 42 42 32 04 0B 
+
+===== MPawnBossBaneTitanBase.GetCurrentRailDirection flags=8519682 iNative=0
+BmGame.MPawnBossBaneTitanBase.GetCurrentRailDirection: 95 bytes (script array at +0x44)
+  @001 op=01 ObjectProperty:PlayerPawn
+  @00D op=1C Function:GetRailingTop
+  @012 op=00 StructProperty:PointA
+  @017 op=00 StructProperty:PointB
+  @01E op=00 StructProperty:railVector
+  @024 op=00 StructProperty:PointB
+  @029 op=00 StructProperty:PointA
+  @035 op=00 StructProperty:railVector
+  @03C op=00 StructProperty:movement_direction
+  @04A op=00 StructProperty:railVector
+  @053 op=00 StructProperty:railVector
+  @05A op=3A StructProperty:ReturnValue
+  raw:
+  0000: 19 01 80 3D 42 32 10 00 00 00 00 00 00 1C E0 60 
+  0010: CC 31 00 20 EE 49 32 00 C0 ED 49 32 16 0F 00 80 
+  0020: EE 49 32 D8 00 C0 ED 49 32 00 20 EE 49 32 16 07 
+  0030: 4F 00 B1 DB E2 00 80 EE 49 32 16 E2 00 00 ED 49 
+  0040: 32 16 16 38 3F 25 16 04 38 50 00 80 EE 49 32 04 
+  0050: 38 50 D3 00 80 EE 49 32 16 04 3A 60 ED 49 32 
+
+===== MPawnBossBaneTitanBase.SpawnVisibleFootprint flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.SpawnVisibleFootprint: 6 bytes (script array at +0x44)
+  @001 op=3A ObjectProperty:ReturnValue
+  raw:
+  0000: 04 3A 40 EC 49 32 
+
+===== MPawnBossBaneTitanBase.CheckFluorescingFootprints flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.CheckFluorescingFootprints: 268 bytes (script array at +0x44)
+  @001 op=00 IntProperty:footprint_index
+  @00B op=00 IntProperty:footprint_index
+  @011 op=01 ArrayProperty:aFootprints
+  @01D op=35 BoolProperty:CanBeDisplayed
+  @021 op=32 ScriptStruct:Footprint
+  @029 op=00 IntProperty:footprint_index
+  @02E op=01 ArrayProperty:aFootprints
+  @036 call IsFootprintInRange
+  @03F op=00 IntProperty:footprint_index
+  @049 call HasLineOfSightToFootprint
+  @052 op=00 IntProperty:footprint_index
+  @05D op=35 ObjectProperty:PlacedStep
+  @061 op=32 ScriptStruct:Footprint
+  @069 op=00 IntProperty:footprint_index
+  @06E op=01 ArrayProperty:aFootprints
+  @076 op=35 ObjectProperty:PlacedStep
+  @07A op=32 ScriptStruct:Footprint
+  @082 op=00 IntProperty:footprint_index
+  @087 op=01 ArrayProperty:aFootprints
+  @08C call SpawnVisibleFootprint
+  @095 op=35 StructProperty:PrintSpawnLocation
+  @099 op=32 ScriptStruct:Footprint
+  @0A1 op=00 IntProperty:footprint_index
+  @0A6 op=01 ArrayProperty:aFootprints
+  @0AB op=35 StructProperty:PrintSpawnRotation
+  @0AF op=32 ScriptStruct:Footprint
+  @0B7 op=00 IntProperty:footprint_index
+  @0BC op=01 ArrayProperty:aFootprints
+  @0C1 op=35 IntProperty:FootprintCreationIndex
+  @0C5 op=32 ScriptStruct:Footprint
+  @0CD op=00 IntProperty:footprint_index
+  @0D2 op=01 ArrayProperty:aFootprints
+  @0D9 op=35 ObjectProperty:PlacedStep
+  @0DD op=32 ScriptStruct:Footprint
+  @0E5 op=00 IntProperty:footprint_index
+  @0EA op=01 ArrayProperty:aFootprints
+  @0F6 call Fluoresce
+  @101 op=00 IntProperty:footprint_index
+  raw:
+  0000: 0F 00 C0 EA 49 32 25 07 0A 01 96 00 C0 EA 49 32 
+  0010: 36 01 C0 42 42 32 16 07 00 01 82 82 2D 35 A0 11 
+  0020: 42 32 80 F7 48 32 00 00 10 00 C0 EA 49 32 01 C0 
+  0030: 42 42 32 18 10 00 1B E1 FE 00 00 00 00 00 00 00 
+  0040: C0 EA 49 32 16 16 18 10 00 1B 9E F7 00 00 00 00 
+  0050: 00 00 00 C0 EA 49 32 16 16 07 D8 00 72 35 40 11 
+  0060: 42 32 80 F7 48 32 00 00 10 00 C0 EA 49 32 01 C0 
+  0070: 42 42 32 2A 16 0F 35 40 11 42 32 80 F7 48 32 00 
+  0080: 01 10 00 C0 EA 49 32 01 C0 42 42 32 1B E9 38 01 
+  0090: 00 00 00 00 00 35 60 12 42 32 80 F7 48 32 00 00 
+  00A0: 10 00 C0 EA 49 32 01 C0 42 42 32 35 C0 12 42 32 
+  00B0: 80 F7 48 32 00 00 10 00 C0 EA 49 32 01 C0 42 42 
+  00C0: 32 35 E0 10 42 32 80 F7 48 32 00 00 10 00 C0 EA 
+  00D0: 49 32 01 C0 42 42 32 16 19 35 40 11 42 32 80 F7 
+  00E0: 48 32 00 00 10 00 C0 EA 49 32 01 C0 42 42 32 0A 
+  00F0: 00 00 00 00 00 00 1B 68 E7 00 00 00 00 00 00 16 
+  0100: A5 00 C0 EA 49 32 16 06 07 00 04 0B 
+
+===== MPawnBossBaneTitanBase.NotifyFootprintDestroyed flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.NotifyFootprintDestroyed: 102 bytes (script array at +0x44)
+  @005 op=01 ArrayProperty:aFootprints
+  @00F op=00 IntProperty:footprint_array_index
+  @015 op=00 IntProperty:footprint_creation_index
+  @01A op=35 IntProperty:FootprintCreationIndex
+  @01E op=32 ScriptStruct:Footprint
+  @027 op=01 ArrayProperty:aFootprints
+  @031 op=00 IntProperty:footprint_array_index
+  @03E op=00 IntProperty:footprint_array_index
+  @044 op=01 ArrayProperty:aFootprints
+  @04D op=35 ObjectProperty:PlacedStep
+  @051 op=32 ScriptStruct:Footprint
+  @059 op=00 IntProperty:footprint_array_index
+  @05E op=01 ArrayProperty:aFootprints
+  raw:
+  0000: 07 0E 00 9A 36 01 C0 42 42 32 25 16 04 0B 0F 00 
+  0010: 60 EA 49 32 93 00 00 EA 49 32 35 E0 10 42 32 80 
+  0020: F7 48 32 00 00 10 25 01 C0 42 42 32 16 07 3A 00 
+  0030: 96 00 60 EA 49 32 25 16 04 0B 07 4C 00 99 00 60 
+  0040: EA 49 32 36 01 C0 42 42 32 16 04 0B 0F 35 40 11 
+  0050: 42 32 80 F7 48 32 00 01 10 00 60 EA 49 32 01 C0 
+  0060: 42 42 32 2A 04 0B 
+
+===== MPawnBossBaneTitanBase.DrawDebugGraphics flags=131330 iNative=0
+BmGame.MPawnBossBaneTitanBase.DrawDebugGraphics: 258 bytes (script array at +0x44)
+  @001 op=00 IntProperty:footprint_index
+  @00B op=00 IntProperty:footprint_index
+  @011 op=01 ArrayProperty:aFootprints
+  @01B call GetFootprintTimestamp
+  @024 op=00 IntProperty:footprint_index
+  @02A op=01 FloatProperty:fCurrentTargetTimeStamp
+  @037 call IsFootprintInRange
+  @040 op=00 IntProperty:footprint_index
+  @049 call HasLineOfSightToFootprint
+  @052 op=00 IntProperty:footprint_index
+  @059 op=1C Function:DrawDebugSphere
+  @05E op=35 StructProperty:Location
+  @062 op=32 ScriptStruct:Footprint
+  @06A op=00 IntProperty:footprint_index
+  @06F op=01 ArrayProperty:aFootprints
+  @07F call GetFootprintColour
+  @088 op=00 IntProperty:footprint_index
+  @095 op=1C Function:DrawDebugSphere
+  @09A op=35 StructProperty:Location
+  @09E op=32 ScriptStruct:Footprint
+  @0A6 op=00 IntProperty:footprint_index
+  @0AB op=01 ArrayProperty:aFootprints
+  @0B9 call GetFootprintColour
+  @0C2 op=00 IntProperty:footprint_index
+  @0CF op=00 IntProperty:footprint_index
+  @0D8 call DrawViewCone
+  @0E1 call GetPawnViewLocation
+  @0EC op=01 ObjectProperty:Controller
+  @0F2 op=00 StructProperty:ReturnValue
+  @0F8 op=1C Function:GetViewDir
+  raw:
+  0000: 0F 00 A0 E9 49 32 25 07 D8 00 96 00 A0 E9 49 32 
+  0010: 36 01 C0 42 42 32 16 07 33 00 B0 1B 2D EF 00 00 
+  0020: 00 00 00 00 00 A0 E9 49 32 16 01 40 3B 42 32 16 
+  0030: 06 CE 00 07 95 00 82 1B E1 FE 00 00 00 00 00 00 
+  0040: 00 A0 E9 49 32 16 18 10 00 1B 9E F7 00 00 00 00 
+  0050: 00 00 00 A0 E9 49 32 16 16 1C 80 A7 BC 33 35 20 
+  0060: 10 42 32 80 F7 48 32 00 00 10 00 A0 E9 49 32 01 
+  0070: C0 42 42 32 1E 00 00 20 41 2C 06 24 64 38 3D 1B 
+  0080: 2A EF 00 00 00 00 00 00 00 A0 E9 49 32 16 24 64 
+  0090: 4A 16 06 CE 00 1C 80 A7 BC 33 35 20 10 42 32 80 
+  00A0: F7 48 32 00 00 10 00 A0 E9 49 32 01 C0 42 42 32 
+  00B0: 1E 00 00 20 41 2C 06 38 3D 1B 2A EF 00 00 00 00 
+  00C0: 00 00 00 A0 E9 49 32 16 24 00 24 00 4A 16 A5 00 
+  00D0: A0 E9 49 32 16 06 07 00 1B 4B D9 00 00 00 00 00 
+  00E0: 00 1B AF 46 00 00 00 00 00 00 16 19 01 80 58 33 
+  00F0: 31 07 00 00 27 F0 31 00 1C 40 06 D7 31 4A 16 16 
+  0100: 04 0B 
+
+===== MPawnBossBaneTitanBase.DrawViewCone flags=8519682 iNative=0
+BmGame.MPawnBossBaneTitanBase.DrawViewCone: 698 bytes (script array at +0x44)
+  @001 op=00 IntProperty:colour_red
+  @008 op=01 BoolProperty:bHasVisualContact
+  @015 op=00 IntProperty:colour_green
+  @01C op=01 BoolProperty:bHasVisualContact
+  @029 op=00 FloatProperty:angle_counter
+  @030 op=00 FloatProperty:Radius
+  @037 op=00 FloatProperty:angle_counter
+  @045 op=00 StructProperty:current_rotator
+  @04C op=00 StructProperty:ConeDirection
+  @052 op=35 IntProperty:Yaw
+  @056 op=22 ScriptStruct:Rotator
+  @05D op=00 StructProperty:current_rotator
+  @068 op=00 FloatProperty:angle_counter
+  @074 op=01 FloatProperty:fWedgeAngleForSeeBatman
+  @082 op=35 IntProperty:Pitch
+  @086 op=22 ScriptStruct:Rotator
+  @08D op=00 StructProperty:current_rotator
+  @098 op=00 FloatProperty:angle_counter
+  @0A4 op=01 FloatProperty:fVerticalWedgeAngleForSeeBatman
+  @0B2 op=00 StructProperty:current_point
+  @0B8 op=00 StructProperty:ConeOrigin
+  @0C0 op=00 StructProperty:current_rotator
+  @0C5 op=01 FloatProperty:fVisionRange
+  @0CC op=1C Function:DrawDebugLine
+  @0D1 op=00 StructProperty:ConeOrigin
+  @0D6 op=00 StructProperty:current_point
+  @0DD op=00 IntProperty:colour_red
+  @0E4 op=00 IntProperty:colour_green
+  @0F1 op=00 FloatProperty:angle_counter
+  @0FA op=1C Function:DrawDebugLine
+  @0FF op=00 StructProperty:previous_point
+  @104 op=00 StructProperty:current_point
+  @10B op=00 IntProperty:colour_red
+  @112 op=00 IntProperty:colour_green
+  @11C op=00 StructProperty:previous_point
+  @121 op=00 StructProperty:current_point
+  @127 op=00 FloatProperty:angle_counter
+  @135 op=00 FloatProperty:angle_counter
+  @143 op=00 FloatProperty:angle_counter
+  @151 op=00 StructProperty:current_rotator
+  @158 op=00 StructProperty:ConeDirection
+  @15E op=35 IntProperty:Yaw
+  @162 op=22 ScriptStruct:Rotator
+  @169 op=00 StructProperty:current_rotator
+  @174 op=00 FloatProperty:angle_counter
+  @18E op=00 StructProperty:vertical_range_current
+  @194 op=00 StructProperty:ConeOrigin
+  @19C op=00 StructProperty:current_rotator
+  @1A1 op=01 FloatProperty:fViewRangeFromWhichToLimitAboveAndBelow
+  @1A9 op=35 FloatProperty:Z
+  @1AD op=22 ScriptStruct:Vector
+  @1B4 op=00 StructProperty:vertical_range_current
+  @1BA op=35 FloatProperty:Z
+  @1BE op=22 ScriptStruct:Vector
+  @1C5 op=01 StructProperty:Location
+  @1CA op=01 FloatProperty:BaseEyeHeight
+  @1D1 op=35 FloatProperty:Z
+  @1D5 op=22 ScriptStruct:Vector
+  @1DC op=00 StructProperty:vertical_range_current
+  @1E5 op=00 FloatProperty:angle_counter
+  @1F7 op=01 FloatProperty:fViewRangeLimitAbove
+  @1FF op=01 FloatProperty:fViewRangeLimitBelow
+  @20A op=00 FloatProperty:angle_counter
+  @213 op=1C Function:DrawDebugLine
+  @218 op=00 StructProperty:vertical_range_previous
+  @21D op=00 StructProperty:vertical_range_current
+  @22B op=00 StructProperty:vertical_range_previous
+  @230 op=00 StructProperty:vertical_range_current
+  @236 op=00 FloatProperty:angle_counter
+  @243 op=1C Function:DrawDebugSphere
+  @249 op=00 StructProperty:ConeOrigin
+  @24F op=00 StructProperty:ConeDirection
+  @254 op=01 FloatProperty:fViewRangeFromWhichToLimitAboveAndBelow
+  @26A op=1C Function:DrawDebugSphere
+  @270 op=00 StructProperty:ConeOrigin
+  @276 op=00 StructProperty:ConeDirection
+  @27B op=01 FloatProperty:fVisionRange
+  @291 op=1C Function:DrawDebugSphere
+  @297 op=00 StructProperty:ConeOrigin
+  @29D op=00 StructProperty:ConeDirection
+  @2A2 op=01 FloatProperty:fVisionRangeForSlowSpot
+  raw:
+  0000: 0F 00 80 E8 49 32 45 2D 01 80 2E 42 32 02 00 2C 
+  0010: FF 01 00 25 0F 00 E0 E8 49 32 45 2D 01 80 2E 42 
+  0020: 32 01 00 25 02 00 2C FF 0F 00 A0 E6 49 32 1E 00 
+  0030: 00 00 00 07 34 01 B2 00 A0 E6 49 32 38 3F 1D 68 
+  0040: 01 00 00 16 0F 00 40 E9 49 32 38 50 00 40 E6 49 
+  0050: 32 A1 35 A0 FE E3 22 20 D5 63 2B 00 01 00 40 E9 
+  0060: 49 32 38 44 AB AB BB AB 00 A0 E6 49 32 1E 4D F3 
+  0070: 8E 3C 16 16 01 20 28 42 32 16 1E 83 F9 22 46 16 
+  0080: 16 A1 35 40 FE E3 22 20 D5 63 2B 00 01 00 40 E9 
+  0090: 49 32 38 44 AB AB BC AB 00 A0 E6 49 32 1E 4D F3 
+  00A0: 8E 3C 16 16 01 80 28 42 32 16 1E 83 F9 22 46 16 
+  00B0: 16 0F 00 00 E7 49 32 D7 00 E0 E5 49 32 D4 38 39 
+  00C0: 00 40 E9 49 32 01 A0 3B 42 32 16 16 1C E0 AB BC 
+  00D0: 33 00 E0 E5 49 32 00 00 E7 49 32 38 3D 00 80 E8 
+  00E0: 49 32 38 3D 00 E0 E8 49 32 24 00 4A 16 07 1B 01 
+  00F0: B1 00 A0 E6 49 32 38 3F 25 16 1C E0 AB BC 33 00 
+  0100: 60 E7 49 32 00 00 E7 49 32 38 3D 00 80 E8 49 32 
+  0110: 38 3D 00 E0 E8 49 32 24 00 4A 16 0F 00 60 E7 49 
+  0120: 32 00 00 E7 49 32 B8 00 A0 E6 49 32 38 3F 2C 2D 
+  0130: 16 06 33 00 0F 00 A0 E6 49 32 1E 00 00 34 C2 07 
+  0140: 43 02 B2 00 A0 E6 49 32 38 3F 1D 68 01 00 00 16 
+  0150: 0F 00 40 E9 49 32 38 50 00 40 E6 49 32 A1 35 A0 
+  0160: FE E3 22 20 D5 63 2B 00 01 00 40 E9 49 32 38 44 
+  0170: AB AB BB AB 00 A0 E6 49 32 1E 4D F3 8E 3C 16 16 
+  0180: 1E 9A 99 99 3E 16 1E 83 F9 22 46 16 16 0F 00 C0 
+  0190: E7 49 32 D7 00 E0 E5 49 32 D4 38 39 00 40 E9 49 
+  01A0: 32 01 C0 39 42 32 16 16 0F 35 A0 2C E3 22 E0 D3 
+  01B0: 63 2B 00 01 00 C0 E7 49 32 AE 35 A0 2C E3 22 E0 
+  01C0: D3 63 2B 00 00 01 00 06 BD 33 01 60 CC F3 33 16 
+  01D0: B8 35 A0 2C E3 22 E0 D3 63 2B 00 01 00 C0 E7 49 
+  01E0: 32 45 B1 BC AB 00 A0 E6 49 32 1E 4D F3 8E 3C 16 
+  01F0: 16 38 3F 25 16 05 00 01 20 3A 42 32 07 00 A9 01 
+  0200: 80 3A 42 32 16 16 07 2A 02 B1 00 A0 E6 49 32 38 
+  0210: 3F 25 16 1C E0 AB BC 33 00 20 E8 49 32 00 C0 E7 
+  0220: 49 32 24 00 24 00 24 C8 4A 16 0F 00 20 E8 49 32 
+  0230: 00 C0 E7 49 32 B8 00 A0 E6 49 32 38 3F 2C 5A 16 
+  0240: 06 3F 01 1C 80 A7 BC 33 D7 00 E0 E5 49 32 D4 00 
+  0250: 40 E6 49 32 01 C0 39 42 32 16 16 1E 00 00 F0 41 
+  0260: 2C 0A 24 00 24 00 24 C8 4A 16 1C 80 A7 BC 33 D7 
+  0270: 00 E0 E5 49 32 D4 00 40 E6 49 32 01 A0 3B 42 32 
+  0280: 16 16 1E 00 00 A0 41 2C 0A 24 00 24 00 24 C8 4A 
+  0290: 16 1C 80 A7 BC 33 D7 00 E0 E5 49 32 D4 00 40 E6 
+  02A0: 49 32 01 00 3C 42 32 16 16 1E 00 00 20 41 2C 0A 
+  02B0: 24 00 24 00 24 C8 4A 16 04 0B 
+
+===== MPawnBossBaneTitanBase.GetGrateTarget flags=8519682 iNative=0
+BmGame.MPawnBossBaneTitanBase.GetGrateTarget: 112 bytes (script array at +0x44)
+  @001 op=00 StructProperty:GrateTestLocation
+  @007 op=01 ObjectProperty:PlayerPawn
+  @00D op=00 StructProperty:Location
+  @013 op=01 StructProperty:Location
+  @019 op=35 FloatProperty:Z
+  @01D op=22 ScriptStruct:Vector
+  @024 op=00 StructProperty:GrateTestLocation
+  @02A op=35 FloatProperty:Z
+  @02E op=22 ScriptStruct:Vector
+  @036 op=35 ObjectProperty:ActorInstance
+  @03A op=31 ScriptStruct:EnvironmentSpecialMoveLocator
+  @042 op=01 ObjectProperty:PlayerPawn
+  @048 op=00 StructProperty:UpperBarrier
+  @04E op=01 StructProperty:UpperBarrier
+  @054 op=00 StructProperty:Location
+  @05A op=01 StructProperty:Location
+  @065 op=00 StructProperty:GrateTestLocation
+  @06B op=3A StructProperty:ReturnValue
+  raw:
+  0000: 0F 00 80 E5 49 32 19 01 80 3D 42 32 05 00 00 06 
+  0010: BD 33 00 01 00 06 BD 33 0F 35 A0 2C E3 22 E0 D3 
+  0020: 63 2B 00 01 00 80 E5 49 32 AE 35 A0 2C E3 22 E0 
+  0030: D3 63 2B 00 00 19 35 00 15 F3 31 80 5C F7 31 00 
+  0040: 00 19 01 80 3D 42 32 05 00 60 45 EA 31 00 01 60 
+  0050: 45 EA 31 05 00 00 06 BD 33 00 01 00 06 BD 33 38 
+  0060: 3F 2C 05 16 04 00 80 E5 49 32 04 3A 20 E5 49 32 
+
+===== MPawnBossBaneTitanBase.CanSeeBatman flags=147458 iNative=0
+BmGame.MPawnBossBaneTitanBase.CanSeeBatman: 16 bytes (script array at +0x44)
+  @00B op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 49 02 00 28 15 49 02 00 28 15 04 3A C0 E4 49 32 
+
+===== MPawnBossBaneTitanBase.IsWithinRange flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.IsWithinRange: 43 bytes (script array at +0x44)
+  @005 op=01 ObjectProperty:PlayerPawn
+  @00B op=00 StructProperty:Location
+  @011 op=01 StructProperty:Location
+  @016 op=01 StructProperty:Location
+  @01E op=00 FloatProperty:TargetRange
+  @026 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 B0 E4 D8 19 01 80 3D 42 32 05 00 00 06 BD 33 
+  0010: 00 01 00 06 BD 33 01 00 06 BD 33 16 16 C2 00 E0 
+  0020: E2 49 32 16 16 04 3A 40 E3 49 32 
+
+===== MPawnBossBaneTitanBase.IsPlayerInGrate flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.IsPlayerInGrate: 217 bytes (script array at +0x44)
+  @006 op=01 BoolProperty:IsGettingInOfVentOrGrate
+  @010 op=01 ObjectProperty:PlayerPawn
+  @016 op=00 ObjectProperty:CurrentSpecialMove
+  @01C op=01 ObjectProperty:CurrentSpecialMove
+  @02D op=01 ObjectProperty:PlayerPawn
+  @033 op=00 ObjectProperty:CurrentSpecialMove
+  @039 op=01 ObjectProperty:CurrentSpecialMove
+  @03F op=00 ObjectProperty:Config
+  @045 op=01 ObjectProperty:Config
+  @04B op=00 ByteProperty:SpecialMoveAnimSetType
+  @051 op=01 ByteProperty:SpecialMoveAnimSetType
+  @063 op=01 ObjectProperty:PC
+  @069 op=00 BoolProperty:ReturnValue
+  @06F op=1C Function:IsCrouched
+  @07B op=35 ByteProperty:Type
+  @07F op=31 ScriptStruct:EnvironmentSpecialMoveLocator
+  @087 op=01 ObjectProperty:PlayerPawn
+  @08D op=00 StructProperty:UpperBarrier
+  @093 op=01 StructProperty:UpperBarrier
+  @0A2 op=2E Class:RTunnelGrateBase
+  @0A7 op=35 ObjectProperty:ActorInstance
+  @0AB op=31 ScriptStruct:EnvironmentSpecialMoveLocator
+  @0B3 op=01 ObjectProperty:PlayerPawn
+  @0B9 op=00 StructProperty:UpperBarrier
+  @0BF op=01 StructProperty:UpperBarrier
+  @0CC op=01 BoolProperty:IsGettingOutOfVentOrGrate
+  @0D4 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 07 5E 00 82 82 2D 01 A0 2F 42 32 18 16 00 77 19 
+  0010: 01 80 3D 42 32 05 00 40 F5 04 32 00 01 40 F5 04 
+  0020: 32 2A 16 16 18 35 00 9A 38 3A 50 50 19 01 80 3D 
+  0030: 42 32 05 00 40 F5 04 32 00 01 40 F5 04 32 05 00 
+  0040: 60 B7 B5 13 00 01 60 B7 B5 13 05 00 80 2E F3 31 
+  0050: 00 01 80 2E F3 31 38 3A 24 05 16 16 04 27 04 82 
+  0060: 82 82 19 01 E0 3D 42 32 06 00 20 E2 49 32 00 1C 
+  0070: 60 D6 48 32 16 18 26 00 9A 38 3A 35 E0 E5 F9 31 
+  0080: 80 5C F7 31 00 00 19 01 80 3D 42 32 05 00 60 45 
+  0090: EA 31 00 01 60 45 EA 31 38 3A 24 2B 16 16 18 26 
+  00A0: 00 77 2E 80 E3 22 27 35 00 15 F3 31 80 5C F7 31 
+  00B0: 00 00 19 01 80 3D 42 32 05 00 60 45 EA 31 00 01 
+  00C0: 60 45 EA 31 2A 16 16 18 09 00 81 2D 01 40 2F 42 
+  00D0: 32 16 16 04 3A 80 E2 49 32 
+
+===== MPawnBossBaneTitanBase.IsPlayerInVent flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.IsPlayerInVent: 258 bytes (script array at +0x44)
+  @006 op=01 BoolProperty:IsGettingInOfVentOrGrate
+  @010 op=01 ObjectProperty:PlayerPawn
+  @016 op=00 ObjectProperty:CurrentSpecialMove
+  @01C op=01 ObjectProperty:CurrentSpecialMove
+  @02D op=01 ObjectProperty:PlayerPawn
+  @033 op=00 ObjectProperty:CurrentSpecialMove
+  @039 op=01 ObjectProperty:CurrentSpecialMove
+  @03F op=00 ObjectProperty:Config
+  @045 op=01 ObjectProperty:Config
+  @04B op=00 ByteProperty:SpecialMoveAnimSetType
+  @051 op=01 ByteProperty:SpecialMoveAnimSetType
+  @064 op=01 ObjectProperty:PC
+  @06A op=00 BoolProperty:ReturnValue
+  @070 op=1C Function:IsCrouched
+  @07C op=35 ByteProperty:Type
+  @080 op=31 ScriptStruct:EnvironmentSpecialMoveLocator
+  @088 op=01 ObjectProperty:PlayerPawn
+  @08E op=00 StructProperty:UpperBarrier
+  @094 op=01 StructProperty:UpperBarrier
+  @0A5 op=35 ByteProperty:Type
+  @0A9 op=31 ScriptStruct:EnvironmentSpecialMoveLocator
+  @0B1 op=01 ObjectProperty:PlayerPawn
+  @0B7 op=00 StructProperty:UpperBarrier
+  @0BD op=01 StructProperty:UpperBarrier
+  @0CC op=35 FloatProperty:Distance
+  @0D0 op=31 ScriptStruct:EnvironmentSpecialMoveLocator
+  @0D8 op=01 ObjectProperty:PlayerPawn
+  @0DE op=00 StructProperty:UpperBarrier
+  @0E4 op=01 StructProperty:UpperBarrier
+  @0F5 op=01 BoolProperty:IsGettingOutOfVentOrGrate
+  @0FD op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 07 5E 00 82 82 2D 01 A0 2F 42 32 18 16 00 77 19 
+  0010: 01 80 3D 42 32 05 00 40 F5 04 32 00 01 40 F5 04 
+  0020: 32 2A 16 16 18 35 00 9B 38 3A 50 50 19 01 80 3D 
+  0030: 42 32 05 00 40 F5 04 32 00 01 40 F5 04 32 05 00 
+  0040: 60 B7 B5 13 00 01 60 B7 B5 13 05 00 80 2E F3 31 
+  0050: 00 01 80 2E F3 31 38 3A 24 05 16 16 04 27 04 82 
+  0060: 82 82 82 19 01 E0 3D 42 32 06 00 20 E2 49 32 00 
+  0070: 1C 60 D6 48 32 16 18 26 00 9B 38 3A 35 E0 E5 F9 
+  0080: 31 80 5C F7 31 00 00 19 01 80 3D 42 32 05 00 60 
+  0090: 45 EA 31 00 01 60 45 EA 31 38 3A 24 2B 16 16 18 
+  00A0: 26 00 9B 38 3A 35 E0 E5 F9 31 80 5C F7 31 00 00 
+  00B0: 19 01 80 3D 42 32 05 00 60 45 EA 31 00 01 60 45 
+  00C0: EA 31 38 3A 24 00 16 16 18 25 00 B0 35 20 E5 F9 
+  00D0: 31 80 5C F7 31 00 00 19 01 80 3D 42 32 05 00 60 
+  00E0: 45 EA 31 00 01 60 45 EA 31 1E 00 00 C8 42 16 16 
+  00F0: 18 09 00 81 2D 01 40 2F 42 32 16 16 04 3A C0 E1 
+  0100: 49 32 
+
+===== MPawnBossBaneTitanBase.RefreshLastKnownPosition flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.RefreshLastKnownPosition: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MPawnBossBaneTitanBase.GainedVisualContact flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.GainedVisualContact: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MPawnBossBaneTitanBase.LostVisualContact flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.LostVisualContact: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MPawnBossBaneTitanBase.TurnOffVisualContact flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.TurnOffVisualContact: 10 bytes (script array at +0x44)
+  @002 op=01 BoolProperty:bHasVisualContact
+  raw:
+  0000: 14 2D 01 80 2E 42 32 28 04 0B 
+
+===== MPawnBossBaneTitanBase.NotifyPlayerEnterVent flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.NotifyPlayerEnterVent: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MPawnBossBaneTitanBase.ClearIsGettingInOfVentOrGrate flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.ClearIsGettingInOfVentOrGrate: 10 bytes (script array at +0x44)
+  @002 op=01 BoolProperty:IsGettingInOfVentOrGrate
+  raw:
+  0000: 14 2D 01 A0 2F 42 32 28 04 0B 
+
+===== MPawnBossBaneTitanBase.NotifyPlayerExitVent flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.NotifyPlayerExitVent: 65 bytes (script array at +0x44)
+  @002 op=01 BoolProperty:IsGettingOutOfVentOrGrate
+  @021 op=00 StructProperty:Position
+  @026 op=01 StructProperty:Location
+  @02E op=01 FloatProperty:DistanceToHearGrateDoor
+  @035 call RefreshLastKnownPosition
+  raw:
+  0000: 14 2D 01 40 2F 42 32 27 61 18 1E 00 00 80 3F 28 
+  0010: 21 DA C4 00 00 00 00 00 00 4A 16 07 3F 00 B2 E4 
+  0020: D8 00 00 E1 49 32 01 00 06 BD 33 16 16 C2 01 00 
+  0030: 1B 42 32 16 16 1B 6D 27 01 00 00 00 00 00 16 04 
+  0040: 0B 
+
+===== MPawnBossBaneTitanBase.ClearIsGettingOutOfVentOrGrate flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.ClearIsGettingOutOfVentOrGrate: 10 bytes (script array at +0x44)
+  @002 op=01 BoolProperty:IsGettingOutOfVentOrGrate
+  raw:
+  0000: 14 2D 01 40 2F 42 32 28 04 0B 
+
+===== MPawnBossBaneTitanBase.IsBatmanEnteringTunnel flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.IsBatmanEnteringTunnel: 70 bytes (script array at +0x44)
+  @004 op=01 ObjectProperty:PC
+  @00A op=00 BoolProperty:ReturnValue
+  @010 op=1C Function:AmIUnderATunnelGrate
+  @01F op=01 ObjectProperty:WorldInfo
+  @025 op=00 FloatProperty:TimeSeconds
+  @02B op=01 FloatProperty:TimeSeconds
+  @030 op=01 FloatProperty:fBatmanEntersVentTimestamp
+  @041 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 07 19 00 19 01 E0 3D 42 32 07 00 00 96 B5 13 00 
+  0010: 1C E0 A6 CC 31 4A 16 04 27 07 3E 00 B0 AF 19 01 
+  0020: 00 39 BD 33 05 00 60 6F 31 31 00 01 60 6F 31 31 
+  0030: 01 20 3D 42 32 16 1E 00 00 00 3F 16 04 27 04 28 
+  0040: 04 3A A0 E0 49 32 
+
+===== MPawnBossBaneTitanBase.IsLocationInVerticalWedge flags=8519682 iNative=0
+BmGame.MPawnBossBaneTitanBase.IsLocationInVerticalWedge: 226 bytes (script array at +0x44)
+  @001 op=00 StructProperty:eye_xyz
+  @006 op=01 StructProperty:Location
+  @00C op=35 FloatProperty:Z
+  @010 op=22 ScriptStruct:Vector
+  @017 op=00 StructProperty:eye_xyz
+  @01C op=01 FloatProperty:BaseEyeHeight
+  @027 op=35 FloatProperty:Z
+  @02B op=22 ScriptStruct:Vector
+  @032 op=00 StructProperty:the_location
+  @037 op=35 FloatProperty:Z
+  @03B op=22 ScriptStruct:Vector
+  @042 op=00 StructProperty:eye_xyz
+  @04C op=35 FloatProperty:Z
+  @050 op=22 ScriptStruct:Vector
+  @057 op=00 StructProperty:the_location
+  @05D op=35 FloatProperty:Z
+  @061 op=22 ScriptStruct:Vector
+  @068 op=01 StructProperty:Location
+  @06E op=01 ComponentProperty:CylinderComponent
+  @074 op=00 FloatProperty:CollisionHeight
+  @07A op=01 FloatProperty:CollisionHeight
+  @085 op=00 StructProperty:vector_to_target
+  @08B op=00 StructProperty:the_location
+  @090 op=00 StructProperty:eye_xyz
+  @097 op=00 StructProperty:horizontal_vector
+  @09C op=00 StructProperty:vector_to_target
+  @0A2 op=35 FloatProperty:Z
+  @0A6 op=22 ScriptStruct:Vector
+  @0AD op=00 StructProperty:horizontal_vector
+  @0B8 op=00 FloatProperty:dot_product
+  @0BF op=00 StructProperty:vector_to_target
+  @0C6 op=00 StructProperty:horizontal_vector
+  @0CF op=00 FloatProperty:dot_product
+  @0D5 op=00 FloatProperty:angle_either_side
+  @0DD op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 0F 00 E0 DF 49 32 01 00 06 BD 33 B8 35 A0 2C E3 
+  0010: 22 E0 D3 63 2B 00 01 00 E0 DF 49 32 01 60 CC F3 
+  0020: 33 16 07 84 00 82 B0 35 A0 2C E3 22 E0 D3 63 2B 
+  0030: 00 00 00 00 DE 49 32 35 A0 2C E3 22 E0 D3 63 2B 
+  0040: 00 00 00 E0 DF 49 32 16 18 37 00 B1 35 A0 2C E3 
+  0050: 22 E0 D3 63 2B 00 00 00 00 DE 49 32 AF 35 A0 2C 
+  0060: E3 22 E0 D3 63 2B 00 00 01 00 06 BD 33 19 01 40 
+  0070: 71 F3 33 05 00 E0 D0 31 31 00 01 E0 D0 31 31 16 
+  0080: 16 16 04 27 0F 00 20 DF 49 32 D8 00 00 DE 49 32 
+  0090: 00 E0 DF 49 32 16 0F 00 80 DF 49 32 00 20 DF 49 
+  00A0: 32 0F 35 A0 2C E3 22 E0 D3 63 2B 00 01 00 80 DF 
+  00B0: 49 32 1E 00 00 00 00 0F 00 40 E0 49 32 DB E2 00 
+  00C0: 20 DF 49 32 16 E2 00 80 DF 49 32 16 16 04 B1 00 
+  00D0: 40 E0 49 32 BC 00 60 DE 49 32 16 16 04 3A C0 DE 
+  00E0: 49 32 
+
+===== MPawnBossBaneTitanBase.IsLocationInHorizontalWedge flags=8519682 iNative=0
+BmGame.MPawnBossBaneTitanBase.IsLocationInHorizontalWedge: 164 bytes (script array at +0x44)
+  @001 op=00 StructProperty:eye_xy
+  @006 op=01 StructProperty:Location
+  @00C op=35 FloatProperty:Z
+  @010 op=22 ScriptStruct:Vector
+  @017 op=00 StructProperty:eye_xy
+  @022 op=00 StructProperty:target_xy
+  @027 op=00 StructProperty:the_location
+  @02D op=35 FloatProperty:Z
+  @031 op=22 ScriptStruct:Vector
+  @038 op=00 StructProperty:target_xy
+  @043 op=00 StructProperty:view_xy
+  @049 op=01 ObjectProperty:Controller
+  @04F op=00 StructProperty:ReturnValue
+  @055 op=1C Function:GetViewDir
+  @05D op=35 FloatProperty:Z
+  @061 op=22 ScriptStruct:Vector
+  @068 op=00 StructProperty:view_xy
+  @073 op=00 FloatProperty:dot_product
+  @07B op=00 StructProperty:target_xy
+  @080 op=00 StructProperty:eye_xy
+  @088 op=00 StructProperty:view_xy
+  @091 op=00 FloatProperty:dot_product
+  @097 op=00 FloatProperty:angle_either_side
+  @09F op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 0F 00 80 DC 49 32 01 00 06 BD 33 0F 35 A0 2C E3 
+  0010: 22 E0 D3 63 2B 00 01 00 80 DC 49 32 1E 00 00 00 
+  0020: 00 0F 00 E0 DC 49 32 00 60 DB 49 32 0F 35 A0 2C 
+  0030: E3 22 E0 D3 63 2B 00 01 00 E0 DC 49 32 1E 00 00 
+  0040: 00 00 0F 00 40 DD 49 32 19 01 80 58 33 31 07 00 
+  0050: 00 27 F0 31 00 1C 40 06 D7 31 4A 16 0F 35 A0 2C 
+  0060: E3 22 E0 D3 63 2B 00 01 00 40 DD 49 32 1E 00 00 
+  0070: 00 00 0F 00 A0 DD 49 32 DB E2 D8 00 E0 DC 49 32 
+  0080: 00 80 DC 49 32 16 16 E2 00 40 DD 49 32 16 16 04 
+  0090: B1 00 A0 DD 49 32 BC 00 C0 DB 49 32 16 16 04 3A 
+  00A0: 20 DC 49 32 
+
+===== MPawnBossBaneTitanBase.IsLocationInVerticalRange flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.IsLocationInVerticalRange: 112 bytes (script array at +0x44)
+  @001 op=00 FloatProperty:eye_z
+  @006 op=35 FloatProperty:Z
+  @00A op=22 ScriptStruct:Vector
+  @011 op=01 StructProperty:Location
+  @017 op=00 FloatProperty:eye_z
+  @01C op=01 FloatProperty:BaseEyeHeight
+  @026 op=35 FloatProperty:Z
+  @02A op=22 ScriptStruct:Vector
+  @031 op=00 StructProperty:the_location
+  @037 op=00 FloatProperty:eye_z
+  @03C op=00 FloatProperty:limit_above
+  @049 op=35 FloatProperty:Z
+  @04D op=22 ScriptStruct:Vector
+  @054 op=00 StructProperty:the_location
+  @05A op=00 FloatProperty:eye_z
+  @05F op=00 FloatProperty:limit_below
+  @06B op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 0F 00 00 DB 49 32 35 A0 2C E3 22 E0 D3 63 2B 00 
+  0010: 00 01 00 06 BD 33 B8 00 00 DB 49 32 01 60 CC F3 
+  0020: 33 16 07 45 00 B1 35 A0 2C E3 22 E0 D3 63 2B 00 
+  0030: 00 00 80 D9 49 32 AE 00 00 DB 49 32 00 E0 D9 49 
+  0040: 32 16 16 04 28 07 68 00 B0 35 A0 2C E3 22 E0 D3 
+  0050: 63 2B 00 00 00 80 D9 49 32 AF 00 00 DB 49 32 00 
+  0060: 40 DA 49 32 16 16 04 28 04 27 04 3A A0 DA 49 32 
+
+===== MPawnBossBaneTitanBase.ShortPauseThenAlertToGadgetNoise flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.ShortPauseThenAlertToGadgetNoise: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MPawnBossBaneTitanBase.AlertToGadgetNoise flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.AlertToGadgetNoise: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MPawnBossBaneTitanBase.TriggerShowdownStart flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.TriggerShowdownStart: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MPawnBossBaneTitanBase.TriggerShowdownVoiceOver flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.TriggerShowdownVoiceOver: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MPawnBossBaneTitanBase.TriggerShowdownThrow flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.TriggerShowdownThrow: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MPawnBossBaneTitanBase.TriggerShowdownBreakWall flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.TriggerShowdownBreakWall: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MPawnBossBaneTitanBase.TriggerShowdownFinally flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.TriggerShowdownFinally: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MPawnBossBaneTitanBase.GetNextShowdownStep flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.GetNextShowdownStep: 82 bytes (script array at +0x44)
+  @004 op=01 IntProperty:CurrentShowdownStep
+  @00A op=01 ArrayProperty:BossShowdownSteps
+  @012 op=01 ArrayProperty:BatclawSocketTargets
+  @019 op=01 ArrayProperty:BatclawSocketTargets
+  @02B op=01 ArrayProperty:BatclawSocketTargets
+  @03F op=01 IntProperty:CurrentShowdownStep
+  @045 op=01 ArrayProperty:BossShowdownSteps
+  @04D op=3A ObjectProperty:ReturnValue
+  raw:
+  0000: 07 4A 00 96 01 60 2D 42 32 36 01 40 44 42 32 16 
+  0010: 0F 36 01 C0 4B 23 32 25 55 01 C0 4B 23 32 0A 00 
+  0020: 21 3D 06 00 00 00 00 00 00 16 55 01 C0 4B 23 32 
+  0030: 0A 00 21 29 06 00 00 00 00 00 00 16 04 10 A5 01 
+  0040: 60 2D 42 32 16 01 40 44 42 32 04 2A 04 3A 20 D9 
+  0050: 49 32 
+
+===== MPawnBossBaneTitanBase.UpdateAwareness flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.UpdateAwareness: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MPawnBossBaneTitanBase.ApplyWallForce flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.ApplyWallForce: 6 bytes (script array at +0x44)
+  @001 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 3A 60 D8 49 32 
+
+===== MPawnBossBaneTitanBase.DisableWallAvoidance flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.DisableWallAvoidance: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MPawnBossBaneTitanBase.ClearWallAvoidance flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.ClearWallAvoidance: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MPawnBossBaneTitanBase.ReturnNavSafePosition flags=147456 iNative=0
+BmGame.MPawnBossBaneTitanBase.ReturnNavSafePosition: 15 bytes (script array at +0x44)
+  @00A op=3A StructProperty:ReturnValue
+  raw:
+  0000: 49 06 00 1E 00 00 C8 42 15 04 3A 00 D8 49 32 
+
+===== MPawnBossBaneTitanBase.FollowNavHandle flags=8536066 iNative=0
+BmGame.MPawnBossBaneTitanBase.FollowNavHandle: 454 bytes (script array at +0x44)
+  @006 op=01 ObjectProperty:CurrNavHandle
+  @010 op=00 ObjectProperty:NavHandle
+  @017 call StopMoveTo
+  @028 op=00 ObjectProperty:NavHandle
+  @02E op=00 BoolProperty:ReturnValue
+  @034 op=1C Function:PathFound
+  @03E op=00 ObjectProperty:NavHandle
+  @044 op=00 BoolProperty:ReturnValue
+  @04A call GetNextMoveLocation
+  @053 op=00 StructProperty:MoveDest
+  @05F op=00 StructProperty:MoveDest
+  @064 call ReturnNavSafePosition
+  @06D op=00 StructProperty:MoveDest
+  @075 op=00 ObjectProperty:CombatBeh
+  @07A op=2E Class:RBMBehaviour_CombatAI
+  @080 op=01 ObjectProperty:Controller
+  @086 op=00 ObjectProperty:ReturnValue
+  @08C op=1C Function:GetLastBehaviour
+  @095 call ApplyWallForce
+  @0A0 op=01 StructProperty:CurrWallForce
+  @0A6 op=00 ObjectProperty:CombatBeh
+  @0AC op=00 StructProperty:ReturnValue
+  @0B2 op=1C Function:GatherForcesFromWalls
+  @0B7 op=01 StructProperty:Location
+  @0CE op=1C Function:IsTimerActive
+  @0E0 op=01 StructProperty:CurrWallForce
+  @0F3 op=00 StructProperty:MoveDirection
+  @0FA op=00 StructProperty:MoveDest
+  @0FF op=01 StructProperty:Location
+  @105 op=01 StructProperty:CurrWallForce
+  @10E op=1C Function:IsInTransition
+  @114 op=00 ObjectProperty:CombatBeh
+  @11A op=00 StructProperty:StepTransition
+  @120 op=01 StructProperty:StepTransition
+  @129 call MoveInDirection
+  @132 op=00 StructProperty:MoveDirection
+  @139 op=01 StructProperty:MoveToTarget
+  @13F op=00 StructProperty:MoveDest
+  @144 op=01 StructProperty:CurrWallForce
+  @14B op=01 ObjectProperty:CurrNavHandle
+  @150 op=00 ObjectProperty:NavHandle
+  @15D op=00 ObjectProperty:NavHandle
+  @163 op=00 BoolProperty:ReturnValue
+  @169 op=1C Function:AtGoal
+  @172 op=00 ObjectProperty:NavAction
+  @17E call OnPawnBlocked
+  @187 op=00 ObjectProperty:NavHandle
+  @18D call StopMoveTo
+  @19A call StopMoveTo
+  @1A9 op=00 ObjectProperty:NavHandle
+  @1AF op=00 BoolProperty:ReturnValue
+  @1B5 op=1C Function:AtGoal
+  @1BE op=01 ObjectProperty:CurrNavHandle
+  raw:
+  0000: 49 02 00 2A 15 0F 01 C0 E4 04 32 2A 07 24 00 72 
+  0010: 00 60 D5 49 32 2A 16 1B FA 3C 01 00 00 00 00 00 
+  0020: 16 06 A4 01 07 9A 01 19 00 60 D5 49 32 06 00 E0 
+  0030: FD EC 31 00 1C 80 7A ED 31 16 07 58 01 19 00 60 
+  0040: D5 49 32 14 00 20 E5 04 32 00 1B 86 6C 00 00 00 
+  0050: 00 00 00 00 20 D6 49 32 1E 00 00 C8 42 16 0F 00 
+  0060: 20 D6 49 32 1B 08 2A 01 00 00 00 00 00 00 20 D6 
+  0070: 49 32 4A 16 0F 00 E0 D6 49 32 2E 80 11 67 2B 19 
+  0080: 01 80 58 33 31 06 00 A0 0E F0 31 00 1C 80 E3 DB 
+  0090: 31 16 07 CA 00 1B AD A3 00 00 00 00 00 00 16 0F 
+  00A0: 01 A0 41 42 32 19 00 E0 D6 49 32 15 00 20 61 EC 
+  00B0: 31 00 1C 60 13 ED 31 01 00 06 BD 33 1E 00 00 C8 
+  00C0: 42 1E 00 00 48 42 16 06 F2 00 07 F2 00 81 1C 80 
+  00D0: 7A BC 33 21 11 C5 00 00 00 00 00 00 4A 16 16 0F 
+  00E0: 01 A0 41 42 32 23 00 00 00 00 00 00 00 00 00 00 
+  00F0: 00 00 0F 00 80 D6 49 32 D7 D8 00 20 D6 49 32 01 
+  0100: 00 06 BD 33 16 01 A0 41 42 32 16 07 29 01 1C 40 
+  0110: 15 D4 31 19 00 E0 D6 49 32 05 00 C0 30 EC 31 00 
+  0120: 01 C0 30 EC 31 4A 16 04 0B 1B 84 0E 01 00 00 00 
+  0130: 00 00 00 80 D6 49 32 16 0F 01 A0 F8 EC 31 D7 00 
+  0140: 20 D6 49 32 01 A0 41 42 32 16 0F 01 C0 E4 04 32 
+  0150: 00 60 D5 49 32 06 97 01 07 8D 01 F2 19 00 60 D5 
+  0160: 49 32 06 00 40 FE EC 31 00 1C 20 7B ED 31 16 28 
+  0170: 16 50 00 C0 D5 49 32 0F 00 00 00 00 00 00 1B 19 
+  0180: 17 01 00 00 00 00 00 00 60 D5 49 32 16 1B FA 3C 
+  0190: 01 00 00 00 00 00 16 06 A4 01 1B FA 3C 01 00 00 
+  01A0: 00 00 00 16 07 C4 01 F2 19 00 60 D5 49 32 06 00 
+  01B0: 40 FE EC 31 00 1C 20 7B ED 31 16 27 16 0F 01 C0 
+  01C0: E4 04 32 2A 04 0B 
+
+===== MPawnBossBaneTitanBase.GetMeleeDamage flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.GetMeleeDamage: 6 bytes (script array at +0x44)
+  @001 op=3A IntProperty:ReturnValue
+  raw:
+  0000: 04 3A 00 D5 49 32 
+
+===== MPawnBossBaneTitanBase.CheckForTransitionToShowdown flags=131074 iNative=0
+BmGame.MPawnBossBaneTitanBase.CheckForTransitionToShowdown: 21 bytes (script array at +0x44)
+  @004 op=01 IntProperty:Health
+  @009 op=01 FloatProperty:ShowdownHPThreshold
+  @010 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 B2 38 3F 01 00 B4 F3 33 01 40 17 42 32 16 04 
+  0010: 3A A0 D4 49 32 
+
+===== MPawnBossBaneTitanBase.ShouldTakedownPrompt flags=133122 iNative=0
+BmGame.MPawnBossBaneTitanBase.ShouldTakedownPrompt: 6 bytes (script array at +0x44)
+  @001 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 3A 40 D4 49 32 
+
+===== MPawnBossBaneTitanBase.DebugDrawVentRadius flags=131072 iNative=0
+BmGame.MPawnBossBaneTitanBase.DebugDrawVentRadius: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MPawnBossBaneTitanBase.ShouldDrawHelpPrompt flags=4325376 iNative=0
+BmGame.MPawnBossBaneTitanBase.ShouldDrawHelpPrompt: 6 bytes (script array at +0x44)
+  @001 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 3A E0 D3 49 32 
+

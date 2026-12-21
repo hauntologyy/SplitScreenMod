@@ -1,0 +1,1788 @@
+===== MBMBehaviour_BossBaneTitanCombat.OnActivate flags=133122 iNative=0
+MBMBehaviour_BossBaneTitanCombat.OnActivate: 508 bytes (script array at +0x44)
+  @000 op=1C Function:OnActivate
+  @007 op=01 ObjectProperty:CurrentCameraTarget
+  @00C op=01 ObjectProperty:BanePawn
+  @012 op=01 ByteProperty:CurrentCameraSpeed
+  @01E op=01 ObjectProperty:HostPawn
+  @024 op=00 ObjectProperty:CombatManager
+  @02A op=01 ObjectProperty:CombatManager
+  @033 op=01 ObjectProperty:HostPawn
+  @039 op=00 ObjectProperty:CombatManager
+  @03F op=01 ObjectProperty:CombatManager
+  @047 op=01 ObjectProperty:BanePawn
+  @04D op=00 ObjectProperty:WorldInfo
+  @053 op=01 ObjectProperty:WorldInfo
+  @059 op=00 ObjectProperty:Game
+  @05F op=01 ObjectProperty:Game
+  @065 op=00 ObjectProperty:CombatManager
+  @06B op=01 ObjectProperty:CombatManager
+  @071 op=01 ObjectProperty:CombatManager
+  @077 op=01 ObjectProperty:HostPawn
+  @07D op=00 ObjectProperty:CombatManager
+  @083 op=01 ObjectProperty:CombatManager
+  @08A op=01 ObjectProperty:HostController
+  @090 op=00 BoolProperty:bUseCombatAreas
+  @097 op=01 BoolProperty:bUseCombatAreas
+  @09F op=01 ObjectProperty:HostController
+  @0A5 op=00 BoolProperty:bInCombat
+  @0AC op=01 BoolProperty:bInCombat
+  @0B3 op=01 ObjectProperty:BanePawn
+  @0BF op=1C Function:SetMovementSpeed
+  @0CA op=01 ObjectProperty:BanePawn
+  @0D0 op=00 BoolProperty:bCanBeTakenDown
+  @0D7 op=01 BoolProperty:bCanBeTakenDown
+  @0DF op=01 ObjectProperty:BanePawn
+  @0E5 op=00 ObjectProperty:LastEnteredActor
+  @0EB op=01 ObjectProperty:LastEnteredActor
+  @0F3 op=01 ObjectProperty:BanePawn
+  @0F9 op=00 BoolProperty:BaneSawPlayerEnteringVent
+  @100 op=01 BoolProperty:BaneSawPlayerEnteringVent
+  @106 call RefreshVisualContact
+  @112 op=01 ObjectProperty:BanePawn
+  @118 op=00 FloatProperty:LastCombatTime
+  @11E op=01 FloatProperty:LastCombatTime
+  @129 op=01 ObjectProperty:BanePawn
+  @135 op=1C Function:ClearTimer
+  @14A op=01 ObjectProperty:BanePawn
+  @150 op=00 BoolProperty:bNeedToChargePOI
+  @157 op=01 BoolProperty:bNeedToChargePOI
+  @160 op=01 ObjectProperty:BanePawn
+  @166 op=00 BoolProperty:bNeedToChargeNoise
+  @16D op=01 BoolProperty:bNeedToChargeNoise
+  @175 op=01 ObjectProperty:Villain
+  @17B op=00 BoolProperty:bAttackASAP
+  @182 op=01 BoolProperty:bAttackASAP
+  @18D op=01 ObjectProperty:BanePawn
+  @193 op=00 BoolProperty:bNeedToChargePOI
+  @19A op=01 BoolProperty:bNeedToChargePOI
+  @1A3 op=01 ObjectProperty:BanePawn
+  @1A9 op=00 ObjectProperty:ReturnValue
+  @1AF call GetBehaviour
+  @1BA op=00 ObjectProperty:PreviousPOI
+  @1C0 op=01 ObjectProperty:PreviousPOI
+  @1C9 op=01 ObjectProperty:BanePawn
+  @1CF op=00 ObjectProperty:ReturnValue
+  @1D5 call GetBehaviour
+  @1E0 op=00 ObjectProperty:CurrentPOI
+  @1E6 op=01 ObjectProperty:CurrentPOI
+  raw:
+  0000: 1C 40 0B 66 45 16 0F 01 60 24 A5 45 01 20 8B 62 
+  0010: 45 0F 01 C0 24 A5 45 24 02 07 70 00 72 19 01 00 
+  0020: DE EC 31 05 00 C0 EA F0 31 00 01 C0 EA F0 31 2A 
+  0030: 16 0F 19 01 00 DE EC 31 05 00 C0 EA F0 31 00 01 
+  0040: C0 EA F0 31 19 19 19 01 20 8B 62 45 05 00 00 39 
+  0050: BD 33 00 01 00 39 BD 33 05 00 80 61 33 31 00 01 
+  0060: 80 61 33 31 05 00 00 42 29 31 00 01 00 42 29 31 
+  0070: 0F 01 A0 65 EC 31 19 01 00 DE EC 31 05 00 C0 EA 
+  0080: F0 31 00 01 C0 EA F0 31 14 19 01 A0 DD EC 31 06 
+  0090: 00 A0 2F F0 31 00 2D 01 A0 2F F0 31 28 14 19 01 
+  00A0: A0 DD EC 31 06 00 80 2E F0 31 00 2D 01 80 2E F0 
+  00B0: 31 27 19 01 20 8B 62 45 09 00 00 00 00 00 00 1C 
+  00C0: A0 C3 D7 31 24 02 4A 16 14 19 01 20 8B 62 45 06 
+  00D0: 00 00 E1 F0 31 00 2D 01 00 E1 F0 31 28 0F 19 01 
+  00E0: 20 8B 62 45 05 00 E0 79 62 45 00 01 E0 79 62 45 
+  00F0: 2A 14 19 01 20 8B 62 45 06 00 E0 31 42 32 00 2D 
+  0100: 01 E0 31 42 32 28 1B 2A A4 01 00 00 00 00 00 16 
+  0110: 0F 19 01 20 8B 62 45 05 00 20 73 62 45 00 01 20 
+  0120: 73 62 45 1E 00 00 80 BF 19 01 20 8B 62 45 10 00 
+  0130: 00 00 00 00 00 1C 60 7C BC 33 21 91 47 01 00 00 
+  0140: 00 00 00 4A 16 07 88 01 84 19 01 20 8B 62 45 06 
+  0150: 00 A0 59 62 45 00 2D 01 A0 59 62 45 18 14 00 19 
+  0160: 01 20 8B 62 45 06 00 40 59 62 45 00 2D 01 40 59 
+  0170: 62 45 16 14 19 01 60 DE EC 31 06 00 20 58 EC 31 
+  0180: 00 2D 01 20 58 EC 31 27 07 EC 01 81 19 01 20 8B 
+  0190: 62 45 06 00 A0 59 62 45 00 2D 01 A0 59 62 45 16 
+  01A0: 0F 19 19 01 20 8B 62 45 0A 00 20 A0 62 45 00 1B 
+  01B0: 96 ED 00 00 00 00 00 00 16 05 00 00 96 A5 45 00 
+  01C0: 01 00 96 A5 45 2A 0F 19 19 01 20 8B 62 45 0A 00 
+  01D0: 20 A0 62 45 00 1B 96 ED 00 00 00 00 00 00 16 05 
+  01E0: 00 A0 0B 62 45 00 01 A0 0B 62 45 2A 71 21 73 FA 
+  01F0: 00 00 00 00 00 00 4A 4A 4A 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.OnDeactivate flags=133122 iNative=0
+MBMBehaviour_BossBaneTitanCombat.OnDeactivate: 201 bytes (script array at +0x44)
+  @001 op=01 ObjectProperty:BanePawn
+  @00D call DeactivateChaseCam
+  @01B op=01 ObjectProperty:NavHandle
+  @023 op=01 ObjectProperty:NavHandle
+  @02F op=1C Function:Release
+  @037 op=01 ObjectProperty:BanePawn
+  @03D op=00 BoolProperty:bCanBeTakenDown
+  @044 op=01 BoolProperty:bCanBeTakenDown
+  @04B op=01 ObjectProperty:HostController
+  @057 op=1C Function:ExitCombat
+  @05F op=01 ObjectProperty:BanePawn
+  @065 op=00 FloatProperty:LastCombatTime
+  @06B op=01 FloatProperty:LastCombatTime
+  @072 op=01 ObjectProperty:BanePawn
+  @078 op=00 ObjectProperty:WorldInfo
+  @07E op=01 ObjectProperty:WorldInfo
+  @084 op=00 FloatProperty:TimeSeconds
+  @08A op=01 FloatProperty:TimeSeconds
+  @096 op=01 ObjectProperty:BanePawn
+  @09C op=00 FloatProperty:ChanceToPlayPrisonerBarkUponHiding
+  @0A2 op=01 FloatProperty:ChanceToPlayPrisonerBarkUponHiding
+  @0A9 op=01 ObjectProperty:BanePawn
+  @0B5 call PlayPrisonnerSpeech
+  @0C1 op=1C Function:OnDeactivate
+  raw:
+  0000: 19 01 20 8B 62 45 0A 00 00 00 00 00 00 1B D8 CD 
+  0010: 00 00 00 00 00 00 16 07 35 00 77 01 60 36 EC 31 
+  0020: 2A 16 19 01 60 36 EC 31 06 00 00 00 00 00 00 1C 
+  0030: 80 ED D4 31 16 14 19 01 20 8B 62 45 06 00 00 E1 
+  0040: F0 31 00 2D 01 00 E1 F0 31 27 19 01 A0 DD EC 31 
+  0050: 06 00 00 00 00 00 00 1C 60 CC DB 31 16 0F 19 01 
+  0060: 20 8B 62 45 05 00 20 73 62 45 00 01 20 73 62 45 
+  0070: 19 19 01 20 8B 62 45 05 00 00 39 BD 33 00 01 00 
+  0080: 39 BD 33 05 00 60 6F 31 31 00 01 60 6F 31 31 07 
+  0090: C1 00 B0 C3 16 19 01 20 8B 62 45 05 00 C0 2A 42 
+  00A0: 32 00 01 C0 2A 42 32 16 19 01 20 8B 62 45 0C 00 
+  00B0: 00 00 00 00 00 1B D8 A3 01 00 00 00 00 00 24 01 
+  00C0: 16 1C 80 ED 03 32 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.OnEndInterrupt flags=131074 iNative=0
+MBMBehaviour_BossBaneTitanCombat.OnEndInterrupt: 18 bytes (script array at +0x44)
+  @00A op=1C Function:OnEndInterrupt
+  raw:
+  0000: 1B 2A A4 01 00 00 00 00 00 16 1C 00 50 ED 31 16 
+  0010: 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.OnBeginInterrupt flags=131074 iNative=0
+MBMBehaviour_BossBaneTitanCombat.OnBeginInterrupt: 8 bytes (script array at +0x44)
+  @000 op=1C Function:OnBeginInterrupt
+  raw:
+  0000: 1C 40 EC 03 32 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.ChooseFirstState.Tick flags=131074 iNative=0 (state function)
+MBMBehaviour_BossBaneTitanCombat.ChooseFirstState.Tick: 288 bytes (script array at +0x44)
+  @000 op=1C Function:UpdateRailing
+  @006 op=1C Function:CheckBeenInRange
+  @00B op=00 FloatProperty:DeltaTime
+  @012 op=01 FloatProperty:IsWaitingForBatmanRefreshTimer
+  @017 op=00 FloatProperty:DeltaTime
+  @022 op=01 ObjectProperty:HostPawn
+  @028 op=00 ObjectProperty:CombatMove
+  @02E op=01 ObjectProperty:CombatMove
+  @035 call EnterCombatMoveState
+  @048 call IsWaitingForBatmanInAIvsAICombatArea
+  @056 call HasClearPathToCombat
+  @06B op=01 ObjectProperty:Villain
+  @071 op=00 ObjectProperty:CombatManager
+  @077 op=01 ObjectProperty:CombatManager
+  @07D op=00 FloatProperty:LastBMSightingTime
+  @083 op=01 FloatProperty:LastBMSightingTime
+  @093 op=1C Function:VSizeSq2D
+  @09B op=01 ObjectProperty:HostPawn
+  @0A1 op=00 ObjectProperty:ReturnValue
+  @0A7 op=1C Function:GetTargetPawn
+  @0AE op=00 StructProperty:Location
+  @0B4 op=01 StructProperty:Location
+  @0BA op=01 ObjectProperty:HostPawn
+  @0C0 op=00 StructProperty:Location
+  @0C6 op=01 StructProperty:Location
+  @0CF op=01 ObjectProperty:BanePawn
+  @0D5 op=00 FloatProperty:FarAttackRange
+  @0DB op=01 FloatProperty:FarAttackRange
+  @0E4 op=01 ObjectProperty:HostPawn
+  @0F0 op=1C Function:AddToThoughtHistory
+  @10B op=1C Function:GotoMoveToCombatState
+  @114 call GotoCombatState
+  raw:
+  0000: 1C C0 E4 03 32 16 1C A0 05 ED 31 00 40 23 A5 45 
+  0010: 16 B9 01 60 3C EC 31 00 40 23 A5 45 16 07 42 00 
+  0020: 77 19 01 00 DE EC 31 05 00 20 EB F0 31 00 01 20 
+  0030: EB F0 31 2A 16 1B AA 48 00 00 00 00 00 00 16 06 
+  0040: 1E 01 07 14 01 84 84 84 1B C3 00 01 00 00 00 00 
+  0050: 00 16 18 10 00 81 1B 84 F7 00 00 00 00 00 00 27 
+  0060: 28 27 16 16 16 18 27 00 B1 19 19 01 60 DE EC 31 
+  0070: 05 00 C0 EA F0 31 00 01 C0 EA F0 31 05 00 60 0C 
+  0080: EC 31 00 01 60 0C EC 31 1E 00 00 00 40 16 16 18 
+  0090: 51 00 B1 1C C0 67 63 2B D8 19 19 01 00 DE EC 31 
+  00A0: 06 00 20 9D D8 31 00 1C C0 0D D4 31 16 05 00 00 
+  00B0: 06 BD 33 00 01 00 06 BD 33 19 01 00 DE EC 31 05 
+  00C0: 00 00 06 BD 33 00 01 00 06 BD 33 16 16 C2 19 01 
+  00D0: 20 8B 62 45 05 00 A0 1D 42 32 00 01 A0 1D 42 32 
+  00E0: 16 16 16 19 01 00 DE EC 31 1B 00 00 00 00 00 00 
+  00F0: 1C 80 D9 E2 31 1F 43 68 6F 6F 73 65 20 66 69 72 
+  0100: 73 74 20 73 74 61 74 65 00 4A 16 1C E0 D8 03 32 
+  0110: 16 06 1E 01 1B 9D F4 00 00 00 00 00 00 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.Tick flags=131074 iNative=0
+MBMBehaviour_BossBaneTitanCombat.Tick: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.BossTickInternal flags=131074 iNative=0
+MBMBehaviour_BossBaneTitanCombat.BossTickInternal: 519 bytes (script array at +0x44)
+  @00C op=01 ObjectProperty:HostController
+  @012 op=00 BoolProperty:bInCombat
+  @019 op=01 BoolProperty:bInCombat
+  @021 op=01 ObjectProperty:HostController
+  @027 op=00 ObjectProperty:CombatBehaviour
+  @02D op=01 ObjectProperty:CombatBehaviour
+  @039 op=1C Function:GetWorldInfo
+  @040 op=00 ObjectProperty:Game
+  @046 op=01 ObjectProperty:Game
+  @04C op=00 FloatProperty:ReturnValue
+  @052 op=1C Function:GetSmokeScreenCoverValue
+  @058 op=01 ObjectProperty:BanePawn
+  @05E op=00 StructProperty:Location
+  @064 op=01 StructProperty:Location
+  @06D op=01 ObjectProperty:BanePawn
+  @073 op=00 FloatProperty:SmokeCoverValuePercent
+  @079 op=01 FloatProperty:SmokeCoverValuePercent
+  @07F op=1C Function:ExitBehaviour
+  @08B op=01 ObjectProperty:BanePawn
+  @091 op=00 BoolProperty:ReturnValue
+  @097 call CanSeeBatman
+  @0AD op=01 ObjectProperty:BanePawn
+  @0B3 op=00 FloatProperty:fSlowSpotTimer
+  @0B9 op=01 FloatProperty:fSlowSpotTimer
+  @0BF op=01 ObjectProperty:BanePawn
+  @0C5 op=00 FloatProperty:fSlowSpotPeriod
+  @0CB op=01 FloatProperty:fSlowSpotPeriod
+  @0D4 op=01 ObjectProperty:BanePawn
+  @0DA op=00 FloatProperty:fSlowSpotTimer
+  @0E0 op=01 FloatProperty:fSlowSpotTimer
+  @0E5 op=00 FloatProperty:DeltaTime
+  @0F0 op=01 ObjectProperty:BanePawn
+  @0F6 op=00 FloatProperty:fSlowSpotTimer
+  @0FC op=01 FloatProperty:fSlowSpotTimer
+  @102 op=01 ObjectProperty:BanePawn
+  @108 op=00 FloatProperty:fSlowSpotPeriod
+  @10E op=01 FloatProperty:fSlowSpotPeriod
+  @11F op=01 ObjectProperty:BanePawn
+  @125 op=00 FloatProperty:fSlowSpotTimer
+  @12B op=01 FloatProperty:fSlowSpotTimer
+  @136 op=01 ObjectProperty:BanePawn
+  @13C op=00 FloatProperty:fSlowSpotTimer
+  @142 op=01 FloatProperty:fSlowSpotTimer
+  @153 op=01 ObjectProperty:BanePawn
+  @159 op=00 BoolProperty:bHasVisualContact
+  @160 op=01 BoolProperty:bHasVisualContact
+  @16B op=01 ObjectProperty:BanePawn
+  @171 op=00 BoolProperty:BaneSawPlayerEnteringVent
+  @178 op=01 BoolProperty:BaneSawPlayerEnteringVent
+  @185 op=01 ObjectProperty:BanePawn
+  @18B op=00 BoolProperty:ReturnValue
+  @191 op=1C Function:IsInAnyTransition
+  @1A2 op=01 ObjectProperty:BanePawn
+  @1A8 op=00 ObjectProperty:WorldInfo
+  @1AE op=01 ObjectProperty:WorldInfo
+  @1B4 op=00 FloatProperty:TimeSeconds
+  @1BA op=01 FloatProperty:TimeSeconds
+  @1C0 op=01 ObjectProperty:BanePawn
+  @1C6 op=00 FloatProperty:fCurrentTargetTimeStamp
+  @1CC op=01 FloatProperty:fCurrentTargetTimeStamp
+  @1D3 op=01 ObjectProperty:BanePawn
+  @1D9 op=00 FloatProperty:TimeBeforeLookingForPlayerAfterLostHim
+  @1DF op=01 FloatProperty:TimeBeforeLookingForPlayerAfterLostHim
+  @1EA op=01 ObjectProperty:BanePawn
+  @1F0 op=00 ObjectProperty:CombatMove
+  @1F6 op=01 ObjectProperty:CombatMove
+  @1FE op=1C Function:ExitBehaviour
+  raw:
+  0000: 1B 2A A4 01 00 00 00 00 00 16 14 19 01 A0 DD EC 
+  0010: 31 06 00 80 2E F0 31 00 2D 01 80 2E F0 31 27 0F 
+  0020: 19 01 A0 DD EC 31 05 00 60 36 F0 31 00 01 60 36 
+  0030: F0 31 17 07 86 00 B1 19 19 1C 20 EE 30 31 16 05 
+  0040: 00 80 61 33 31 00 01 80 61 33 31 1A 00 60 93 D0 
+  0050: 31 00 1C E0 AB D1 31 19 01 20 8B 62 45 05 00 00 
+  0060: 06 BD 33 00 01 00 06 BD 33 4A 4A 16 19 01 20 8B 
+  0070: 62 45 05 00 A0 29 42 32 00 01 A0 29 42 32 16 1C 
+  0080: 40 AB DB 31 4A 16 07 1A 01 82 19 01 20 8B 62 45 
+  0090: 11 00 00 03 62 45 00 1B 8D BE 00 00 00 00 00 00 
+  00A0: 1E 00 00 00 3F 28 27 16 18 27 00 B0 19 01 20 8B 
+  00B0: 62 45 05 00 60 3C 42 32 00 01 60 3C 42 32 19 01 
+  00C0: 20 8B 62 45 05 00 C0 3C 42 32 00 01 C0 3C 42 32 
+  00D0: 16 16 B8 19 01 20 8B 62 45 05 00 60 3C 42 32 00 
+  00E0: 01 60 3C 42 32 00 80 22 A5 45 16 07 17 01 B1 19 
+  00F0: 01 20 8B 62 45 05 00 60 3C 42 32 00 01 60 3C 42 
+  0100: 32 19 01 20 8B 62 45 05 00 C0 3C 42 32 00 01 C0 
+  0110: 3C 42 32 16 06 17 01 06 4C 01 07 4C 01 B1 19 01 
+  0120: 20 8B 62 45 05 00 60 3C 42 32 00 01 60 3C 42 32 
+  0130: 38 3F 25 16 0F 19 01 20 8B 62 45 05 00 60 3C 42 
+  0140: 32 00 01 60 3C 42 32 1E 00 00 00 00 07 05 02 82 
+  0150: 82 81 19 01 20 8B 62 45 06 00 80 2E 42 32 00 2D 
+  0160: 01 80 2E 42 32 16 18 17 00 F2 19 01 20 8B 62 45 
+  0170: 06 00 E0 31 42 32 00 2D 01 E0 31 42 32 28 16 16 
+  0180: 18 17 00 81 19 01 20 8B 62 45 07 00 20 E8 F1 31 
+  0190: 00 1C A0 D2 D7 31 4A 16 16 16 07 05 02 82 B1 AF 
+  01A0: 19 19 01 20 8B 62 45 05 00 00 39 BD 33 00 01 00 
+  01B0: 39 BD 33 05 00 60 6F 31 31 00 01 60 6F 31 31 19 
+  01C0: 01 20 8B 62 45 05 00 40 3B 42 32 00 01 40 3B 42 
+  01D0: 32 16 19 01 20 8B 62 45 05 00 E0 19 42 32 00 01 
+  01E0: E0 19 42 32 16 18 16 00 72 19 01 20 8B 62 45 05 
+  01F0: 00 20 EB F0 31 00 01 20 EB F0 31 2A 16 16 1C 40 
+  0200: AB DB 31 4A 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.RefreshVisualContact flags=131074 iNative=0
+MBMBehaviour_BossBaneTitanCombat.RefreshVisualContact: 235 bytes (script array at +0x44)
+  @002 op=00 BoolProperty:IsBatmanVisible
+  @008 op=01 ObjectProperty:BanePawn
+  @00E op=00 BoolProperty:ReturnValue
+  @014 call CanSeeBatman
+  @02A op=00 BoolProperty:IsBatmanVisible
+  @034 op=01 ObjectProperty:BanePawn
+  @03A op=00 BoolProperty:bHasVisualContact
+  @041 op=01 BoolProperty:bHasVisualContact
+  @04A op=01 ObjectProperty:RPC
+  @050 op=00 BoolProperty:ReturnValue
+  @066 op=01 ObjectProperty:BanePawn
+  @072 call RefreshLastKnownPosition
+  @07D op=01 ObjectProperty:BanePawn
+  @089 call GainedVisualContact
+  @095 op=01 ObjectProperty:BanePawn
+  @09B op=00 FloatProperty:fCurrentTargetTimeStamp
+  @0A1 op=01 FloatProperty:fCurrentTargetTimeStamp
+  @0A7 op=1C Function:GetWorldInfo
+  @0AE op=00 FloatProperty:TimeSeconds
+  @0B4 op=01 FloatProperty:TimeSeconds
+  @0C0 op=01 ObjectProperty:BanePawn
+  @0C6 op=00 BoolProperty:bHasVisualContact
+  @0CD op=01 BoolProperty:bHasVisualContact
+  @0D3 op=01 ObjectProperty:BanePawn
+  @0DF call LostVisualContact
+  raw:
+  0000: 14 2D 00 20 22 A5 45 19 01 20 8B 62 45 11 00 00 
+  0010: 03 62 45 00 1B 8D BE 00 00 00 00 00 00 1E 00 00 
+  0020: 00 3F 4A 4A 16 07 BC 00 84 2D 00 20 22 A5 45 18 
+  0030: 33 00 82 19 01 20 8B 62 45 06 00 80 2E 42 32 00 
+  0040: 2D 01 80 2E 42 32 18 1B 00 19 01 80 8B 62 45 0D 
+  0050: 00 40 95 BD 33 00 61 19 21 31 02 00 00 00 00 00 
+  0060: 00 4A 16 16 16 19 01 20 8B 62 45 0A 00 00 00 00 
+  0070: 00 00 1B 6D 27 01 00 00 00 00 00 16 19 01 20 8B 
+  0080: 62 45 0A 00 00 00 00 00 00 1B 31 EC 00 00 00 00 
+  0090: 00 00 16 0F 19 01 20 8B 62 45 05 00 40 3B 42 32 
+  00A0: 00 01 40 3B 42 32 19 1C 20 EE 30 31 16 05 00 60 
+  00B0: 6F 31 31 00 01 60 6F 31 31 06 E9 00 07 E9 00 19 
+  00C0: 01 20 8B 62 45 06 00 80 2E 42 32 00 2D 01 80 2E 
+  00D0: 42 32 19 01 20 8B 62 45 0A 00 00 00 00 00 00 1B 
+  00E0: 85 07 01 00 00 00 00 00 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.IsVulnerableToBossStrike flags=131074 iNative=0
+MBMBehaviour_BossBaneTitanCombat.IsVulnerableToBossStrike: 8 bytes (script array at +0x44)
+  @003 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 28 04 3A C0 21 A5 45 
+
+===== MBMBehaviour_BossBaneTitanCombat.IsVulnerableToPawn flags=131074 iNative=0
+MBMBehaviour_BossBaneTitanCombat.IsVulnerableToPawn: 8 bytes (script array at +0x44)
+  @003 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 28 04 3A 60 21 A5 45 
+
+===== MBMBehaviour_BossBaneTitanCombat.IsBatarangDamage flags=131074 iNative=0
+MBMBehaviour_BossBaneTitanCombat.IsBatarangDamage: 8 bytes (script array at +0x44)
+  @003 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 28 04 3A A0 20 A5 45 
+
+===== MBMBehaviour_BossBaneTitanCombat.IsReadyForStun flags=131074 iNative=0
+MBMBehaviour_BossBaneTitanCombat.IsReadyForStun: 8 bytes (script array at +0x44)
+  @003 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 28 04 3A E0 1F A5 45 
+
+===== MBMBehaviour_BossBaneTitanCombat.IsValidForStrike flags=131074 iNative=0
+MBMBehaviour_BossBaneTitanCombat.IsValidForStrike: 8 bytes (script array at +0x44)
+  @003 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 28 04 3A 80 1F A5 45 
+
+===== MBMBehaviour_BossBaneTitanCombat.GetCameraTargetMaxYaw flags=131074 iNative=0
+MBMBehaviour_BossBaneTitanCombat.GetCameraTargetMaxYaw: 12 bytes (script array at +0x44)
+  @007 op=3A FloatProperty:ReturnValue
+  raw:
+  0000: 04 1E 14 AE C7 3F 04 3A 00 1E A5 45 
+
+===== MBMBehaviour_BossBaneTitanCombat.Idle.BeginState flags=131074 iNative=0 (state function)
+MBMBehaviour_BossBaneTitanCombat.Idle.BeginState: 126 bytes (script array at +0x44)
+  @001 op=01 FloatProperty:CheckForCombatPointTimer
+  @009 op=01 FloatProperty:CombatPointCheckTime
+  @010 op=01 StructProperty:DesiredPosition
+  @016 op=01 ObjectProperty:HostPawn
+  @01C op=00 StructProperty:Location
+  @022 op=01 StructProperty:Location
+  @029 op=01 BoolProperty:bCanAttack
+  @031 op=01 BoolProperty:bJustBeenInCombat
+  @039 op=01 BoolProperty:bInTauntState
+  @041 op=01 BoolProperty:bUseNativeIdleTick
+  @049 op=01 ObjectProperty:Villain
+  @04F op=00 BoolProperty:bSuspendCombatStasis
+  @056 op=01 BoolProperty:bSuspendCombatStasis
+  @060 op=01 ObjectProperty:Villain
+  @066 op=00 BoolProperty:bAttackASAP
+  @06D op=01 BoolProperty:bAttackASAP
+  @072 call AttackTargetPawn
+  raw:
+  0000: 0F 01 A0 2C EC 31 AB C3 16 01 40 2C EC 31 16 0F 
+  0010: 01 40 2F EC 31 19 01 00 DE EC 31 05 00 00 06 BD 
+  0020: 33 00 01 00 06 BD 33 14 2D 01 00 27 EC 31 28 14 
+  0030: 2D 01 00 2A EC 31 27 14 2D 01 60 69 EC 31 28 14 
+  0040: 2D 01 E0 25 EC 31 27 14 19 01 60 DE EC 31 06 00 
+  0050: 00 A5 DD 31 00 2D 01 00 A5 DD 31 27 07 7C 00 19 
+  0060: 01 60 DE EC 31 06 00 20 58 EC 31 00 2D 01 20 58 
+  0070: EC 31 1B 04 48 00 00 00 00 00 00 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.Idle.Tick flags=131074 iNative=0 (state function)
+MBMBehaviour_BossBaneTitanCombat.Idle.Tick: 13 bytes (script array at +0x44)
+  @000 op=1C Function:Tick
+  @005 op=00 FloatProperty:DeltaTime
+  raw:
+  0000: 1C E0 CE 03 32 00 40 1D A5 45 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.GetAttackPriority flags=133122 iNative=0
+MBMBehaviour_BossBaneTitanCombat.GetAttackPriority: 8 bytes (script array at +0x44)
+  @003 op=3A IntProperty:ReturnValue
+  raw:
+  0000: 04 26 04 3A E0 1C A5 45 
+
+===== MBMBehaviour_BossBaneTitanCombat.HasClearPathToCombat flags=147458 iNative=0
+MBMBehaviour_BossBaneTitanCombat.HasClearPathToCombat: 123 bytes (script array at +0x44)
+  @014 op=01 ObjectProperty:BanePawn
+  @01A op=00 BoolProperty:ReturnValue
+  @020 call IsPlayerInVent
+  @02E op=01 ObjectProperty:BanePawn
+  @034 op=00 BoolProperty:ReturnValue
+  @03A call IsPlayerInGrate
+  @047 op=01 ObjectProperty:BanePawn
+  @04D op=00 BoolProperty:bAttackASAP
+  @054 op=01 BoolProperty:bAttackASAP
+  @05D op=1C Function:HasClearPathToCombat
+  @063 op=00 BoolProperty:bForceCheck
+  @069 op=00 BoolProperty:bDefaultValue
+  @06F op=00 BoolProperty:bForceCheckOnActualPosition
+  @076 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 49 02 00 28 15 49 02 00 27 15 49 02 00 28 15 07 
+  0010: 5C 00 84 19 01 20 8B 62 45 0A 00 C0 E1 49 32 00 
+  0020: 1B E7 FF 00 00 00 00 00 00 16 18 18 00 19 01 20 
+  0030: 8B 62 45 0A 00 80 E2 49 32 00 1B E5 FF 00 00 00 
+  0040: 00 00 00 16 16 14 19 01 20 8B 62 45 06 00 20 58 
+  0050: EC 31 00 2D 01 20 58 EC 31 27 04 27 04 1C A0 14 
+  0060: ED 31 2D 00 00 1B A5 45 2D 00 60 1B A5 45 2D 00 
+  0070: C0 1B A5 45 16 04 3A 20 1C A5 45 
+
+===== MBMBehaviour_BossBaneTitanCombat.ProcessTargetPawnInDanger flags=131074 iNative=0
+MBMBehaviour_BossBaneTitanCombat.ProcessTargetPawnInDanger: 66 bytes (script array at +0x44)
+  @005 op=01 ObjectProperty:BanePawn
+  @00B op=00 BoolProperty:ReturnValue
+  @011 call IsPlayerInVent
+  @01F op=01 ObjectProperty:BanePawn
+  @025 op=00 BoolProperty:ReturnValue
+  @02B call IsPlayerInGrate
+  @036 call AttackTargetPawn
+  raw:
+  0000: 07 40 00 84 19 01 20 8B 62 45 0A 00 C0 E1 49 32 
+  0010: 00 1B E7 FF 00 00 00 00 00 00 16 18 18 00 19 01 
+  0020: 20 8B 62 45 0A 00 80 E2 49 32 00 1B E5 FF 00 00 
+  0030: 00 00 00 00 16 16 1B 04 48 00 00 00 00 00 00 16 
+  0040: 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.WaitToRetryMoveToCombat.BeginState flags=131074 iNative=0 (state function)
+MBMBehaviour_BossBaneTitanCombat.WaitToRetryMoveToCombat.BeginState: 83 bytes (script array at +0x44)
+  @001 op=01 FloatProperty:RetryTimer
+  @018 op=01 BoolProperty:bJustBeenInCombat
+  @020 op=01 BoolProperty:bInTauntState
+  @02B op=01 ObjectProperty:Villain
+  @031 op=00 ObjectProperty:CurrentPylon
+  @037 op=01 ObjectProperty:CurrentPylon
+  @03F op=01 ObjectProperty:Villain
+  @04B op=1C Function:SetCurrentPylon
+  raw:
+  0000: 0F 01 60 2D EC 31 AE AB C3 16 1E 00 00 00 3F 16 
+  0010: 1E 00 00 00 3F 16 14 2D 01 00 2A EC 31 28 14 2D 
+  0020: 01 60 69 EC 31 27 07 51 00 72 19 01 60 DE EC 31 
+  0030: 05 00 E0 F1 F0 31 00 01 E0 F1 F0 31 2A 16 19 01 
+  0040: 60 DE EC 31 06 00 00 00 00 00 00 1C A0 D2 DB 31 
+  0050: 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.WaitToRetryMoveToCombat.Tick flags=131074 iNative=0 (state function)
+MBMBehaviour_BossBaneTitanCombat.WaitToRetryMoveToCombat.Tick: 753 bytes (script array at +0x44)
+  @009 op=00 FloatProperty:DeltaTime
+  @00F op=1C Function:UpdateRailing
+  @01A op=01 ObjectProperty:HostPawn
+  @020 op=00 ObjectProperty:CombatMove
+  @026 op=01 ObjectProperty:CombatMove
+  @02D call EnterCombatMoveState
+  @03D op=01 ObjectProperty:Villain
+  @043 op=00 BoolProperty:bIsCurrentCombatant
+  @04A op=01 BoolProperty:bIsCurrentCombatant
+  @051 op=01 ObjectProperty:Villain
+  @057 op=00 BoolProperty:bSuspendCombatStasis
+  @05E op=01 BoolProperty:bSuspendCombatStasis
+  @069 op=01 ObjectProperty:Villain
+  @06F op=00 BoolProperty:bSuspendCombatStasis
+  @076 op=01 BoolProperty:bSuspendCombatStasis
+  @07E op=01 ObjectProperty:HostPawn
+  @084 op=00 StructProperty:AvoidanceLocation
+  @08A op=01 StructProperty:AvoidanceLocation
+  @090 op=01 ObjectProperty:HostPawn
+  @096 op=00 StructProperty:Location
+  @09C op=01 StructProperty:Location
+  @0A2 op=01 StructProperty:DesiredPosition
+  @0A8 op=01 ObjectProperty:HostPawn
+  @0AE op=00 StructProperty:Location
+  @0B4 op=01 StructProperty:Location
+  @0BA op=00 ObjectProperty:CombatTarget
+  @0C0 op=01 ObjectProperty:Villain
+  @0C6 op=00 ObjectProperty:ReturnValue
+  @0CC op=1C Function:GetTargetPawn
+  @0D8 op=00 ObjectProperty:CombatTarget
+  @0DE op=00 BoolProperty:ReturnValue
+  @0E4 call IsIncapacitated
+  @0F4 call DoVisionChecks
+  @104 op=01 ObjectProperty:CombatManager
+  @10A op=00 FloatProperty:LastBMSightingTime
+  @110 op=01 FloatProperty:LastBMSightingTime
+  @11E op=01 FloatProperty:RetryTimer
+  @123 op=00 FloatProperty:DeltaTime
+  @12D op=01 FloatProperty:RetryTimer
+  @13C call HasClearPathToCombat
+  @14D op=1C Function:VSizeSq2D
+  @155 op=01 ObjectProperty:HostPawn
+  @15B op=00 ObjectProperty:ReturnValue
+  @161 op=1C Function:GetTargetPawn
+  @168 op=00 StructProperty:Location
+  @16E op=01 StructProperty:Location
+  @174 op=01 ObjectProperty:HostPawn
+  @17A op=00 StructProperty:Location
+  @180 op=01 StructProperty:Location
+  @189 op=01 ObjectProperty:BanePawn
+  @18F op=00 FloatProperty:FarAttackRange
+  @195 op=01 FloatProperty:FarAttackRange
+  @19E op=01 ObjectProperty:HostPawn
+  @1AA op=1C Function:AddToThoughtHistory
+  @1C6 op=01 ObjectProperty:HostPawn
+  @1CC op=00 BoolProperty:ReturnValue
+  @1D2 op=1C Function:IsInTransition
+  @1D7 op=01 StructProperty:TauntID
+  @1DF op=01 ObjectProperty:HostPawn
+  @1E5 op=00 StructProperty:ReturnValue
+  @1EB op=1C Function:ForceChangePose
+  @1F0 op=01 NameProperty:CombatMoveStance
+  @1F5 call GetCurrentWeaponStance
+  @200 op=1C Function:ShouldMirrorTauntStates
+  @20F call GotoCombatState
+  @221 call ShouldTryAndPathToCombat
+  @22A op=00 ObjectProperty:CombatTarget
+  @231 op=00 ObjectProperty:CombatTarget
+  @237 op=01 ObjectProperty:HostPawn
+  @23D op=00 ObjectProperty:ReturnValue
+  @243 op=1C Function:GetTargetPawn
+  @24A op=01 ObjectProperty:HostPawn
+  @256 op=1C Function:AddToThoughtHistory
+  @273 op=00 ObjectProperty:CombatTarget
+  @279 op=00 ObjectProperty:PhysicsVolume
+  @27F op=01 ObjectProperty:PhysicsVolume
+  @288 op=2E Class:RBMCombatDangerZone
+  @28E op=00 ObjectProperty:CombatTarget
+  @294 op=00 ObjectProperty:PhysicsVolume
+  @29A op=01 ObjectProperty:PhysicsVolume
+  @2A0 op=00 BoolProperty:bActive
+  @2A7 op=01 BoolProperty:bActive
+  @2AF op=1C Function:GotoMoveToCombatState
+  @2BB op=01 FloatProperty:RetryTimer
+  @2D3 op=1C Function:UpdateVisionCheck
+  @2D8 op=00 FloatProperty:DeltaTime
+  @2E0 call BossTickInternal
+  @2E9 op=00 FloatProperty:DeltaTime
+  raw:
+  0000: 1B 10 48 00 00 00 00 00 00 00 80 19 A5 45 16 1C 
+  0010: C0 E4 03 32 16 07 39 00 77 19 01 00 DE EC 31 05 
+  0020: 00 20 EB F0 31 00 01 20 EB F0 31 2A 16 1B AA 48 
+  0030: 00 00 00 00 00 00 16 04 0B 07 67 00 19 01 60 DE 
+  0040: EC 31 06 00 40 E6 F0 31 00 2D 01 40 E6 F0 31 14 
+  0050: 19 01 60 DE EC 31 06 00 00 A5 DD 31 00 2D 01 00 
+  0060: A5 DD 31 27 06 7C 00 14 19 01 60 DE EC 31 06 00 
+  0070: 00 A5 DD 31 00 2D 01 00 A5 DD 31 28 0F 19 01 00 
+  0080: DE EC 31 05 00 80 D6 04 32 00 01 80 D6 04 32 19 
+  0090: 01 00 DE EC 31 05 00 00 06 BD 33 00 01 00 06 BD 
+  00A0: 33 0F 01 40 2F EC 31 19 01 00 DE EC 31 05 00 00 
+  00B0: 06 BD 33 00 01 00 06 BD 33 0F 00 E0 19 A5 45 19 
+  00C0: 01 60 DE EC 31 06 00 20 9D D8 31 00 1C C0 0D D4 
+  00D0: 31 16 07 D0 02 82 81 19 00 E0 19 A5 45 0A 00 E0 
+  00E0: 43 D2 31 00 1B 22 FF 00 00 00 00 00 00 16 16 18 
+  00F0: 2B 00 84 81 1B F1 D8 00 00 00 00 00 00 16 16 18 
+  0100: 1A 00 B0 19 01 A0 65 EC 31 05 00 60 0C EC 31 00 
+  0110: 01 60 0C EC 31 1E 00 00 20 40 16 16 16 B9 01 60 
+  0120: 2D EC 31 00 80 19 A5 45 16 07 D0 02 B2 01 60 2D 
+  0130: EC 31 1E 00 00 00 00 16 07 1E 02 82 1B 84 F7 00 
+  0140: 00 00 00 00 00 27 28 27 16 18 51 00 B0 1C C0 67 
+  0150: 63 2B D8 19 19 01 00 DE EC 31 06 00 20 9D D8 31 
+  0160: 00 1C C0 0D D4 31 16 05 00 00 06 BD 33 00 01 00 
+  0170: 06 BD 33 19 01 00 DE EC 31 05 00 00 06 BD 33 00 
+  0180: 01 00 06 BD 33 16 16 C2 19 01 20 8B 62 45 05 00 
+  0190: A0 1D 42 32 00 01 A0 1D 42 32 16 16 16 19 01 00 
+  01A0: DE EC 31 18 00 00 00 00 00 00 1C 80 D9 E2 31 1F 
+  01B0: 48 61 76 65 20 63 6C 65 61 72 20 70 61 74 68 00 
+  01C0: 4A 16 07 0F 02 19 01 00 DE EC 31 0C 00 80 E5 F1 
+  01D0: 31 00 1C 40 15 D4 31 01 A0 2F EC 31 4A 16 19 01 
+  01E0: 00 DE EC 31 24 00 40 F8 F1 31 00 1C 40 D8 D7 31 
+  01F0: 01 00 66 EC 31 1B 64 EE 00 00 00 00 00 00 16 4A 
+  0200: 1C A0 AF 03 32 16 4A 4A 4A 1E 00 00 00 3F 16 1B 
+  0210: 9D F4 00 00 00 00 00 00 16 04 0B 06 D0 02 07 BA 
+  0220: 02 1B 78 35 01 00 00 00 00 00 00 E0 19 A5 45 16 
+  0230: 0F 00 E0 19 A5 45 19 01 00 DE EC 31 06 00 20 9D 
+  0240: D8 31 00 1C C0 0D D4 31 16 19 01 00 DE EC 31 59 
+  0250: 00 00 00 00 00 00 1C 80 D9 E2 31 A8 70 1F 42 4D 
+  0260: 20 6E 6F 74 20 69 6E 20 64 61 6E 67 65 72 20 00 
+  0270: 38 56 19 00 E0 19 A5 45 05 00 60 3C BD 33 00 01 
+  0280: 60 3C BD 33 16 38 54 50 2E 40 83 67 2B 19 00 E0 
+  0290: 19 A5 45 05 00 60 3C BD 33 00 01 60 3C BD 33 06 
+  02A0: 00 20 D6 04 32 00 2D 01 20 D6 04 32 16 4A 16 1C 
+  02B0: E0 D8 03 32 16 04 0B 06 D0 02 0F 01 60 2D EC 31 
+  02C0: AE AB C3 16 1E 00 00 00 3F 16 1E 00 00 00 3F 16 
+  02D0: 07 E0 02 1C 40 CE 03 32 00 80 19 A5 45 16 04 0B 
+  02E0: 1B 10 48 00 00 00 00 00 00 00 80 19 A5 45 16 04 
+  02F0: 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.Attack.Tick flags=131074 iNative=0 (state function)
+MBMBehaviour_BossBaneTitanCombat.Attack.Tick: 28 bytes (script array at +0x44)
+  @000 op=1C Function:Tick
+  @005 op=00 FloatProperty:DeltaTime
+  @00B call BossTickInternal
+  @014 op=00 FloatProperty:DeltaTime
+  raw:
+  0000: 1C 80 20 94 45 00 20 19 A5 45 16 1B 10 48 00 00 
+  0010: 00 00 00 00 00 20 19 A5 45 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.CombatInactive.Tick flags=131074 iNative=0 (state function)
+MBMBehaviour_BossBaneTitanCombat.CombatInactive.Tick: 28 bytes (script array at +0x44)
+  @000 op=1C Function:Tick
+  @005 op=00 FloatProperty:DeltaTime
+  @00B call BossTickInternal
+  @014 op=00 FloatProperty:DeltaTime
+  raw:
+  0000: 1C 80 7F 03 32 00 C0 18 A5 45 16 1B 10 48 00 00 
+  0010: 00 00 00 00 00 C0 18 A5 45 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.UsePostFleePoint.Tick flags=131074 iNative=0 (state function)
+MBMBehaviour_BossBaneTitanCombat.UsePostFleePoint.Tick: 28 bytes (script array at +0x44)
+  @000 op=1C Function:Tick
+  @005 op=00 FloatProperty:DeltaTime
+  @00B call BossTickInternal
+  @014 op=00 FloatProperty:DeltaTime
+  raw:
+  0000: 1C 60 04 ED 31 00 60 18 A5 45 16 1B 10 48 00 00 
+  0010: 00 00 00 00 00 60 18 A5 45 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.Interrupted.BeginState flags=131074 iNative=0 (state function)
+MBMBehaviour_BossBaneTitanCombat.Interrupted.BeginState: 36 bytes (script array at +0x44)
+  @001 op=01 ObjectProperty:HostPawn
+  @00D call StopMoveTo
+  @017 op=1C Function:BeginState
+  @01C op=00 NameProperty:PrevState
+  raw:
+  0000: 19 01 00 DE EC 31 0A 00 00 00 00 00 00 1B FA 3C 
+  0010: 01 00 00 00 00 00 16 1C 40 FB BC 33 00 00 18 A5 
+  0020: 45 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.Interrupted.OnBeginInterrupt flags=131074 iNative=0 (state function)
+MBMBehaviour_BossBaneTitanCombat.Interrupted.OnBeginInterrupt: 8 bytes (script array at +0x44)
+  @000 op=1C Function:OnBeginInterrupt
+  raw:
+  0000: 1C 60 EA 03 32 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.Interrupted.OnEndInterrupt flags=131074 iNative=0 (state function)
+MBMBehaviour_BossBaneTitanCombat.Interrupted.OnEndInterrupt: 18 bytes (script array at +0x44)
+  @00A op=1C Function:OnEndInterrupt
+  raw:
+  0000: 1B 2A A4 01 00 00 00 00 00 16 1C C0 E9 03 32 16 
+  0010: 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.Interrupted.Tick flags=131074 iNative=0 (state function)
+MBMBehaviour_BossBaneTitanCombat.Interrupted.Tick: 28 bytes (script array at +0x44)
+  @000 op=1C Function:Tick
+  @005 op=00 FloatProperty:DeltaTime
+  @00B call BossTickInternal
+  @014 op=00 FloatProperty:DeltaTime
+  raw:
+  0000: 1C 60 04 ED 31 00 A0 17 A5 45 16 1B 10 48 00 00 
+  0010: 00 00 00 00 00 A0 17 A5 45 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.Interrupted.EndState flags=131074 iNative=0 (state function)
+MBMBehaviour_BossBaneTitanCombat.Interrupted.EndState: 13 bytes (script array at +0x44)
+  @000 op=1C Function:EndState
+  @005 op=00 NameProperty:NextState
+  raw:
+  0000: 1C A0 FA BC 33 00 40 17 A5 45 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.CombatMoveControlled.BeginState flags=131074 iNative=0 (state function)
+MBMBehaviour_BossBaneTitanCombat.CombatMoveControlled.BeginState: 13 bytes (script array at +0x44)
+  @000 op=1C Function:BeginState
+  @005 op=00 NameProperty:PrevState
+  raw:
+  0000: 1C 40 C9 03 32 00 E0 16 A5 45 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.CombatMoveControlled.Tick flags=131074 iNative=0 (state function)
+MBMBehaviour_BossBaneTitanCombat.CombatMoveControlled.Tick: 28 bytes (script array at +0x44)
+  @000 op=1C Function:Tick
+  @005 op=00 FloatProperty:DeltaTime
+  @00B call BossTickInternal
+  @014 op=00 FloatProperty:DeltaTime
+  raw:
+  0000: 1C A0 C8 03 32 00 80 16 A5 45 16 1B 10 48 00 00 
+  0010: 00 00 00 00 00 80 16 A5 45 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.CombatMoveControlled.EndState flags=131074 iNative=0 (state function)
+MBMBehaviour_BossBaneTitanCombat.CombatMoveControlled.EndState: 60 bytes (script array at +0x44)
+  @00B op=01 FloatProperty:LastAttackTimestamp
+  @012 op=01 ObjectProperty:BanePawn
+  @018 op=00 ObjectProperty:WorldInfo
+  @01E op=01 ObjectProperty:WorldInfo
+  @024 op=00 FloatProperty:TimeSeconds
+  @02A op=01 FloatProperty:TimeSeconds
+  @02F op=1C Function:EndState
+  @034 op=00 NameProperty:NextStateName
+  raw:
+  0000: 1B 2A A4 01 00 00 00 00 00 16 0F 01 A0 23 A5 45 
+  0010: 19 19 01 20 8B 62 45 05 00 00 39 BD 33 00 01 00 
+  0020: 39 BD 33 05 00 60 6F 31 31 00 01 60 6F 31 31 1C 
+  0030: 80 C5 03 32 00 20 16 A5 45 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.Guarding.Tick flags=131074 iNative=0 (state function)
+MBMBehaviour_BossBaneTitanCombat.Guarding.Tick: 28 bytes (script array at +0x44)
+  @000 op=1C Function:Tick
+  @005 op=00 FloatProperty:DeltaTime
+  @00B call BossTickInternal
+  @014 op=00 FloatProperty:DeltaTime
+  raw:
+  0000: 1C A0 91 03 32 00 C0 15 A5 45 16 1B 10 48 00 00 
+  0010: 00 00 00 00 00 C0 15 A5 45 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.MoveToCombatNavMesh.Tick flags=131074 iNative=0 (state function)
+MBMBehaviour_BossBaneTitanCombat.MoveToCombatNavMesh.Tick: 1809 bytes (script array at +0x44)
+  @002 op=00 BoolProperty:bTooFarToAttack
+  @008 op=1C Function:VSizeSq2D
+  @010 op=01 ObjectProperty:HostPawn
+  @016 op=00 ObjectProperty:ReturnValue
+  @01C op=1C Function:GetTargetPawn
+  @023 op=00 StructProperty:Location
+  @029 op=01 StructProperty:Location
+  @02F op=01 ObjectProperty:HostPawn
+  @035 op=00 StructProperty:Location
+  @03B op=01 StructProperty:Location
+  @044 op=01 ObjectProperty:BanePawn
+  @04A op=00 FloatProperty:FarAttackRange
+  @050 op=01 FloatProperty:FarAttackRange
+  @057 call BossTickInternal
+  @060 op=00 FloatProperty:DeltaTime
+  @066 op=1C Function:UpdateRailing
+  @070 op=01 BoolProperty:bOnRailing
+  @08A op=01 ObjectProperty:HostPawn
+  @090 op=00 ObjectProperty:CombatMove
+  @096 op=01 ObjectProperty:CombatMove
+  @09D call EnterCombatMoveState
+  @0AE op=01 ObjectProperty:HostPawn
+  @0B4 op=00 ObjectProperty:ReturnValue
+  @0BA op=1C Function:GetTargetPawn
+  @0C1 op=00 BoolProperty:ReturnValue
+  @0C7 call IsIncapacitated
+  @0E4 call TargetIsInterrogating
+  @102 op=01 ObjectProperty:HostPawn
+  @108 op=00 BoolProperty:bIsCurrentCombatant
+  @10F op=01 BoolProperty:bIsCurrentCombatant
+  @116 op=01 ObjectProperty:HostPawn
+  @11C op=00 BoolProperty:bSuspendCombatStasis
+  @123 op=01 BoolProperty:bSuspendCombatStasis
+  @12E op=01 ObjectProperty:HostPawn
+  @134 op=00 BoolProperty:bSuspendCombatStasis
+  @13B op=01 BoolProperty:bSuspendCombatStasis
+  @145 op=01 ObjectProperty:NavHandle
+  @14C op=1C Function:ExitBehaviour
+  @158 op=01 ObjectProperty:NavHandle
+  @15E op=00 BoolProperty:ReturnValue
+  @164 op=1C Function:HasPath
+  @16F op=01 BoolProperty:bTriedDirectMoveTo
+  @178 op=00 BoolProperty:bTooFarToAttack
+  @180 op=00 StructProperty:TargetPawnPos
+  @185 op=1C Function:GetRunToCombatLocation
+  @18E op=01 ObjectProperty:NavHandle
+  @194 op=00 FloatProperty:AtGoalDistanceError
+  @19A op=01 FloatProperty:AtGoalDistanceError
+  @1A1 op=01 ObjectProperty:BanePawn
+  @1A7 op=00 ComponentProperty:CylinderComponent
+  @1AD op=01 ComponentProperty:CylinderComponent
+  @1B3 op=00 FloatProperty:CollisionRadius
+  @1B9 op=01 FloatProperty:CollisionRadius
+  @1C4 op=01 ObjectProperty:CombatManager
+  @1CA op=00 FloatProperty:LastBMSightingTime
+  @1D0 op=01 FloatProperty:LastBMSightingTime
+  @1E1 op=01 StructProperty:LastPlayerMoveToLocation
+  @1E7 op=01 ObjectProperty:HostPawn
+  @1ED op=00 StructProperty:Location
+  @1F3 op=01 StructProperty:Location
+  @20A op=01 StructProperty:LastPlayerMoveToLocation
+  @20F op=00 StructProperty:TargetPawnPos
+  @226 op=01 ObjectProperty:HostPawn
+  @22C op=00 ObjectProperty:WorldInfo
+  @232 op=01 ObjectProperty:WorldInfo
+  @238 op=00 ObjectProperty:Game
+  @23E op=01 ObjectProperty:Game
+  @244 op=00 ObjectProperty:AIManager
+  @24A op=01 ObjectProperty:AIManager
+  @250 op=00 BoolProperty:ReturnValue
+  @256 op=1C Function:CanDoIdleConfigLOSCheck
+  @25B op=01 ObjectProperty:HostController
+  @266 op=01 ObjectProperty:NavHandle
+  @26C op=00 ObjectProperty:ReturnValue
+  @272 op=1C Function:GetPylonFromPos
+  @277 op=00 StructProperty:TargetPawnPos
+  @281 call MoveToCombatRepath
+  @28F op=01 ObjectProperty:NavHandle
+  @295 op=00 BoolProperty:ReturnValue
+  @29B call GetNextMoveLocation
+  @2A4 op=00 StructProperty:NewDest
+  @2B0 op=00 StructProperty:NewDest
+  @2B6 op=01 ObjectProperty:BanePawn
+  @2BC op=00 StructProperty:ReturnValue
+  @2C2 call ReturnNavSafePosition
+  @2CB op=00 StructProperty:NewDest
+  @2D4 op=01 ObjectProperty:HostPawn
+  @2DA op=00 ObjectProperty:CurrNavHandle
+  @2E0 op=01 ObjectProperty:CurrNavHandle
+  @2E5 op=01 ObjectProperty:NavHandle
+  @2EB op=00 StructProperty:NewHeading
+  @2F1 op=00 StructProperty:NewDest
+  @2F7 op=01 ObjectProperty:HostPawn
+  @2FD op=00 StructProperty:Location
+  @303 op=01 StructProperty:Location
+  @30A op=35 FloatProperty:Z
+  @30E op=22 ScriptStruct:Vector
+  @315 op=00 StructProperty:NewHeading
+  @320 op=00 StructProperty:NewHeading
+  @326 op=00 StructProperty:NewHeading
+  @32D op=00 StructProperty:TargetOffset
+  @335 op=01 ObjectProperty:HostPawn
+  @33B op=00 ObjectProperty:ReturnValue
+  @341 op=1C Function:GetTargetPawn
+  @348 op=00 StructProperty:Location
+  @34E op=01 StructProperty:Location
+  @354 op=01 ObjectProperty:HostPawn
+  @35A op=00 StructProperty:Location
+  @360 op=01 StructProperty:Location
+  @367 op=35 FloatProperty:Z
+  @36B op=22 ScriptStruct:Vector
+  @372 op=00 StructProperty:TargetOffset
+  @37D op=00 StructProperty:TargetOffset
+  @383 op=00 StructProperty:TargetOffset
+  @38A op=01 ObjectProperty:HostPawn
+  @396 call StopFaceAt
+  @3A4 op=01 ObjectProperty:BanePawn
+  @3AA op=00 BoolProperty:ReturnValue
+  @3B0 call ApplyWallForce
+  @3BB op=01 StructProperty:CurrWallForce
+  @3C0 op=1C Function:GatherForcesFromWalls
+  @3C6 op=01 ObjectProperty:BanePawn
+  @3CC op=00 StructProperty:Location
+  @3D2 op=01 StructProperty:Location
+  @3EA op=01 ObjectProperty:BanePawn
+  @3F0 op=00 BoolProperty:ReturnValue
+  @3F6 op=1C Function:IsTimerActive
+  @408 op=01 StructProperty:CurrWallForce
+  @41B op=01 ObjectProperty:HostPawn
+  @421 op=00 BoolProperty:ReturnValue
+  @427 call MoveInDirection
+  @432 op=00 StructProperty:NewDest
+  @438 op=01 ObjectProperty:HostPawn
+  @43E op=00 StructProperty:Location
+  @444 op=01 StructProperty:Location
+  @44A op=01 StructProperty:CurrWallForce
+  @453 op=01 ObjectProperty:HostPawn
+  @459 op=00 StructProperty:MoveToTarget
+  @45F op=01 StructProperty:MoveToTarget
+  @465 op=00 StructProperty:NewDest
+  @46A op=01 StructProperty:CurrWallForce
+  @473 call HasClearPathToCombat
+  @481 op=01 ObjectProperty:HostPawn
+  @48D op=1C Function:AddToThoughtHistory
+  @4AF call GotoCombatState
+  @4C1 call HasClearPathToCombat
+  @4CF op=01 ObjectProperty:HostPawn
+  @4DB op=1C Function:AddToThoughtHistory
+  @529 op=01 ObjectProperty:HostPawn
+  @535 call StopMoveTo
+  @540 op=01 ObjectProperty:HostPawn
+  @54C call StopAimAt
+  @557 op=01 ObjectProperty:HostPawn
+  @563 call StopFaceAt
+  @575 op=00 BoolProperty:bTooFarToAttack
+  @57E call HasClearPathToCombat
+  @58C op=01 ObjectProperty:HostPawn
+  @598 op=1C Function:AddToThoughtHistory
+  @5BD call GotoCombatState
+  @5CF call HasClearPathToCombat
+  @5DD op=01 ObjectProperty:HostPawn
+  @5E9 op=1C Function:AddToThoughtHistory
+  @638 op=01 BoolProperty:bTriedDirectMoveTo
+  @642 op=01 ObjectProperty:NavHandle
+  @648 op=00 BoolProperty:ReturnValue
+  @64E op=1C Function:AtGoal
+  @65A op=01 ObjectProperty:CombatManager
+  @660 op=00 FloatProperty:LastBMSightingTime
+  @666 op=01 FloatProperty:LastBMSightingTime
+  @674 call HasClearPathToCombat
+  @683 op=01 ObjectProperty:HostPawn
+  @68F op=1C Function:AddToThoughtHistory
+  @69F call GotoCombatState
+  @6AD op=01 ObjectProperty:HostPawn
+  @6B9 op=1C Function:AddToThoughtHistory
+  @6F7 op=1C Function:UpdateVisionCheck
+  @6FC op=00 FloatProperty:DeltaTime
+  @704 op=1C Function:Tick
+  @709 op=00 FloatProperty:DeltaTime
+  raw:
+  0000: 14 2D 00 60 15 A5 45 B1 1C C0 67 63 2B D8 19 19 
+  0010: 01 00 DE EC 31 06 00 20 9D D8 31 00 1C C0 0D D4 
+  0020: 31 16 05 00 00 06 BD 33 00 01 00 06 BD 33 19 01 
+  0030: 00 DE EC 31 05 00 00 06 BD 33 00 01 00 06 BD 33 
+  0040: 16 16 C2 19 01 20 8B 62 45 05 00 A0 1D 42 32 00 
+  0050: 01 A0 1D 42 32 16 16 1B 10 48 00 00 00 00 00 00 
+  0060: 00 80 13 A5 45 16 1C C0 E4 03 32 16 07 85 00 2D 
+  0070: 01 C0 2A EC 31 71 21 E5 4C 01 00 00 00 00 00 4A 
+  0080: 4A 4A 16 04 0B 07 A9 00 77 19 01 00 DE EC 31 05 
+  0090: 00 20 EB F0 31 00 01 20 EB F0 31 2A 16 1B AA 48 
+  00A0: 00 00 00 00 00 00 16 04 0B 07 E1 00 19 19 01 00 
+  00B0: DE EC 31 06 00 20 9D D8 31 00 1C C0 0D D4 31 16 
+  00C0: 0A 00 E0 43 D2 31 00 1B 22 FF 00 00 00 00 00 00 
+  00D0: 16 71 21 E5 4C 01 00 00 00 00 00 4A 4A 4A 16 04 
+  00E0: 0B 07 FE 00 1B 03 41 01 00 00 00 00 00 16 71 21 
+  00F0: E5 4C 01 00 00 00 00 00 4A 4A 4A 16 04 0B 07 2C 
+  0100: 01 19 01 00 DE EC 31 06 00 40 E6 F0 31 00 2D 01 
+  0110: 40 E6 F0 31 14 19 01 00 DE EC 31 06 00 00 A5 DD 
+  0120: 31 00 2D 01 00 A5 DD 31 27 06 41 01 14 19 01 00 
+  0130: DE EC 31 06 00 00 A5 DD 31 00 2D 01 00 A5 DD 31 
+  0140: 28 07 53 01 72 01 60 36 EC 31 2A 16 1C 40 AB DB 
+  0150: 31 4A 16 07 70 05 82 19 01 60 36 EC 31 06 00 00 
+  0160: 4E D2 31 00 1C C0 EE D4 31 16 18 12 00 84 2D 01 
+  0170: A0 29 EC 31 18 07 00 2D 00 60 15 A5 45 16 16 0F 
+  0180: 00 E0 13 A5 45 1C 60 B3 03 32 27 16 0F 19 01 60 
+  0190: 36 EC 31 05 00 A0 EF 04 32 00 01 A0 EF 04 32 19 
+  01A0: 19 01 20 8B 62 45 05 00 40 71 F3 33 00 01 40 71 
+  01B0: F3 33 05 00 40 D1 31 31 00 01 40 D1 31 31 07 8B 
+  01C0: 02 84 B0 19 01 A0 65 EC 31 05 00 60 0C EC 31 00 
+  01D0: 01 60 0C EC 31 1E 00 00 80 3F 16 18 25 00 B0 E4 
+  01E0: D8 01 80 3A EC 31 19 01 00 DE EC 31 05 00 00 06 
+  01F0: BD 33 00 01 00 06 BD 33 16 16 C2 1E 00 00 FA 43 
+  0200: 16 16 16 07 8B 02 84 B1 E4 D8 01 80 3A EC 31 00 
+  0210: E0 13 A5 45 16 16 C2 1E 00 00 48 43 16 16 18 60 
+  0220: 00 82 19 19 19 19 01 00 DE EC 31 05 00 00 39 BD 
+  0230: 33 00 01 00 39 BD 33 05 00 80 61 33 31 00 01 80 
+  0240: 61 33 31 05 00 A0 41 29 31 00 01 A0 41 29 31 0B 
+  0250: 00 80 E5 04 32 00 1C C0 A8 03 32 01 A0 DD EC 31 
+  0260: 16 18 1C 00 72 19 01 60 36 EC 31 0B 00 A0 B9 0A 
+  0270: 34 00 1C 80 11 05 34 00 E0 13 A5 45 16 2A 16 16 
+  0280: 16 1B DE 0E 01 00 00 00 00 00 16 07 28 05 19 01 
+  0290: 60 36 EC 31 14 00 20 E5 04 32 00 1B 86 6C 00 00 
+  02A0: 00 00 00 00 00 40 14 A5 45 1E 00 00 C8 42 16 0F 
+  02B0: 00 40 14 A5 45 19 01 20 8B 62 45 10 00 E0 CD A5 
+  02C0: 45 00 1B 08 2A 01 00 00 00 00 00 00 40 14 A5 45 
+  02D0: 4A 16 0F 19 01 00 DE EC 31 05 00 C0 E4 04 32 00 
+  02E0: 01 C0 E4 04 32 01 60 36 EC 31 0F 00 A0 14 A5 45 
+  02F0: D8 00 40 14 A5 45 19 01 00 DE EC 31 05 00 00 06 
+  0300: BD 33 00 01 00 06 BD 33 16 0F 35 A0 2C E3 22 E0 
+  0310: D3 63 2B 00 01 00 A0 14 A5 45 1E 00 00 00 00 0F 
+  0320: 00 A0 14 A5 45 E2 00 A0 14 A5 45 16 0F 00 00 15 
+  0330: A5 45 D8 19 19 01 00 DE EC 31 06 00 20 9D D8 31 
+  0340: 00 1C C0 0D D4 31 16 05 00 00 06 BD 33 00 01 00 
+  0350: 06 BD 33 19 01 00 DE EC 31 05 00 00 06 BD 33 00 
+  0360: 01 00 06 BD 33 16 0F 35 A0 2C E3 22 E0 D3 63 2B 
+  0370: 00 01 00 00 15 A5 45 1E 00 00 00 00 0F 00 00 15 
+  0380: A5 45 E2 00 00 15 A5 45 16 19 01 00 DE EC 31 0A 
+  0390: 00 00 00 00 00 00 1B D3 3C 01 00 00 00 00 00 16 
+  03A0: 07 E5 03 19 01 20 8B 62 45 0A 00 E0 BB A5 45 00 
+  03B0: 1B AD A3 00 00 00 00 00 00 16 0F 01 E0 25 A5 45 
+  03C0: 1C 60 13 ED 31 19 01 20 8B 62 45 05 00 00 06 BD 
+  03D0: 33 00 01 00 06 BD 33 1E 00 00 C8 42 1E 00 00 48 
+  03E0: 42 16 06 1A 04 07 1A 04 81 19 01 20 8B 62 45 10 
+  03F0: 00 00 8A 33 31 00 1C 80 7A BC 33 21 11 C5 00 00 
+  0400: 00 00 00 00 4A 16 16 0F 01 E0 25 A5 45 23 00 00 
+  0410: 00 00 00 00 00 00 00 00 00 00 19 01 00 DE EC 31 
+  0420: 2A 00 00 D2 F1 31 00 1B 84 0E 01 00 00 00 00 00 
+  0430: D7 D8 00 40 14 A5 45 19 01 00 DE EC 31 05 00 00 
+  0440: 06 BD 33 00 01 00 06 BD 33 16 01 E0 25 A5 45 16 
+  0450: 16 0F 19 01 00 DE EC 31 05 00 A0 F8 EC 31 00 01 
+  0460: A0 F8 EC 31 D7 00 40 14 A5 45 01 E0 25 A5 45 16 
+  0470: 07 BE 04 1B 84 F7 00 00 00 00 00 00 28 28 27 16 
+  0480: 19 01 00 DE EC 31 22 00 00 00 00 00 00 1C 80 D9 
+  0490: E2 31 1F 48 61 73 20 63 6C 65 61 72 20 70 61 74 
+  04A0: 68 20 77 69 74 68 20 72 6F 75 74 65 00 4A 16 1B 
+  04B0: 9D F4 00 00 00 00 00 00 16 04 0B 06 25 05 07 25 
+  04C0: 05 1B 84 F7 00 00 00 00 00 00 28 28 4A 16 19 01 
+  04D0: 00 DE EC 31 3A 00 00 00 00 00 00 1C 80 D9 E2 31 
+  04E0: 1F 48 61 73 20 63 6C 65 61 72 20 70 61 74 68 20 
+  04F0: 74 6F 20 4D 6F 76 65 54 6F 50 6C 61 79 65 72 4C 
+  0500: 6F 63 61 74 69 6F 6E 20 77 69 74 68 20 72 6F 75 
+  0510: 74 65 00 4A 16 71 21 E5 4C 01 00 00 00 00 00 4A 
+  0520: 4A 4A 16 04 0B 06 6D 05 19 01 00 DE EC 31 0A 00 
+  0530: 00 00 00 00 00 1B FA 3C 01 00 00 00 00 00 16 19 
+  0540: 01 00 DE EC 31 0A 00 00 00 00 00 00 1B 9B 3C 01 
+  0550: 00 00 00 00 00 16 19 01 00 DE EC 31 0A 00 00 00 
+  0560: 00 00 00 1B D3 3C 01 00 00 00 00 00 16 06 3E 06 
+  0570: 07 3E 06 81 2D 00 60 15 A5 45 16 07 CC 05 1B 84 
+  0580: F7 00 00 00 00 00 00 28 28 27 16 19 01 00 DE EC 
+  0590: 31 25 00 00 00 00 00 00 1C 80 D9 E2 31 1F 48 61 
+  05A0: 73 20 63 6C 65 61 72 20 70 61 74 68 20 77 69 74 
+  05B0: 68 20 6E 6F 20 72 6F 75 74 65 00 4A 16 1B 9D F4 
+  05C0: 00 00 00 00 00 00 16 04 0B 06 36 06 07 36 06 1B 
+  05D0: 84 F7 00 00 00 00 00 00 28 28 4A 16 19 01 00 DE 
+  05E0: EC 31 3D 00 00 00 00 00 00 1C 80 D9 E2 31 1F 48 
+  05F0: 61 73 20 63 6C 65 61 72 20 70 61 74 68 20 74 6F 
+  0600: 20 4D 6F 76 65 54 6F 50 6C 61 79 65 72 4C 6F 63 
+  0610: 61 74 69 6F 6E 20 77 69 74 68 20 6E 6F 20 72 6F 
+  0620: 75 74 65 00 4A 16 71 21 E5 4C 01 00 00 00 00 00 
+  0630: 4A 4A 4A 16 04 0B 14 2D 01 A0 29 EC 31 27 07 F4 
+  0640: 06 19 01 60 36 EC 31 06 00 40 FE EC 31 00 1C 20 
+  0650: 7B ED 31 16 07 AC 06 82 B0 19 01 A0 65 EC 31 05 
+  0660: 00 60 0C EC 31 00 01 60 0C EC 31 1E 00 00 80 3F 
+  0670: 16 18 0E 00 1B 84 F7 00 00 00 00 00 00 28 28 27 
+  0680: 16 16 19 01 00 DE EC 31 10 00 00 00 00 00 00 1C 
+  0690: 80 D9 E2 31 1F 41 74 20 67 6F 61 6C 00 4A 16 1B 
+  06A0: 9D F4 00 00 00 00 00 00 16 06 F2 06 19 01 00 DE 
+  06B0: EC 31 2B 00 00 00 00 00 00 1C 80 D9 E2 31 1F 41 
+  06C0: 74 20 67 6F 61 6C 2C 20 62 75 74 20 63 61 6E 74 
+  06D0: 20 73 65 65 2F 72 65 61 63 68 20 70 6C 61 79 65 
+  06E0: 72 00 4A 16 71 21 E5 4C 01 00 00 00 00 00 4A 4A 
+  06F0: 4A 16 04 0B 07 04 07 1C 40 CE 03 32 00 80 13 A5 
+  0700: 45 16 04 0B 1C 60 04 ED 31 00 80 13 A5 45 16 04 
+  0710: 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.StartMoveToCombatPathSearch flags=8519682 iNative=0
+MBMBehaviour_BossBaneTitanCombat.StartMoveToCombatPathSearch: 475 bytes (script array at +0x44)
+  @001 op=00 StructProperty:TestLocation
+  @006 call SetRunToCombatOffset
+  @014 op=01 ObjectProperty:NavHandle
+  @01C op=01 ObjectProperty:NavHandle
+  @028 op=1C Function:Release
+  @02F op=01 ObjectProperty:NavHandle
+  @035 op=01 ObjectProperty:HostPawn
+  @03B op=00 ObjectProperty:ReturnValue
+  @041 op=1C Function:GetNavHandle
+  @046 op=01 NameProperty:Name
+  @04D op=01 ObjectProperty:NavHandle
+  @059 op=1C Function:PrepareForSearch
+  @060 op=00 StructProperty:NavMeshDest
+  @066 op=01 ObjectProperty:BanePawn
+  @06C op=00 StructProperty:ReturnValue
+  @072 call ReturnNavSafePosition
+  @07B op=00 StructProperty:TestLocation
+  @087 op=01 ObjectProperty:NavHandle
+  @08D op=00 BoolProperty:ReturnValue
+  @093 call GetReachableLocation
+  @09D op=00 StructProperty:NavMeshDest
+  @0B0 op=00 StructProperty:TestLocation
+  @0B8 op=01 ObjectProperty:NavHandle
+  @0C4 op=1C Function:SetGoal_PathToPoint
+  @0C9 op=00 StructProperty:TestLocation
+  @0D0 op=01 ObjectProperty:NavHandle
+  @0DC op=1C Function:SetTraversal
+  @0E2 op=01 ObjectProperty:HostPawn
+  @0E8 op=00 BoolProperty:ReturnValue
+  @0EE call NavigationCanDoTraversal
+  @0FA op=01 ObjectProperty:NavHandle
+  @106 call SetCanClimbHigh
+  @110 op=01 ObjectProperty:HostPawn
+  @116 op=00 BoolProperty:ReturnValue
+  @11C call NavigationCanDoHighJump
+  @129 op=01 ObjectProperty:NavHandle
+  @12F op=00 FloatProperty:AtGoalDistanceError
+  @135 op=01 FloatProperty:AtGoalDistanceError
+  @13A op=35 FloatProperty:X
+  @13E op=22 ScriptStruct:Vector
+  @146 op=01 ObjectProperty:HostPawn
+  @14C op=00 StructProperty:SearchExtent
+  @152 op=01 StructProperty:SearchExtent
+  @158 op=01 ObjectProperty:NavHandle
+  @164 op=1C Function:StartSearch
+  @16D op=01 ObjectProperty:NavHandle
+  @173 op=00 DelegateProperty:__PathFailure__Delegate
+  @179 op=01 DelegateProperty:__PathFailure__Delegate
+  @18D op=01 BoolProperty:bInitialisedMovement
+  @195 op=01 BoolProperty:bTriedDirectMoveTo
+  @19C op=01 StructProperty:LastPlayerMoveToLocation
+  @1A1 op=1C Function:GetRunToCombatLocation
+  @1A9 op=01 ObjectProperty:HostPawn
+  @1B5 op=1C Function:AddToThoughtHistory
+  raw:
+  0000: 0F 00 C0 12 A5 45 1B 4D 33 01 00 00 00 00 00 16 
+  0010: 07 2E 00 77 01 60 36 EC 31 2A 16 19 01 60 36 EC 
+  0020: 31 06 00 00 00 00 00 00 1C 80 ED D4 31 16 0F 01 
+  0030: 60 36 EC 31 19 01 00 DE EC 31 0B 00 C0 F0 04 32 
+  0040: 00 1C C0 B7 03 32 01 A0 29 E3 22 16 19 01 60 36 
+  0050: EC 31 06 00 00 00 00 00 00 1C 20 B7 03 32 16 0F 
+  0060: 00 20 13 A5 45 19 01 20 8B 62 45 10 00 E0 CD A5 
+  0070: 45 00 1B 08 2A 01 00 00 00 00 00 00 C0 12 A5 45 
+  0080: 4A 16 07 B7 00 81 19 01 60 36 EC 31 23 00 80 25 
+  0090: BC 32 00 1B 7D F1 00 00 00 00 00 00 D7 00 20 13 
+  00A0: A5 45 23 00 00 00 00 00 00 00 00 00 00 48 42 16 
+  00B0: 00 C0 12 A5 45 16 16 19 01 60 36 EC 31 0B 00 00 
+  00C0: 00 00 00 00 1C 80 B6 03 32 00 C0 12 A5 45 16 19 
+  00D0: 01 60 36 EC 31 1D 00 00 00 00 00 00 1C E0 B5 03 
+  00E0: 32 19 01 00 DE EC 31 0A 00 60 F0 04 32 00 1B 48 
+  00F0: 11 01 00 00 00 00 00 16 16 19 01 60 36 EC 31 21 
+  0100: 00 00 00 00 00 00 1B 1C 31 01 00 00 00 00 00 19 
+  0110: 01 00 DE EC 31 0A 00 00 F0 04 32 00 1B B5 49 00 
+  0120: 00 00 00 00 00 16 16 0F 19 01 60 36 EC 31 05 00 
+  0130: A0 EF 04 32 00 01 A0 EF 04 32 35 60 FF E3 22 E0 
+  0140: D3 63 2B 00 00 19 01 00 DE EC 31 05 00 60 00 09 
+  0150: 32 00 01 60 00 09 32 19 01 60 36 EC 31 07 00 00 
+  0160: 00 00 00 00 1C 00 B4 03 32 4A 16 44 19 01 60 36 
+  0170: EC 31 05 00 E0 EE 04 32 00 01 E0 EE 04 32 43 D4 
+  0180: 19 01 00 00 00 00 00 00 00 00 00 14 2D 01 40 29 
+  0190: EC 31 28 14 2D 01 A0 29 EC 31 28 0F 01 80 3A EC 
+  01A0: 31 1C 60 B3 03 32 27 16 19 01 00 DE EC 31 24 00 
+  01B0: 00 00 00 00 00 1C 80 D9 E2 31 1F 53 74 61 72 74 
+  01C0: 4D 6F 76 65 54 6F 43 6F 6D 62 61 74 50 61 74 68 
+  01D0: 53 65 61 72 63 68 00 4A 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.MoveToCombatRepath flags=8519682 iNative=0
+MBMBehaviour_BossBaneTitanCombat.MoveToCombatRepath: 305 bytes (script array at +0x44)
+  @000 op=1C Function:CheckRunToCombatLocationIsSafe
+  @005 op=00 StructProperty:TestLocation
+  @00C op=01 ObjectProperty:NavHandle
+  @018 op=1C Function:PrepareForSearch
+  @01F op=01 ObjectProperty:NavHandle
+  @02B op=1C Function:SetGoal_PathToPoint
+  @030 op=00 StructProperty:TestLocation
+  @037 op=01 ObjectProperty:NavHandle
+  @043 op=1C Function:SetTraversal
+  @049 op=01 ObjectProperty:HostPawn
+  @04F op=00 BoolProperty:ReturnValue
+  @055 call NavigationCanDoTraversal
+  @061 op=01 ObjectProperty:NavHandle
+  @06D call SetCanClimbHigh
+  @077 op=01 ObjectProperty:HostPawn
+  @07D op=00 BoolProperty:ReturnValue
+  @083 call NavigationCanDoHighJump
+  @090 op=01 ObjectProperty:NavHandle
+  @096 op=00 FloatProperty:AtGoalDistanceError
+  @09C op=01 FloatProperty:AtGoalDistanceError
+  @0A1 op=35 FloatProperty:X
+  @0A5 op=22 ScriptStruct:Vector
+  @0AD op=01 ObjectProperty:HostPawn
+  @0B3 op=00 StructProperty:SearchExtent
+  @0B9 op=01 StructProperty:SearchExtent
+  @0BF op=01 ObjectProperty:NavHandle
+  @0CB op=1C Function:StartSearch
+  @0D4 op=01 ObjectProperty:NavHandle
+  @0DA op=00 DelegateProperty:__PathFailure__Delegate
+  @0E0 op=01 DelegateProperty:__PathFailure__Delegate
+  @0F4 op=01 BoolProperty:bTriedDirectMoveTo
+  @0FB op=01 StructProperty:LastPlayerMoveToLocation
+  @100 op=1C Function:GetRunToCombatLocation
+  @108 op=01 ObjectProperty:HostPawn
+  @114 op=1C Function:AddToThoughtHistory
+  raw:
+  0000: 1C 80 B1 03 32 00 60 12 A5 45 16 19 01 60 36 EC 
+  0010: 31 06 00 00 00 00 00 00 1C 20 B7 03 32 16 19 01 
+  0020: 60 36 EC 31 0B 00 00 00 00 00 00 1C 80 B6 03 32 
+  0030: 00 60 12 A5 45 16 19 01 60 36 EC 31 1D 00 00 00 
+  0040: 00 00 00 1C E0 B5 03 32 19 01 00 DE EC 31 0A 00 
+  0050: 60 F0 04 32 00 1B 48 11 01 00 00 00 00 00 16 16 
+  0060: 19 01 60 36 EC 31 21 00 00 00 00 00 00 1B 1C 31 
+  0070: 01 00 00 00 00 00 19 01 00 DE EC 31 0A 00 00 F0 
+  0080: 04 32 00 1B B5 49 00 00 00 00 00 00 16 16 0F 19 
+  0090: 01 60 36 EC 31 05 00 A0 EF 04 32 00 01 A0 EF 04 
+  00A0: 32 35 60 FF E3 22 E0 D3 63 2B 00 00 19 01 00 DE 
+  00B0: EC 31 05 00 60 00 09 32 00 01 60 00 09 32 19 01 
+  00C0: 60 36 EC 31 07 00 00 00 00 00 00 1C 00 B4 03 32 
+  00D0: 4A 16 44 19 01 60 36 EC 31 05 00 E0 EE 04 32 00 
+  00E0: 01 E0 EE 04 32 43 D4 19 01 00 00 00 00 00 00 00 
+  00F0: 00 00 14 2D 01 A0 29 EC 31 28 0F 01 80 3A EC 31 
+  0100: 1C 60 B3 03 32 27 16 19 01 00 DE EC 31 1B 00 00 
+  0110: 00 00 00 00 1C 80 D9 E2 31 1F 4D 6F 76 65 54 6F 
+  0120: 43 6F 6D 62 61 74 52 65 70 61 74 68 00 4A 16 04 
+  0130: 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.MoveToGuardPoint.Tick flags=131074 iNative=0 (state function)
+MBMBehaviour_BossBaneTitanCombat.MoveToGuardPoint.Tick: 28 bytes (script array at +0x44)
+  @000 op=1C Function:Tick
+  @005 op=00 FloatProperty:DeltaTime
+  @00B call BossTickInternal
+  @014 op=00 FloatProperty:DeltaTime
+  raw:
+  0000: 1C 00 96 03 32 00 00 12 A5 45 16 1B 10 48 00 00 
+  0010: 00 00 00 00 00 00 12 A5 45 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.MoveToSafety.Tick flags=131074 iNative=0 (state function)
+MBMBehaviour_BossBaneTitanCombat.MoveToSafety.Tick: 28 bytes (script array at +0x44)
+  @000 op=1C Function:Tick
+  @005 op=00 FloatProperty:DeltaTime
+  @00B call BossTickInternal
+  @014 op=00 FloatProperty:DeltaTime
+  raw:
+  0000: 1C 20 8A 03 32 00 A0 11 A5 45 16 1B 10 48 00 00 
+  0010: 00 00 00 00 00 A0 11 A5 45 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.WaitToRetryMoveToSafety.Tick flags=131074 iNative=0 (state function)
+MBMBehaviour_BossBaneTitanCombat.WaitToRetryMoveToSafety.Tick: 28 bytes (script array at +0x44)
+  @000 op=1C Function:Tick
+  @005 op=00 FloatProperty:DeltaTime
+  @00B call BossTickInternal
+  @014 op=00 FloatProperty:DeltaTime
+  raw:
+  0000: 1C 60 86 03 32 00 40 11 A5 45 16 1B 10 48 00 00 
+  0010: 00 00 00 00 00 40 11 A5 45 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.ShouldTryAndPathToCombat flags=131074 iNative=0
+MBMBehaviour_BossBaneTitanCombat.ShouldTryAndPathToCombat: 79 bytes (script array at +0x44)
+  @005 op=01 ObjectProperty:HostPawn
+  @00B op=00 BoolProperty:ReturnValue
+  @011 op=1C Function:IsInTransition
+  @016 op=01 StructProperty:TauntID
+  @021 op=01 FloatProperty:TimeSinceTauntStarted
+  @033 op=01 ObjectProperty:Villain
+  @039 op=00 BoolProperty:bForceCombatTaunt
+  @040 op=01 BoolProperty:bForceCombatTaunt
+  @04A op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 07 2F 00 82 19 01 00 DE EC 31 0C 00 80 E5 F1 31 
+  0010: 00 1C 40 15 D4 31 01 A0 2F EC 31 4A 16 18 0D 00 
+  0020: B0 01 20 2E EC 31 1E 00 00 00 40 16 16 04 28 07 
+  0030: 47 00 19 01 60 DE EC 31 06 00 C0 9C DD 31 00 2D 
+  0040: 01 C0 9C DD 31 04 28 04 27 04 3A E0 10 A5 45 
+
+===== MBMBehaviour_BossBaneTitanCombat.PathToCombatNotFound flags=131074 iNative=0
+MBMBehaviour_BossBaneTitanCombat.PathToCombatNotFound: 9 bytes (script array at +0x44)
+  @000 op=1C Function:ExitBehaviour
+  raw:
+  0000: 1C 40 AB DB 31 4A 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.PlayStepInDirection flags=133122 iNative=0
+MBMBehaviour_BossBaneTitanCombat.PlayStepInDirection: 696 bytes (script array at +0x44)
+  @007 op=00 StructProperty:MoveDir
+  @00C op=00 StructProperty:FrontDir
+  @01E op=01 ArrayProperty:StepList
+  @02C op=00 FloatProperty:MoveSize
+  @03D op=01 ArrayProperty:StepList
+  @048 op=00 FloatProperty:MoveSize
+  @05B op=01 ObjectProperty:HostPawn
+  @061 op=00 ObjectProperty:Anim
+  @067 op=01 ObjectProperty:Anim
+  @06D op=00 BoolProperty:ReturnValue
+  @073 op=1C Function:IsMoveToActive
+  @07E op=00 StructProperty:MoveDir
+  @083 op=01 StructProperty:LastMoveToDir
+  @092 op=01 ObjectProperty:HostPawn
+  @098 op=00 BoolProperty:ReturnValue
+  @09E call MoveInDirection
+  @0A7 op=00 StructProperty:MoveDir
+  @0AE op=01 StructProperty:LastMoveToDir
+  @0B3 op=00 StructProperty:MoveDir
+  @0BF op=01 ObjectProperty:HostPawn
+  @0C5 op=00 ObjectProperty:Anim
+  @0CB op=01 ObjectProperty:Anim
+  @0D1 op=00 BoolProperty:ReturnValue
+  @0D7 op=1C Function:IsMoveToActive
+  @0DE op=01 ObjectProperty:HostPawn
+  @0EA call StopMoveTo
+  @0F5 op=00 NameProperty:StepName
+  @0FA op=1C Function:GetBestStepAnim
+  @100 op=00 StructProperty:MoveDir
+  @106 op=00 StructProperty:FrontDir
+  @10B op=00 FloatProperty:ForceSize
+  @110 op=00 FloatProperty:MoveAmnt
+  @11A op=00 NameProperty:StepName
+  @12E op=01 ObjectProperty:HostPawn
+  @134 op=00 ObjectProperty:Anim
+  @13A op=01 ObjectProperty:Anim
+  @140 op=00 BoolProperty:ReturnValue
+  @146 op=1C Function:IsMoveToFinished
+  @14D op=01 ObjectProperty:HostPawn
+  @159 op=1C Function:BeginChangePose
+  @160 op=35 NameProperty:MovementStance
+  @164 op=31 ScriptStruct:PoseDescription
+  @16C op=01 ObjectProperty:HostPawn
+  @172 op=00 StructProperty:Pose
+  @178 op=01 StructProperty:Pose
+  @17D op=01 NameProperty:CombatMoveStance
+  @183 op=35 NameProperty:WeaponStance
+  @187 op=31 ScriptStruct:PoseDescription
+  @18F op=01 ObjectProperty:HostPawn
+  @195 op=00 StructProperty:Pose
+  @19B op=01 StructProperty:Pose
+  @1A0 call GetCurrentWeaponStance
+  @1AB op=35 ByteProperty:TransitionType
+  @1AF op=31 ScriptStruct:PoseDescription
+  @1B7 op=01 ObjectProperty:HostPawn
+  @1BD op=00 StructProperty:Pose
+  @1C3 op=01 StructProperty:Pose
+  @1CB op=35 IntProperty:Yaw
+  @1CF op=22 ScriptStruct:Rotator
+  @1D6 op=35 StructProperty:TransitionTargetRotation
+  @1DA op=31 ScriptStruct:PoseDescription
+  @1E2 op=01 ObjectProperty:HostPawn
+  @1E8 op=00 StructProperty:Pose
+  @1EE op=01 StructProperty:Pose
+  @1F3 op=35 IntProperty:Yaw
+  @1F7 op=22 ScriptStruct:Rotator
+  @200 op=00 StructProperty:FrontDir
+  @206 op=35 FloatProperty:TransitionMeetingPointEnd
+  @20A op=31 ScriptStruct:PoseDescription
+  @212 op=01 ObjectProperty:HostPawn
+  @218 op=00 StructProperty:Pose
+  @21E op=01 StructProperty:Pose
+  @229 op=35 NameProperty:TransitionName
+  @22D op=31 ScriptStruct:PoseDescription
+  @235 op=01 ObjectProperty:HostPawn
+  @23B op=00 StructProperty:Pose
+  @241 op=01 StructProperty:Pose
+  @246 op=00 NameProperty:StepName
+  @24D op=35 BoolProperty:Mirrored
+  @251 op=31 ScriptStruct:PoseDescription
+  @259 op=01 ObjectProperty:HostPawn
+  @25F op=00 StructProperty:Pose
+  @265 op=01 StructProperty:Pose
+  @26B op=01 ObjectProperty:HostPawn
+  @271 op=00 BoolProperty:bCombatMirrored
+  @278 op=01 BoolProperty:bCombatMirrored
+  @27F op=35 BoolProperty:TransitionDoesntConsumeAdditiveWeight
+  @283 op=31 ScriptStruct:PoseDescription
+  @28B op=01 ObjectProperty:HostPawn
+  @291 op=00 StructProperty:Pose
+  @297 op=01 StructProperty:Pose
+  @29E op=01 StructProperty:StepTransition
+  @2A4 op=01 ObjectProperty:HostPawn
+  @2AA op=00 StructProperty:ReturnValue
+  @2B0 op=1C Function:EndChangePose
+  raw:
+  0000: 07 BA 00 84 B1 BA DB 00 E0 0D A5 45 00 40 0E A5 
+  0010: 45 16 16 1E F4 FD 34 3F 16 18 0A 00 9A 36 01 A0 
+  0020: 3E EC 31 25 16 16 07 BA 00 84 84 B1 00 A0 0E A5 
+  0030: 45 1E 00 00 C8 42 16 18 1B 00 82 9A 36 01 A0 3E 
+  0040: EC 31 25 16 18 0D 00 B1 00 A0 0E A5 45 1E 00 00 
+  0050: F0 41 16 16 16 18 39 00 82 19 19 01 00 DE EC 31 
+  0060: 05 00 80 AF D8 31 00 01 80 AF D8 31 06 00 80 13 
+  0070: EC 31 00 1C 40 E2 03 32 16 18 14 00 B1 DB 00 E0 
+  0080: 0D A5 45 01 80 31 EC 31 16 1E 00 00 00 00 16 16 
+  0090: 16 19 01 00 DE EC 31 0F 00 00 D2 F1 31 00 1B 84 
+  00A0: 0E 01 00 00 00 00 00 00 E0 0D A5 45 16 0F 01 80 
+  00B0: 31 EC 31 00 E0 0D A5 45 04 0B 07 F4 00 19 19 01 
+  00C0: 00 DE EC 31 05 00 80 AF D8 31 00 01 80 AF D8 31 
+  00D0: 06 00 80 13 EC 31 00 1C 40 E2 03 32 16 19 01 00 
+  00E0: DE EC 31 0A 00 00 00 00 00 00 1B FA 3C 01 00 00 
+  00F0: 00 00 00 16 0F 00 C0 0F A5 45 1C 20 E4 03 32 E2 
+  0100: 00 E0 0D A5 45 16 00 40 0E A5 45 00 00 0F A5 45 
+  0110: 00 60 0F A5 45 16 07 B6 02 FF 00 C0 0F A5 45 21 
+  0120: 00 00 00 00 00 00 00 00 16 07 B6 02 19 19 01 00 
+  0130: DE EC 31 05 00 80 AF D8 31 00 01 80 AF D8 31 06 
+  0140: 00 20 13 EC 31 00 1C A0 E1 03 32 16 19 01 00 DE 
+  0150: EC 31 06 00 00 00 00 00 00 1C E0 1A D4 31 16 0F 
+  0160: 35 E0 A6 D8 31 40 1A D4 31 00 01 19 01 00 DE EC 
+  0170: 31 05 00 80 A6 D8 31 00 01 80 A6 D8 31 01 00 66 
+  0180: EC 31 0F 35 20 A6 D8 31 40 1A D4 31 00 01 19 01 
+  0190: 00 DE EC 31 05 00 80 A6 D8 31 00 01 80 A6 D8 31 
+  01A0: 1B 64 EE 00 00 00 00 00 00 16 0F 35 A0 77 D8 31 
+  01B0: 40 1A D4 31 00 01 19 01 00 DE EC 31 05 00 80 A6 
+  01C0: D8 31 00 01 80 A6 D8 31 24 04 0F 35 A0 FE E3 22 
+  01D0: 20 D5 63 2B 00 00 35 E0 76 D8 31 40 1A D4 31 00 
+  01E0: 01 19 01 00 DE EC 31 05 00 80 A6 D8 31 00 01 80 
+  01F0: A6 D8 31 35 A0 FE E3 22 20 D5 63 2B 01 00 38 50 
+  0200: 00 40 0E A5 45 0F 35 60 75 D8 31 40 1A D4 31 00 
+  0210: 01 19 01 00 DE EC 31 05 00 80 A6 D8 31 00 01 80 
+  0220: A6 D8 31 1E 00 00 00 3F 0F 35 80 76 D8 31 40 1A 
+  0230: D4 31 00 01 19 01 00 DE EC 31 05 00 80 A6 D8 31 
+  0240: 00 01 80 A6 D8 31 00 C0 0F A5 45 14 2D 35 C0 A5 
+  0250: D8 31 40 1A D4 31 00 01 19 01 00 DE EC 31 05 00 
+  0260: 80 A6 D8 31 00 01 80 A6 D8 31 19 01 00 DE EC 31 
+  0270: 06 00 C0 9C D8 31 00 2D 01 C0 9C D8 31 14 2D 35 
+  0280: 80 70 D8 31 40 1A D4 31 00 01 19 01 00 DE EC 31 
+  0290: 05 00 80 A6 D8 31 00 01 80 A6 D8 31 27 0F 01 C0 
+  02A0: 30 EC 31 19 01 00 DE EC 31 06 00 80 79 D8 31 00 
+  02B0: 1C A0 19 D4 31 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.CanGargoyleAttack flags=8519682 iNative=0
+MBMBehaviour_BossBaneTitanCombat.CanGargoyleAttack: 250 bytes (script array at +0x44)
+  @001 op=00 ObjectProperty:Gargoyle
+  @007 op=01 ObjectProperty:RPC
+  @00D op=00 ObjectProperty:ReturnValue
+  @013 op=1C Function:GetCurrentHidePoint
+  @01D op=00 ObjectProperty:Gargoyle
+  @027 op=00 StructProperty:JumpLoc
+  @02E op=01 ObjectProperty:BanePawn
+  @034 op=00 ObjectProperty:ReturnValue
+  @03A call GetBehaviour
+  @045 op=00 StructProperty:ReturnValue
+  @04B call GetClosestGargoyleAttackLoc
+  @055 op=00 ObjectProperty:Gargoyle
+  @05B op=00 StructProperty:Location
+  @061 op=01 StructProperty:Location
+  @068 op=00 FloatProperty:DistToGarg
+  @06F op=00 StructProperty:JumpLoc
+  @075 op=00 ObjectProperty:Gargoyle
+  @07B op=00 StructProperty:Location
+  @081 op=01 StructProperty:Location
+  @08F op=35 FloatProperty:Z
+  @093 op=22 ScriptStruct:Vector
+  @09B op=00 ObjectProperty:Gargoyle
+  @0A1 op=00 StructProperty:Location
+  @0A7 op=01 StructProperty:Location
+  @0AC op=35 FloatProperty:Z
+  @0B0 op=22 ScriptStruct:Vector
+  @0B8 op=01 ObjectProperty:BanePawn
+  @0BE op=00 StructProperty:Location
+  @0C4 op=01 StructProperty:Location
+  @0D5 op=00 FloatProperty:DistToGarg
+  @0DC op=01 ObjectProperty:BanePawn
+  @0E2 op=00 FloatProperty:RadiusToJumpAttackGargoyle
+  @0E8 op=01 FloatProperty:RadiusToJumpAttackGargoyle
+  @0F5 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 0F 00 C0 0C A5 45 19 01 80 8B 62 45 06 00 E0 B2 
+  0010: DD 31 00 1C 00 A0 DB 31 16 07 26 00 72 00 C0 0C 
+  0020: A5 45 2A 16 04 28 0F 00 20 0D A5 45 19 19 01 20 
+  0030: 8B 62 45 0A 00 20 A0 62 45 00 1B 96 ED 00 00 00 
+  0040: 00 00 00 16 1C 00 E0 37 A5 45 00 1B AF A1 01 00 
+  0050: 00 00 00 00 19 00 C0 0C A5 45 05 00 00 06 BD 33 
+  0060: 00 01 00 06 BD 33 16 0F 00 80 0D A5 45 E4 D8 00 
+  0070: 20 0D A5 45 19 00 C0 0C A5 45 05 00 00 06 BD 33 
+  0080: 00 01 00 06 BD 33 16 16 07 F2 00 84 B1 BA AF 35 
+  0090: A0 2C E3 22 E0 D3 63 2B 00 00 19 00 C0 0C A5 45 
+  00A0: 05 00 00 06 BD 33 00 01 00 06 BD 33 35 A0 2C E3 
+  00B0: 22 E0 D3 63 2B 00 00 19 01 20 8B 62 45 05 00 00 
+  00C0: 06 BD 33 00 01 00 06 BD 33 16 16 1E 00 00 48 44 
+  00D0: 16 18 1C 00 B1 00 80 0D A5 45 C2 19 01 20 8B 62 
+  00E0: 45 05 00 20 1F 42 32 00 01 20 1F 42 32 16 16 16 
+  00F0: 04 28 04 27 04 3A 60 0C A5 45 
+
+===== MBMBehaviour_BossBaneTitanCombat.IsPlayerAboveBane flags=131074 iNative=0
+MBMBehaviour_BossBaneTitanCombat.IsPlayerAboveBane: 339 bytes (script array at +0x44)
+  @002 op=00 BoolProperty:bIsHigher
+  @009 op=35 FloatProperty:Z
+  @00D op=22 ScriptStruct:Vector
+  @015 op=01 ObjectProperty:BanePawn
+  @01B op=00 StructProperty:Location
+  @021 op=01 StructProperty:Location
+  @02C op=35 FloatProperty:Z
+  @030 op=22 ScriptStruct:Vector
+  @038 op=01 ObjectProperty:PlayerPawn
+  @03E op=00 StructProperty:Location
+  @044 op=01 StructProperty:Location
+  @04C op=00 BoolProperty:bIsOnNavMesh
+  @053 op=20 Class:NavigationHandle
+  @059 op=00 ObjectProperty:ReturnValue
+  @05F op=1C Function:GetPylonFromPos
+  @065 op=01 ObjectProperty:PlayerPawn
+  @06B op=00 StructProperty:Location
+  @071 op=01 StructProperty:Location
+  @07B op=00 BoolProperty:bIsOnRailling
+  @082 op=01 ObjectProperty:RPC
+  @088 op=00 BoolProperty:ReturnValue
+  @09F op=01 ObjectProperty:RPC
+  @0A5 op=00 BoolProperty:ReturnValue
+  @0BB op=00 BoolProperty:bPlayerIsFalling
+  @0C1 op=01 ObjectProperty:RPC
+  @0C7 op=00 BoolProperty:ReturnValue
+  @0DC op=00 BoolProperty:bIsInGrate
+  @0E3 op=01 ObjectProperty:BanePawn
+  @0E9 op=00 BoolProperty:ReturnValue
+  @0EF call IsPlayerInGrate
+  @0FD op=01 ObjectProperty:BanePawn
+  @103 op=00 BoolProperty:ReturnValue
+  @109 call IsPlayerInVent
+  @11B op=00 BoolProperty:bIsOnNavMesh
+  @125 op=00 BoolProperty:bIsOnRailling
+  @130 op=00 BoolProperty:bPlayerIsFalling
+  @13C op=00 BoolProperty:bIsInGrate
+  @147 op=00 BoolProperty:bIsHigher
+  @14E op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 14 2D 00 80 0A A5 45 B0 AE 35 A0 2C E3 22 E0 D3 
+  0010: 63 2B 00 00 19 01 20 8B 62 45 05 00 00 06 BD 33 
+  0020: 00 01 00 06 BD 33 1E 00 00 C8 42 16 35 A0 2C E3 
+  0030: 22 E0 D3 63 2B 00 00 19 01 C0 8A 62 45 05 00 00 
+  0040: 06 BD 33 00 01 00 06 BD 33 16 14 2D 00 E0 0A A5 
+  0050: 45 77 12 20 80 57 E9 26 18 00 A0 B9 0A 34 00 1C 
+  0060: 80 11 05 34 19 01 C0 8A 62 45 05 00 00 06 BD 33 
+  0070: 00 01 00 06 BD 33 16 2A 16 14 2D 00 A0 0B A5 45 
+  0080: 84 19 01 80 8B 62 45 0D 00 40 95 BD 33 00 61 19 
+  0090: 21 26 02 00 00 00 00 00 00 4A 16 18 1B 00 19 01 
+  00A0: 80 8B 62 45 0D 00 40 95 BD 33 00 61 19 21 28 02 
+  00B0: 00 00 00 00 00 00 4A 16 16 14 2D 00 40 0B A5 45 
+  00C0: 19 01 80 8B 62 45 0D 00 40 95 BD 33 00 61 19 21 
+  00D0: 30 01 00 00 00 00 00 00 4A 16 14 2D 00 00 0C A5 
+  00E0: 45 84 19 01 20 8B 62 45 0A 00 80 E2 49 32 00 1B 
+  00F0: E5 FF 00 00 00 00 00 00 16 18 18 00 19 01 20 8B 
+  0100: 62 45 0A 00 C0 E1 49 32 00 1B E7 FF 00 00 00 00 
+  0110: 00 00 16 16 04 82 82 82 84 81 2D 00 E0 0A A5 45 
+  0120: 16 18 07 00 2D 00 A0 0B A5 45 16 18 09 00 81 2D 
+  0130: 00 40 0B A5 45 16 16 18 09 00 81 2D 00 00 0C A5 
+  0140: 45 16 16 18 07 00 2D 00 80 0A A5 45 16 04 3A 20 
+  0150: 0A A5 45 
+
+===== MBMBehaviour_BossBaneTitanCombat.AttackTargetPawn flags=133122 iNative=0
+MBMBehaviour_BossBaneTitanCombat.AttackTargetPawn: 1303 bytes (script array at +0x44)
+  @009 op=01 ObjectProperty:BanePawn
+  @00F op=00 BoolProperty:bNeedToChargeNoise
+  @016 op=01 BoolProperty:bNeedToChargeNoise
+  @022 op=01 ObjectProperty:BanePawn
+  @028 op=00 BoolProperty:BaneSawPlayerEnteringVent
+  @02F op=01 BoolProperty:BaneSawPlayerEnteringVent
+  @03C op=01 ObjectProperty:BanePawn
+  @042 op=00 ObjectProperty:CombatMove
+  @048 op=01 ObjectProperty:CombatMove
+  @054 op=2E Class:MBaneTakeDownStage
+  @05A op=01 ObjectProperty:RPC
+  @060 op=00 ObjectProperty:CurrentStealthTakeDown
+  @066 op=01 ObjectProperty:CurrentStealthTakeDown
+  @079 op=01 ObjectProperty:BanePawn
+  @07F op=00 ObjectProperty:CombatMove
+  @085 op=01 ObjectProperty:CombatMove
+  @092 op=01 ObjectProperty:BanePawn
+  @098 op=00 ObjectProperty:ReturnValue
+  @09E op=1C Function:GetPDD
+  @0A5 op=00 BoolProperty:Debug_Combat_CanAttack
+  @0AC op=01 BoolProperty:Debug_Combat_CanAttack
+  @0B8 op=01 ObjectProperty:BanePawn
+  @0BE op=00 ObjectProperty:ReturnValue
+  @0C4 op=1C Function:GetPDD
+  @0CB op=00 BoolProperty:bBaneTitan_BaneNeverAttack
+  @0D2 op=01 BoolProperty:bBaneTitan_BaneNeverAttack
+  @0DF op=01 ObjectProperty:BanePawn
+  @0E5 op=00 ObjectProperty:WorldInfo
+  @0EB op=01 ObjectProperty:WorldInfo
+  @0F1 op=00 FloatProperty:TimeSeconds
+  @0F7 op=01 FloatProperty:TimeSeconds
+  @0FC op=01 FloatProperty:LastAttackTimestamp
+  @103 op=01 ObjectProperty:BanePawn
+  @109 op=00 FloatProperty:MinTimeBetweenAttacks
+  @10F op=01 FloatProperty:MinTimeBetweenAttacks
+  @11D op=01 ObjectProperty:BanePawn
+  @123 op=00 ByteProperty:Physics
+  @129 op=01 ByteProperty:Physics
+  @139 op=01 ObjectProperty:BanePawn
+  @13F op=00 BoolProperty:bHasVisualContact
+  @146 op=01 BoolProperty:bHasVisualContact
+  @152 op=2E Class:MBaneTakeDownStage
+  @158 op=01 ObjectProperty:RPC
+  @15E op=00 ObjectProperty:CurrentStealthTakeDown
+  @164 op=01 ObjectProperty:CurrentStealthTakeDown
+  @174 op=01 ObjectProperty:BanePawn
+  @17A op=00 BoolProperty:ReturnValue
+  @180 call IsPlayerInVent
+  @18E op=01 ObjectProperty:BanePawn
+  @194 op=00 BoolProperty:BaneSawPlayerEnteringVent
+  @19B op=01 BoolProperty:BaneSawPlayerEnteringVent
+  @1A6 op=20 Class:MCombatMove_BaneTitan_VentAttack
+  @1AC op=00 BoolProperty:ReturnValue
+  @1B2 call CanBeUsed
+  @1BC op=01 ObjectProperty:BanePawn
+  @1C2 op=00 ObjectProperty:CombatManager
+  @1C8 op=01 ObjectProperty:CombatManager
+  @1CD op=01 ObjectProperty:BanePawn
+  @1D2 op=01 ObjectProperty:PlayerPawn
+  @1DD op=01 BoolProperty:bVentOrGrateAttackTriggered
+  @1E5 op=00 ObjectProperty:VentAttack
+  @1EB op=01 ObjectProperty:BanePawn
+  @1F1 op=00 ObjectProperty:ReturnValue
+  @1F7 op=1C Function:Spawn
+  @1FC op=20 Class:MCombatMove_BaneTitan_VentAttack
+  @20A op=00 ObjectProperty:VentAttack
+  @210 op=00 ObjectProperty:Villain
+  @216 op=01 ObjectProperty:Villain
+  @21B op=01 ObjectProperty:BanePawn
+  @222 op=00 ObjectProperty:VentAttack
+  @228 op=00 ObjectProperty:Target
+  @22E op=01 ObjectProperty:Target
+  @233 op=01 ObjectProperty:PlayerPawn
+  @239 op=00 ObjectProperty:VentAttack
+  @245 call Initialise
+  @251 op=01 BoolProperty:bVentOrGrateAttackTriggered
+  @259 op=00 BoolProperty:AttackTriggered
+  @25F op=1C Function:ExitBehaviour
+  @26E op=01 ObjectProperty:BanePawn
+  @274 op=00 BoolProperty:ReturnValue
+  @27A call IsPlayerInGrate
+  @288 op=01 ObjectProperty:BanePawn
+  @28E op=00 BoolProperty:BaneSawPlayerEnteringVent
+  @295 op=01 BoolProperty:BaneSawPlayerEnteringVent
+  @2A0 op=20 Class:MCombatMove_BaneTitan_GrateAttack
+  @2A6 op=00 BoolProperty:ReturnValue
+  @2AC call CanBeUsed
+  @2B6 op=01 ObjectProperty:BanePawn
+  @2BC op=00 ObjectProperty:CombatManager
+  @2C2 op=01 ObjectProperty:CombatManager
+  @2C7 op=01 ObjectProperty:BanePawn
+  @2CC op=01 ObjectProperty:PlayerPawn
+  @2D7 op=01 BoolProperty:bVentOrGrateAttackTriggered
+  @2DF op=00 ObjectProperty:GrateAttack
+  @2E5 op=01 ObjectProperty:BanePawn
+  @2EB op=00 ObjectProperty:ReturnValue
+  @2F1 op=1C Function:Spawn
+  @2F6 op=20 Class:MCombatMove_BaneTitan_GrateAttack
+  @304 op=00 ObjectProperty:GrateAttack
+  @30A op=00 ObjectProperty:Villain
+  @310 op=01 ObjectProperty:Villain
+  @315 op=01 ObjectProperty:BanePawn
+  @31C op=00 ObjectProperty:GrateAttack
+  @322 op=00 ObjectProperty:Target
+  @328 op=01 ObjectProperty:Target
+  @32D op=01 ObjectProperty:PlayerPawn
+  @333 op=00 ObjectProperty:GrateAttack
+  @33F call Initialise
+  @34B op=01 BoolProperty:bVentOrGrateAttackTriggered
+  @353 op=00 BoolProperty:AttackTriggered
+  @359 op=1C Function:ExitBehaviour
+  @367 op=20 Class:MCombatMove_BaneTitan_CloseAttack
+  @36D op=00 BoolProperty:ReturnValue
+  @373 call CanBeUsed
+  @37D op=01 ObjectProperty:BanePawn
+  @383 op=00 ObjectProperty:CombatManager
+  @389 op=01 ObjectProperty:CombatManager
+  @38E op=01 ObjectProperty:BanePawn
+  @393 op=01 ObjectProperty:PlayerPawn
+  @39A op=00 ObjectProperty:CloseAttack
+  @3A0 op=01 ObjectProperty:BanePawn
+  @3A6 op=00 ObjectProperty:ReturnValue
+  @3AC op=1C Function:Spawn
+  @3B1 op=20 Class:MCombatMove_BaneTitan_CloseAttack
+  @3BF op=00 ObjectProperty:CloseAttack
+  @3C5 op=00 ObjectProperty:Villain
+  @3CB op=01 ObjectProperty:Villain
+  @3D0 op=01 ObjectProperty:BanePawn
+  @3D7 op=00 ObjectProperty:CloseAttack
+  @3DD op=00 ObjectProperty:Target
+  @3E3 op=01 ObjectProperty:Target
+  @3E8 op=01 ObjectProperty:PlayerPawn
+  @3EE op=00 ObjectProperty:CloseAttack
+  @3FA call Initialise
+  @406 op=00 BoolProperty:AttackTriggered
+  @413 op=20 Class:MCombatMove_BaneTitan_ChargeAttack
+  @419 op=00 BoolProperty:ReturnValue
+  @41F call CanBeUsed
+  @429 op=01 ObjectProperty:BanePawn
+  @42F op=00 ObjectProperty:CombatManager
+  @435 op=01 ObjectProperty:CombatManager
+  @43A op=01 ObjectProperty:BanePawn
+  @43F op=01 ObjectProperty:PlayerPawn
+  @446 op=00 ObjectProperty:ChargeAttack
+  @44C op=01 ObjectProperty:BanePawn
+  @452 op=00 ObjectProperty:ReturnValue
+  @458 op=1C Function:Spawn
+  @45D op=20 Class:MCombatMove_BaneTitan_ChargeAttack
+  @46B op=00 ObjectProperty:ChargeAttack
+  @471 op=00 ObjectProperty:Villain
+  @477 op=01 ObjectProperty:Villain
+  @47C op=01 ObjectProperty:BanePawn
+  @483 op=00 ObjectProperty:ChargeAttack
+  @489 op=00 ObjectProperty:Target
+  @48F op=01 ObjectProperty:Target
+  @494 op=01 ObjectProperty:PlayerPawn
+  @49A op=00 ObjectProperty:ChargeAttack
+  @4A6 call Initialise
+  @4B2 op=00 BoolProperty:AttackTriggered
+  @4BE op=00 BoolProperty:AttackTriggered
+  @4D6 op=1C Function:GotoMoveToCombatState
+  @4E3 op=01 ObjectProperty:Villain
+  @4E9 op=00 BoolProperty:bAttackASAP
+  @4F0 op=01 BoolProperty:bAttackASAP
+  @4F7 op=01 ObjectProperty:Villain
+  @4FD op=00 BoolProperty:bAttackASAP
+  @504 op=01 BoolProperty:bAttackASAP
+  @50C op=00 BoolProperty:AttackTriggered
+  @512 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 07 6F 01 82 84 84 82 F2 19 01 20 8B 62 45 06 00 
+  0010: 40 59 62 45 00 2D 01 40 59 62 45 28 16 18 17 00 
+  0020: F2 19 01 20 8B 62 45 06 00 E0 31 42 32 00 2D 01 
+  0030: E0 31 42 32 28 16 16 18 16 00 77 19 01 20 8B 62 
+  0040: 45 05 00 20 EB F0 31 00 01 20 EB F0 31 2A 16 16 
+  0050: 18 1B 00 77 2E C0 1D FF 42 19 01 80 8B 62 45 05 
+  0060: 00 80 DF F3 31 00 01 80 DF F3 31 2A 16 16 18 FC 
+  0070: 00 84 84 84 84 84 84 77 19 01 20 8B 62 45 05 00 
+  0080: 20 EB F0 31 00 01 20 EB F0 31 2A 16 18 24 00 81 
+  0090: 19 19 01 20 8B 62 45 06 00 60 54 D2 31 00 1C 00 
+  00A0: FA D4 31 16 06 00 40 6E F1 31 00 2D 01 40 6E F1 
+  00B0: 31 16 16 18 22 00 19 19 01 20 8B 62 45 06 00 60 
+  00C0: 54 D2 31 00 1C 00 FA D4 31 16 06 00 60 60 F1 31 
+  00D0: 00 2D 01 60 60 F1 31 16 18 3B 00 B0 AF 19 19 01 
+  00E0: 20 8B 62 45 05 00 00 39 BD 33 00 01 00 39 BD 33 
+  00F0: 05 00 60 6F 31 31 00 01 60 6F 31 31 01 A0 23 A5 
+  0100: 45 16 19 01 20 8B 62 45 05 00 C0 18 42 32 00 01 
+  0110: C0 18 42 32 16 16 18 1B 00 9B 38 3A 19 01 20 8B 
+  0120: 62 45 05 00 A0 08 BD 33 00 01 A0 08 BD 33 38 3A 
+  0130: 24 01 16 16 18 17 00 F2 19 01 20 8B 62 45 06 00 
+  0140: 80 2E 42 32 00 2D 01 80 2E 42 32 28 16 16 18 1B 
+  0150: 00 77 2E C0 1D FF 42 19 01 80 8B 62 45 05 00 80 
+  0160: DF F3 31 00 01 80 DF F3 31 2A 16 16 16 04 28 07 
+  0170: 69 02 82 19 01 20 8B 62 45 0A 00 C0 E1 49 32 00 
+  0180: 1B E7 FF 00 00 00 00 00 00 16 18 14 00 19 01 20 
+  0190: 8B 62 45 06 00 E0 31 42 32 00 2D 01 E0 31 42 32 
+  01A0: 16 07 5F 02 82 12 20 00 FC 95 45 26 00 80 07 A5 
+  01B0: 45 00 1B CB BD 00 00 00 00 00 00 19 01 20 8B 62 
+  01C0: 45 05 00 C0 EA F0 31 00 01 C0 EA F0 31 01 20 8B 
+  01D0: 62 45 01 C0 8A 62 45 16 18 09 00 81 2D 01 80 25 
+  01E0: A5 45 16 16 0F 00 A0 08 A5 45 19 01 20 8B 62 45 
+  01F0: 11 00 20 91 33 31 00 1C E0 7E BC 33 20 00 FC 95 
+  0200: 45 4A 4A 4A 4A 4A 4A 16 0F 19 00 A0 08 A5 45 05 
+  0210: 00 40 AA 05 32 00 01 40 AA 05 32 01 20 8B 62 45 
+  0220: 0F 19 00 A0 08 A5 45 05 00 A0 AA 05 32 00 01 A0 
+  0230: AA 05 32 01 C0 8A 62 45 19 00 A0 08 A5 45 0A 00 
+  0240: 00 00 00 00 00 1B CD 46 00 00 00 00 00 00 16 14 
+  0250: 2D 01 80 25 A5 45 27 14 2D 00 C0 09 A5 45 27 1C 
+  0260: 40 AB DB 31 4A 16 06 B8 04 07 63 03 82 19 01 20 
+  0270: 8B 62 45 0A 00 80 E2 49 32 00 1B E5 FF 00 00 00 
+  0280: 00 00 00 16 18 14 00 19 01 20 8B 62 45 06 00 E0 
+  0290: 31 42 32 00 2D 01 E0 31 42 32 16 07 59 03 82 12 
+  02A0: 20 C0 FD 95 45 26 00 20 07 A5 45 00 1B CB BD 00 
+  02B0: 00 00 00 00 00 19 01 20 8B 62 45 05 00 C0 EA F0 
+  02C0: 31 00 01 C0 EA F0 31 01 20 8B 62 45 01 C0 8A 62 
+  02D0: 45 16 18 09 00 81 2D 01 80 25 A5 45 16 16 0F 00 
+  02E0: 00 09 A5 45 19 01 20 8B 62 45 11 00 20 91 33 31 
+  02F0: 00 1C E0 7E BC 33 20 C0 FD 95 45 4A 4A 4A 4A 4A 
+  0300: 4A 16 0F 19 00 00 09 A5 45 05 00 40 AA 05 32 00 
+  0310: 01 40 AA 05 32 01 20 8B 62 45 0F 19 00 00 09 A5 
+  0320: 45 05 00 A0 AA 05 32 00 01 A0 AA 05 32 01 C0 8A 
+  0330: 62 45 19 00 00 09 A5 45 0A 00 00 00 00 00 00 1B 
+  0340: CD 46 00 00 00 00 00 00 16 14 2D 01 80 25 A5 45 
+  0350: 27 14 2D 00 C0 09 A5 45 27 1C 40 AB DB 31 4A 16 
+  0360: 06 B8 04 07 0F 04 12 20 40 FA 95 45 26 00 C0 06 
+  0370: A5 45 00 1B CB BD 00 00 00 00 00 00 19 01 20 8B 
+  0380: 62 45 05 00 C0 EA F0 31 00 01 C0 EA F0 31 01 20 
+  0390: 8B 62 45 01 C0 8A 62 45 16 0F 00 40 08 A5 45 19 
+  03A0: 01 20 8B 62 45 11 00 20 91 33 31 00 1C E0 7E BC 
+  03B0: 33 20 40 FA 95 45 4A 4A 4A 4A 4A 4A 16 0F 19 00 
+  03C0: 40 08 A5 45 05 00 40 AA 05 32 00 01 40 AA 05 32 
+  03D0: 01 20 8B 62 45 0F 19 00 40 08 A5 45 05 00 A0 AA 
+  03E0: 05 32 00 01 A0 AA 05 32 01 C0 8A 62 45 19 00 40 
+  03F0: 08 A5 45 0A 00 00 00 00 00 00 1B CD 46 00 00 00 
+  0400: 00 00 00 16 14 2D 00 C0 09 A5 45 27 06 B8 04 07 
+  0410: B8 04 12 20 80 F8 95 45 26 00 60 06 A5 45 00 1B 
+  0420: CB BD 00 00 00 00 00 00 19 01 20 8B 62 45 05 00 
+  0430: C0 EA F0 31 00 01 C0 EA F0 31 01 20 8B 62 45 01 
+  0440: C0 8A 62 45 16 0F 00 60 09 A5 45 19 01 20 8B 62 
+  0450: 45 11 00 20 91 33 31 00 1C E0 7E BC 33 20 80 F8 
+  0460: 95 45 4A 4A 4A 4A 4A 4A 16 0F 19 00 60 09 A5 45 
+  0470: 05 00 40 AA 05 32 00 01 40 AA 05 32 01 20 8B 62 
+  0480: 45 0F 19 00 60 09 A5 45 05 00 A0 AA 05 32 00 01 
+  0490: A0 AA 05 32 01 C0 8A 62 45 19 00 60 09 A5 45 0A 
+  04A0: 00 00 00 00 00 00 1B CD 46 00 00 00 00 00 00 16 
+  04B0: 14 2D 00 C0 09 A5 45 27 07 DF 04 82 F2 2D 00 C0 
+  04C0: 09 A5 45 28 16 18 0E 00 61 19 21 73 FA 00 00 00 
+  04D0: 00 00 00 4A 16 16 1C E0 D8 03 32 16 06 0A 05 07 
+  04E0: 0A 05 19 01 60 DE EC 31 06 00 20 58 EC 31 00 2D 
+  04F0: 01 20 58 EC 31 14 19 01 60 DE EC 31 06 00 20 58 
+  0500: EC 31 00 2D 01 20 58 EC 31 28 04 2D 00 C0 09 A5 
+  0510: 45 04 3A E0 07 A5 45 
+
+===== MBMBehaviour_BossBaneTitanCombat.GetPossibleMoves flags=4325376 iNative=0
+MBMBehaviour_BossBaneTitanCombat.GetPossibleMoves: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== MBMBehaviour_BossBaneTitanCombat.ShouldUseEnvironment flags=133122 iNative=0
+MBMBehaviour_BossBaneTitanCombat.ShouldUseEnvironment: 8 bytes (script array at +0x44)
+  @003 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 28 04 3A 40 05 A5 45 
+
+===== MBMBehaviour_BossBaneTitanCombat.GetObjClassVersion flags=141314 iNative=0
+MBMBehaviour_BossBaneTitanCombat.GetObjClassVersion: 16 bytes (script array at +0x44)
+  @002 op=1C Function:GetObjClassVersion
+  @00B op=3A IntProperty:ReturnValue
+  raw:
+  0000: 04 92 1C 40 3D ED 31 16 26 16 04 3A 20 04 A5 45 
+

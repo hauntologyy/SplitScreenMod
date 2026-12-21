@@ -1,0 +1,18 @@
+===== RInteractionManager.GetInteractionClass flags=132097 iNative=0
+RInteractionManager.GetInteractionClass: 6 bytes (script array at +0x44)
+  @000 op=29 NameProperty:ClassName
+  raw:
+  0000: 29 E0 BB 2D 38 0B 
+
+===== RInteractionManager.RegisterNewActor flags=-2147351552 iNative=0
+RInteractionManager.RegisterNewActor: 6 bytes (script array at +0x44)
+  @000 op=29 ComponentProperty:NewActor
+  raw:
+  0000: 29 80 BB 2D 38 0B 
+
+===== RInteractionManager.UnRegisterActor flags=-2147351552 iNative=0
+RInteractionManager.UnRegisterActor: 6 bytes (script array at +0x44)
+  @000 op=29 ComponentProperty:ActorToRemove
+  raw:
+  0000: 29 20 BB 2D 38 0B 
+

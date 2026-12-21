@@ -1,0 +1,197 @@
+===== MBMBehaviour_BossBaneTitanBase.OnActivate flags=133122 iNative=0
+BmScript.MBMBehaviour_BossBaneTitanBase.OnActivate: 240 bytes (script array at +0x44)
+  @000 op=1C Function:OnActivate
+  @007 op=01 ObjectProperty:BanePawn
+  @00C op=2E Class:MPawnBossBaneTitan
+  @011 op=01 ObjectProperty:HostPawn
+  @017 op=01 ObjectProperty:PlayerPawn
+  @01E op=1C Function:GetWorldInfo
+  @025 op=00 ObjectProperty:Game
+  @02B op=01 ObjectProperty:Game
+  @031 op=00 ObjectProperty:ReturnValue
+  @037 op=1C Function:GetPlayerPawn
+  @03E op=01 ObjectProperty:RPC
+  @045 op=1C Function:GetWorldInfo
+  @04C op=00 ObjectProperty:Game
+  @052 op=01 ObjectProperty:Game
+  @058 op=00 ObjectProperty:ReturnValue
+  @05E op=1C Function:GetPC
+  @065 op=01 ObjectProperty:BanePawn
+  @071 op=1C Function:SetFocusedSightRange
+  @07D op=01 ObjectProperty:BanePawn
+  @089 op=1C Function:SetExtendedSightRange
+  @095 op=01 ObjectProperty:BanePawn
+  @0A1 op=1C Function:SetFocusedVisionRadius
+  @0AD op=01 ObjectProperty:NavHandle
+  @0B9 call SetCanClimbHigh
+  @0C3 op=01 ObjectProperty:BanePawn
+  @0C9 op=00 BoolProperty:ReturnValue
+  @0CF call NavigationCanDoHighJump
+  @0DB op=01 ObjectProperty:NavHandle
+  @0E7 op=1C Function:SetTraversal
+  raw:
+  0000: 1C C0 EE 03 32 16 0F 01 20 8B 62 45 2E 00 1C FF 
+  0010: 42 01 00 DE EC 31 0F 01 C0 8A 62 45 19 19 1C 20 
+  0020: EE 30 31 16 05 00 80 61 33 31 00 01 80 61 33 31 
+  0030: 06 00 00 E4 D0 31 00 1C C0 C1 D1 31 16 0F 01 80 
+  0040: 8B 62 45 50 19 1C 20 EE 30 31 16 05 00 80 61 33 
+  0050: 31 00 01 80 61 33 31 06 00 A0 02 29 31 00 1C E0 
+  0060: E7 D1 31 16 19 01 20 8B 62 45 0B 00 00 00 00 00 
+  0070: 00 1C 80 BB D1 31 1E 00 40 9C 46 16 19 01 20 8B 
+  0080: 62 45 0B 00 00 00 00 00 00 1C 80 5C 03 32 1E 00 
+  0090: 40 1C 47 16 19 01 20 8B 62 45 0B 00 00 00 00 00 
+  00A0: 00 1C E0 5B 03 32 1E 00 00 FA 43 16 50 01 60 36 
+  00B0: EC 31 21 00 00 00 00 00 00 1B 1C 31 01 00 00 00 
+  00C0: 00 00 19 01 20 8B 62 45 0A 00 60 8A 62 45 00 1B 
+  00D0: B5 49 00 00 00 00 00 00 16 16 50 01 60 36 EC 31 
+  00E0: 07 00 00 00 00 00 00 1C E0 B5 03 32 27 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanBase.BehaviourFixedUpAnimatedAimDir flags=4325378 iNative=0
+BmScript.MBMBehaviour_BossBaneTitanBase.BehaviourFixedUpAnimatedAimDir: 83 bytes (script array at +0x44)
+  @004 op=35 FloatProperty:Z
+  @008 op=22 ScriptStruct:Vector
+  @00F op=00 StructProperty:RawDir
+  @01B op=00 StructProperty:RawDir
+  @020 op=01 StructProperty:CachedViewDir
+  @029 op=01 StructProperty:CachedViewDir
+  @02E op=00 StructProperty:RawDir
+  @034 op=00 StructProperty:RawDir
+  @03A op=00 StructProperty:RawDir
+  @041 op=48 StructProperty:OutDir
+  @046 op=00 StructProperty:RawDir
+  @04E op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 07 28 00 B0 35 A0 2C E3 22 E0 D3 63 2B 00 00 00 
+  0010: 40 89 62 45 1E 33 33 33 BF 16 0F 00 40 89 62 45 
+  0020: 01 00 8D 62 45 06 33 00 0F 01 00 8D 62 45 00 40 
+  0030: 89 62 45 0F 00 40 89 62 45 E2 00 40 89 62 45 16 
+  0040: 0F 48 A0 89 62 45 00 40 89 62 45 04 27 04 3A 00 
+  0050: 8A 62 45 
+
+===== MBMBehaviour_BossBaneTitanBase.PlayTurnStep flags=8538114 iNative=0
+BmScript.MBMBehaviour_BossBaneTitanBase.PlayTurnStep: 636 bytes (script array at +0x44)
+  @00A op=00 BoolProperty:bForce
+  @014 op=01 ObjectProperty:HostPawn
+  @01A op=00 ObjectProperty:Anim
+  @020 op=01 ObjectProperty:Anim
+  @026 op=00 BoolProperty:ReturnValue
+  @02C op=1C Function:IsMoveToFinished
+  @034 op=00 StructProperty:PawnHeading
+  @03C op=01 ObjectProperty:HostPawn
+  @042 op=00 StructProperty:Rotation
+  @048 op=01 StructProperty:Rotation
+  @04E op=00 FloatProperty:TargetDotPawn
+  @054 op=00 StructProperty:TargetHeading
+  @059 op=00 StructProperty:PawnHeading
+  @063 op=00 FloatProperty:TargetDotPawn
+  @072 op=01 BoolProperty:bHasFrontStep
+  @078 op=00 NameProperty:StepAnim
+  @08A op=00 StructProperty:LeftVec
+  @090 op=00 StructProperty:PawnHeading
+  @0A7 op=01 ObjectProperty:HostPawn
+  @0AD op=00 BoolProperty:bCombatMirrored
+  @0B4 op=01 BoolProperty:bCombatMirrored
+  @0BA op=00 StructProperty:LeftVec
+  @0CC op=00 StructProperty:LeftVec
+  @0D1 op=00 StructProperty:TargetHeading
+  @0E1 op=00 FloatProperty:TargetDotPawn
+  @0ED op=00 NameProperty:StepAnim
+  @0FF op=00 NameProperty:StepAnim
+  @114 op=00 FloatProperty:TargetDotPawn
+  @120 op=00 NameProperty:StepAnim
+  @132 op=00 NameProperty:StepAnim
+  @144 op=00 NameProperty:StepAnim
+  @154 op=01 ObjectProperty:HostPawn
+  @160 op=1C Function:BeginChangePose
+  @167 op=35 NameProperty:MovementStance
+  @16B op=31 ScriptStruct:PoseDescription
+  @173 op=01 ObjectProperty:HostPawn
+  @179 op=00 StructProperty:Pose
+  @17F op=01 StructProperty:Pose
+  @184 op=01 NameProperty:CombatMoveStance
+  @18A op=35 NameProperty:WeaponStance
+  @18E op=31 ScriptStruct:PoseDescription
+  @196 op=01 ObjectProperty:HostPawn
+  @19C op=00 StructProperty:Pose
+  @1A2 op=01 StructProperty:Pose
+  @1A7 call GetCurrentWeaponStance
+  @1B2 op=35 ByteProperty:TransitionType
+  @1B6 op=31 ScriptStruct:PoseDescription
+  @1BE op=01 ObjectProperty:HostPawn
+  @1C4 op=00 StructProperty:Pose
+  @1CA op=01 StructProperty:Pose
+  @1D2 op=35 IntProperty:Yaw
+  @1D6 op=22 ScriptStruct:Rotator
+  @1DD op=35 StructProperty:TransitionTargetRotation
+  @1E1 op=31 ScriptStruct:PoseDescription
+  @1E9 op=01 ObjectProperty:HostPawn
+  @1EF op=00 StructProperty:Pose
+  @1F5 op=01 StructProperty:Pose
+  @1FA op=35 IntProperty:Yaw
+  @1FE op=22 ScriptStruct:Rotator
+  @207 op=00 StructProperty:TargetHeading
+  @20D op=35 NameProperty:TransitionName
+  @211 op=31 ScriptStruct:PoseDescription
+  @219 op=01 ObjectProperty:HostPawn
+  @21F op=00 StructProperty:Pose
+  @225 op=01 StructProperty:Pose
+  @22A op=00 NameProperty:StepAnim
+  @231 op=35 BoolProperty:Mirrored
+  @235 op=31 ScriptStruct:PoseDescription
+  @23D op=01 ObjectProperty:HostPawn
+  @243 op=00 StructProperty:Pose
+  @249 op=01 StructProperty:Pose
+  @24F op=01 ObjectProperty:HostPawn
+  @255 op=00 BoolProperty:bCombatMirrored
+  @25C op=01 BoolProperty:bCombatMirrored
+  @262 op=01 StructProperty:StepTransition
+  @268 op=01 ObjectProperty:HostPawn
+  @26E op=00 StructProperty:ReturnValue
+  @274 op=1C Function:EndChangePose
+  raw:
+  0000: 49 02 00 28 15 07 7A 02 84 2D 00 00 87 62 45 18 
+  0010: 21 00 19 19 01 00 DE EC 31 05 00 80 AF D8 31 00 
+  0020: 01 80 AF D8 31 06 00 20 13 EC 31 00 1C A0 E1 03 
+  0030: 32 16 16 0F 00 60 87 62 45 38 39 19 01 00 DE EC 
+  0040: 31 05 00 60 06 BD 33 00 01 60 06 BD 33 0F 00 C0 
+  0050: 87 62 45 DB 00 A0 86 62 45 00 60 87 62 45 16 07 
+  0060: 89 00 B1 00 C0 87 62 45 1E F7 04 35 3F 16 07 86 
+  0070: 00 2D 01 E0 28 EC 31 0F 00 80 88 62 45 21 40 3C 
+  0080: 01 00 00 00 00 00 06 40 01 0F 00 20 88 62 45 DC 
+  0090: 00 60 87 62 45 23 00 00 00 00 00 00 00 00 00 00 
+  00A0: 80 3F 16 07 C7 00 19 01 00 DE EC 31 06 00 C0 9C 
+  00B0: D8 31 00 2D 01 C0 9C D8 31 DD 00 20 88 62 45 38 
+  00C0: 3F 1D FF FF FF FF 16 07 10 01 B1 DB 00 20 88 62 
+  00D0: 45 00 A0 86 62 45 16 1E 00 00 00 00 16 07 FE 00 
+  00E0: B1 00 C0 87 62 45 1E C1 8D 24 BF 16 0F 00 80 88 
+  00F0: 62 45 21 FA 05 00 00 00 00 00 00 06 0D 01 0F 00 
+  0100: 80 88 62 45 21 CD A5 01 00 00 00 00 00 06 40 01 
+  0110: 07 31 01 B1 00 C0 87 62 45 1E C1 8D 24 BF 16 0F 
+  0120: 00 80 88 62 45 21 FB 05 00 00 00 00 00 00 06 40 
+  0130: 01 0F 00 80 88 62 45 21 CE A5 01 00 00 00 00 00 
+  0140: 07 7A 02 FF 00 80 88 62 45 21 00 00 00 00 00 00 
+  0150: 00 00 16 19 01 00 DE EC 31 06 00 00 00 00 00 00 
+  0160: 1C E0 1A D4 31 16 0F 35 E0 A6 D8 31 40 1A D4 31 
+  0170: 00 01 19 01 00 DE EC 31 05 00 80 A6 D8 31 00 01 
+  0180: 80 A6 D8 31 01 00 66 EC 31 0F 35 20 A6 D8 31 40 
+  0190: 1A D4 31 00 01 19 01 00 DE EC 31 05 00 80 A6 D8 
+  01A0: 31 00 01 80 A6 D8 31 1B 64 EE 00 00 00 00 00 00 
+  01B0: 16 0F 35 A0 77 D8 31 40 1A D4 31 00 01 19 01 00 
+  01C0: DE EC 31 05 00 80 A6 D8 31 00 01 80 A6 D8 31 24 
+  01D0: 04 0F 35 A0 FE E3 22 20 D5 63 2B 00 00 35 E0 76 
+  01E0: D8 31 40 1A D4 31 00 01 19 01 00 DE EC 31 05 00 
+  01F0: 80 A6 D8 31 00 01 80 A6 D8 31 35 A0 FE E3 22 20 
+  0200: D5 63 2B 01 00 38 50 00 A0 86 62 45 0F 35 80 76 
+  0210: D8 31 40 1A D4 31 00 01 19 01 00 DE EC 31 05 00 
+  0220: 80 A6 D8 31 00 01 80 A6 D8 31 00 80 88 62 45 14 
+  0230: 2D 35 C0 A5 D8 31 40 1A D4 31 00 01 19 01 00 DE 
+  0240: EC 31 05 00 80 A6 D8 31 00 01 80 A6 D8 31 19 01 
+  0250: 00 DE EC 31 06 00 C0 9C D8 31 00 2D 01 C0 9C D8 
+  0260: 31 0F 01 C0 30 EC 31 19 01 00 DE EC 31 06 00 80 
+  0270: 79 D8 31 00 1C A0 19 D4 31 16 04 0B 
+
+===== MBMBehaviour_BossBaneTitanBase.UpdateOpScript flags=133122 iNative=0
+BmScript.MBMBehaviour_BossBaneTitanBase.UpdateOpScript: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+

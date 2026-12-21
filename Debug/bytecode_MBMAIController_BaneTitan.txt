@@ -1,0 +1,6 @@
+===== MBMAIController_BaneTitan.ShouldEnterCombatWhenGrenadeHit flags=131074 iNative=0
+BmGame.MBMAIController_BaneTitan.ShouldEnterCombatWhenGrenadeHit: 8 bytes (script array at +0x44)
+  @003 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 28 04 3A 00 E7 EC 31 
+

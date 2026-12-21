@@ -1,49 +1,51 @@
-# Split-Screen Mod
+# Split-Screen Mod (Arkham Origins)
 
-<img width="910" height="512" alt="image2" src="https://github.com/user-attachments/assets/6c79721c-43c1-4f48-bd84-215023368ea3" />
+##  About
+Adds up to 4 player splitscreen to Batman: Arkham Origins. Ported from the Arkham City split-screen mod and built for the Arkham Origins BmSDK mod.
 
-## 📖 About
-Adds support for 2-player split-screen to Batman: Arkham City, allowing you to play through the main story and challenge maps with multiple players.
+##  Warning
+This is a work in progress. The story has been tested a few times, there are some rough fixes throughout the story but every story boss but copperhead has been tested and works with either player.
 
-Based on [BmSDK](https://bmsdk.dev), a C# modding framework for the game built by the same creators as the split-screen mod. Leave a star on both repos if you have fun with this!
+##  NOTICE
+This mod was made for the unofficial BmSDK port found here https://github.com/Minty1804/BmSDK-AO
+##  Getting started
+1. Install BmSDK for Arkham Origins.
+2. Extract this .zip into `\Batman Arkham Origins\SinglePlayer\BMGame\Mods` (create the Mods folder if BmSDK hasn't already). Nothing else in the game folder is changed.
+3. Your `Mods` folder should now have a `SplitScreenMod-AO` folder inside it.
+4. Start the game and choose MULTIPLAYER on the main menu to add P2. A second controller is needed for P2.
 
-## ⚠️ Warning
+## Choosing P2's character
 
-This is an early in-development version of the split-screen mod. Several things can break during the campaign, especially if P2 triggers certain actions instead of P1. If this happens, restart from checkpoint or use the ghost/teleport keybinds to get past it.
 
-## 🚀 Getting started
-Follow these steps to set up the mod for the first time:
-1. Install [BmSDK](https://github.com/Team-BmSDK/BmSDK-AC#-getting-started)
-2. Download the latest .zip from [here](https://github.com/etkramer/SplitScreenMod/archive/refs/heads/main.zip) and extract it into `%GameDir%\BmGame\Mods`
-3. If you've done everything right, your `Mods` folder should now have a `SplitScreenMod-main` folder inside it
-4. Done! Start the game as usual, then press "G" from the menu to add a new player
-
-## 🎮 Controls
-Like normal the first controller plugged in is used for P1 (auto-swaps with keyboard/mouse), so P2 needs a second controller.
-
-At the main menu:
-- G: Add a player
+## Controls
+Keyboard (in game):
 - O: Remove a player
-- (DO BEFORE ADDING PLAYER) C / V / B: Cycle P2's / P3's / P4's character and suit (shows the pick on screen and saves it to `mod.toml`)
-
-In game:
 - T: Teleport all players to P1 (if you get stuck)
 - Y: Teleport all players to P2 (if you get stuck)
 - V: Toggle ghost (if you get stuck)
-- `[` (left bracket): Swap who is P1 mid-game. Every controller moves up one screen (P2's to P1, P3's to P2... P1's to the last player), so the next person takes over P1's character and screen. With 2 players it simply swaps P1 and P2
+- F8: Switch post-processing off / on for both players
+- PageUp / PageDown / Home: widen / narrow / reset the field of view
+- NumPad5: Unstick the evidence scanner if a crime scene freezes
 
-## ⚙️ Options
-Edit `mod.toml` in the mod folder, under `[options]`:
+P2 controller gadgets are not currently the native controls but work the same, if you can't double tap to a gadget try holding in the direction.
 
-- `layout_horizontal`: split the screen top/bottom (`true`) or side by side (`false`)
-- `letterboxing`: `false` (default) fills each half of the screen with a wider view, with no stretching. `true` adds black bars instead
-- `letterbox_aspect`: shape of each view when letterboxing is on (`1.7778` = 16:9)
-- `players`: character and suit for P2, P3 and P4, e.g. `["Playable_Batman", "Beyond"]`. Picking the same character as P1 with a different suit works too. You can also pick these from the main menu with C / V / B
+##  Boss fights
+Origins' bosses are designed specifically around one player, this mod tries to change that so that multiplayer can be a seamless experience where anyone can fight and anyone can finish the fight.
 
-## 🛠️ Troubleshooting
+##  Falling through the city
+The city has pretty bad LOD ranges compared to Arkham City and if your extra players choose someone without a cape they won't be able to get around at the same speeds, at the players expense any player who is caught too far away in the open world without a cape will get sent over and tethered to p1 when they glide.
 
-If you run into issues getting the mod to work (i.e. the game crashes on startup, "G" doesn't work), try these steps:
-1. Make sure you followed the install instructions exactly (for this and BmSDK)
-2. If you're on Steam, double-check that you installed the BmSDK compatability patch
-3. If you're on Steam and still nothing happens when you press a key, try running BatmanAC.exe directly instead of starting through Steam
-4. Try using DX11 or DX9 mode - depending on what works better for you. You can change this by enabling or disabling DX11 features in the Arkham City Launcher. If the launcher doesn't work for you, you can try the [Advanced Launcher](https://www.nexusmods.com/batmanarkhamcity/mods/406) instead
+## General Changes
+Since XP is finite and I haven't looked into extending it currently every player shares P1's upgrades including health, armor and combat moves if you're Batman.
+
+Critical Strikes are turned on by default for everyone, since they're usually gained in a side mission that's untested for splitscreen.
+
+## Crime scenes
+Only P1 is doing these at the moment, giving every player working evidence scanners is a possibility but for the moment this is what works.
+
+## Troubleshooting
+- Logging is off by default. Set `mod_log = true` in `mod.toml` to turn it on. The log is `Logs\SplitScreenMod-log.txt` inside this mod's folder. Each game session starts with a `===== session` line, and a log over 5 MB is moved to `SplitScreenMod-log.old.txt`. Send it when reporting a problem.
+
+## 📄 License
+
+MIT License. See `LICENSE.md`.

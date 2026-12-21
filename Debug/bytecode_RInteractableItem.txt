@@ -1,0 +1,1381 @@
+===== RInteractableItem.GetBatarangTargetPosition flags=147715 iNative=0
+RInteractableItem.GetBatarangTargetPosition: 47 bytes (script array at +0x44)
+  @00C op=01 StructProperty:BatarangOffset
+  @011 op=01 FloatProperty:DrawScale
+  @017 op=01 StructProperty:DrawScale3D
+  @01D op=01 StructProperty:Rotation
+  @023 op=01 StructProperty:Location
+  @02A op=3A StructProperty:ReturnValue
+  raw:
+  0000: 49 02 00 28 15 04 D7 61 14 61 28 D4 01 60 90 38 
+  0010: 37 01 C0 06 E7 37 16 01 20 07 E7 37 16 01 60 06 
+  0020: E7 37 16 01 00 06 E7 37 16 04 3A 80 DF A9 36 
+
+===== RInteractableItem.IsBatarangable flags=131330 iNative=0
+RInteractableItem.IsBatarangable: 134 bytes (script array at +0x44)
+  @006 op=01 BoolProperty:Bataranagable
+  @00F op=01 BoolProperty:ElectricBataranagable
+  @01A op=01 BoolProperty:bHidden
+  @023 op=00 ObjectProperty:U
+  @028 op=1C Function:GetUsedEvent
+  @032 op=00 ObjectProperty:U
+  @03F op=00 ObjectProperty:U
+  @045 op=00 IntProperty:TriggerCount
+  @04B op=01 IntProperty:TriggerCount
+  @051 op=00 ObjectProperty:U
+  @057 op=00 IntProperty:MaxTriggerCount
+  @05D op=01 IntProperty:MaxTriggerCount
+  @068 op=00 ObjectProperty:U
+  @06E op=00 IntProperty:MaxTriggerCount
+  @074 op=01 IntProperty:MaxTriggerCount
+  @081 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 07 7E 00 82 84 2D 01 00 87 38 37 18 07 00 2D 01 
+  0010: A0 AA A9 36 16 18 0A 00 F2 2D 01 60 0C E7 37 28 
+  0020: 16 16 0F 00 E0 61 38 37 1C A0 50 37 37 16 07 7E 
+  0030: 00 77 00 E0 61 38 37 2A 16 07 7E 00 84 96 19 00 
+  0040: E0 61 38 37 05 00 20 25 5D 35 00 01 20 25 5D 35 
+  0050: 19 00 E0 61 38 37 05 00 80 25 5D 35 00 01 80 25 
+  0060: 5D 35 16 18 16 00 9A 19 00 E0 61 38 37 05 00 80 
+  0070: 25 5D 35 00 01 80 25 5D 35 25 16 16 04 27 04 28 
+  0080: 04 3A 40 AA A9 36 
+
+===== RInteractableItem.IsCurrentlyActive flags=131074 iNative=0
+RInteractableItem.IsCurrentlyActive: 13 bytes (script array at +0x44)
+  @002 op=01 BoolProperty:mCurrentlyActivated
+  @008 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 2D 01 00 90 38 37 04 3A 60 84 38 37 
+
+===== RInteractableItem.SetGlitchesController flags=131074 iNative=0
+RInteractableItem.SetGlitchesController: 13 bytes (script array at +0x44)
+  @001 op=01 ObjectProperty:mGlitchCont
+  @006 op=00 ObjectProperty:cont
+  raw:
+  0000: 0F 01 E0 97 38 37 00 00 84 38 37 04 0B 
+
+===== RInteractableItem.GetDisplayName flags=131074 iNative=0
+RInteractableItem.GetDisplayName: 12 bytes (script array at +0x44)
+  @001 op=01 NameProperty:Name
+  @007 op=3A NameProperty:ReturnValue
+  raw:
+  0000: 04 01 A0 29 0D 23 04 3A A0 83 38 37 
+
+===== RInteractableItem.GetIsEnabled flags=131074 iNative=0
+RInteractableItem.GetIsEnabled: 13 bytes (script array at +0x44)
+  @002 op=01 BoolProperty:mIsEnabled
+  @008 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 2D 01 E0 8E 38 37 04 3A 40 83 38 37 
+
+===== RInteractableItem.SetIsEnabled flags=131074 iNative=0
+RInteractableItem.SetIsEnabled: 15 bytes (script array at +0x44)
+  @002 op=01 BoolProperty:mIsEnabled
+  @008 op=00 BoolProperty:IsEnabled
+  raw:
+  0000: 14 2D 01 E0 8E 38 37 2D 00 E0 82 38 37 04 0B 
+
+===== RInteractableItem.GetIsMaterialEnabled flags=131074 iNative=0
+RInteractableItem.GetIsMaterialEnabled: 13 bytes (script array at +0x44)
+  @002 op=01 BoolProperty:mIsMaterialEnabled
+  @008 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 2D 01 40 8F 38 37 04 3A 80 82 38 37 
+
+===== RInteractableItem.SetIsMaterialEnabled flags=131074 iNative=0
+RInteractableItem.SetIsMaterialEnabled: 15 bytes (script array at +0x44)
+  @002 op=01 BoolProperty:mIsMaterialEnabled
+  @008 op=00 BoolProperty:IsMaterialEnabled
+  raw:
+  0000: 14 2D 01 40 8F 38 37 2D 00 20 82 38 37 04 0B 
+
+===== RInteractableItem.GetIsParticleEnabled flags=131074 iNative=0
+RInteractableItem.GetIsParticleEnabled: 13 bytes (script array at +0x44)
+  @002 op=01 BoolProperty:mIsParticleEnabled
+  @008 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 2D 01 A0 8F 38 37 04 3A C0 81 38 37 
+
+===== RInteractableItem.SetIsParticleEnabled flags=131074 iNative=0
+RInteractableItem.SetIsParticleEnabled: 15 bytes (script array at +0x44)
+  @002 op=01 BoolProperty:mIsParticleEnabled
+  @008 op=00 BoolProperty:IsParticleEnabled
+  raw:
+  0000: 14 2D 01 A0 8F 38 37 2D 00 60 81 38 37 04 0B 
+
+===== RInteractableItem.GetGlitchLocation flags=131074 iNative=0
+RInteractableItem.GetGlitchLocation: 28 bytes (script array at +0x44)
+  @005 op=00 StructProperty:Location
+  @00B op=01 StructProperty:Location
+  @010 op=01 StructProperty:mGlitchOffset
+  @017 op=3A StructProperty:ReturnValue
+  raw:
+  0000: 04 D7 19 17 05 00 00 06 E7 37 00 01 00 06 E7 37 
+  0010: 01 80 97 38 37 16 04 3A 00 81 38 37 
+
+===== RInteractableItem.RegisterGlitch flags=131074 iNative=0
+RInteractableItem.RegisterGlitch: 8 bytes (script array at +0x44)
+  @003 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 28 04 3A A0 80 38 37 
+
+===== RInteractableItem.UnRegisterGlitch flags=131074 iNative=0
+RInteractableItem.UnRegisterGlitch: 8 bytes (script array at +0x44)
+  @003 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 28 04 3A 40 80 38 37 
+
+===== RInteractableItem.GetNext flags=131074 iNative=0
+RInteractableItem.GetNext: 12 bytes (script array at +0x44)
+  @001 op=01 InterfaceProperty:mNextGlitches
+  @007 op=3A InterfaceProperty:ReturnValue
+  raw:
+  0000: 04 01 20 94 38 37 04 3A E0 7F 38 37 
+
+===== RInteractableItem.GetPrev flags=131074 iNative=0
+RInteractableItem.GetPrev: 12 bytes (script array at +0x44)
+  @001 op=01 InterfaceProperty:mPrevGlitches
+  @007 op=3A InterfaceProperty:ReturnValue
+  raw:
+  0000: 04 01 C0 93 38 37 04 3A 80 7F 38 37 
+
+===== RInteractableItem.GetTop flags=131074 iNative=0
+RInteractableItem.GetTop: 119 bytes (script array at +0x44)
+  @001 op=00 InterfaceProperty:Current
+  @006 op=52 Class:MGlitchesInterface
+  @00F op=1C Function:NotEqual_InterfaceInterface
+  @014 op=00 InterfaceProperty:Current
+  @019 op=52 Class:MGlitchesInterface
+  @023 op=1C Function:EqualEqual_InterfaceInterface
+  @02A op=00 InterfaceProperty:Current
+  @030 op=00 InterfaceProperty:ReturnValue
+  @036 call GetPrev
+  @040 op=52 Class:MGlitchesInterface
+  @04B op=00 InterfaceProperty:Current
+  @052 op=00 InterfaceProperty:Current
+  @058 op=00 InterfaceProperty:ReturnValue
+  @05E call GetPrev
+  @06C op=00 InterfaceProperty:Current
+  @072 op=3A InterfaceProperty:ReturnValue
+  raw:
+  0000: 0F 00 20 7F 38 37 52 00 77 21 27 17 07 6B 00 1C 
+  0010: C0 94 8D 2B 00 20 7F 38 37 52 00 77 21 27 2A 16 
+  0020: 07 4A 00 1C 20 94 8D 2B 19 51 00 20 7F 38 37 0A 
+  0030: 00 A0 B9 30 36 00 1B 3E F1 00 00 00 00 00 00 16 
+  0040: 52 00 77 21 27 2A 16 06 6B 00 0F 00 20 7F 38 37 
+  0050: 19 51 00 20 7F 38 37 0A 00 A0 B9 30 36 00 1B 3E 
+  0060: F1 00 00 00 00 00 00 16 06 0C 00 04 00 20 7F 38 
+  0070: 37 04 3A C0 7E 38 37 
+
+===== RInteractableItem.SetCurrentlyActive flags=131074 iNative=0
+RInteractableItem.SetCurrentlyActive: 15 bytes (script array at +0x44)
+  @002 op=01 BoolProperty:mCurrentlyActivated
+  @008 op=00 BoolProperty:Activate
+  raw:
+  0000: 14 2D 01 00 90 38 37 2D 00 60 7E 38 37 04 0B 
+
+===== RInteractableItem.IsParent flags=131074 iNative=0
+RInteractableItem.IsParent: 24 bytes (script array at +0x44)
+  @001 op=1C Function:EqualEqual_InterfaceInterface
+  @006 op=01 InterfaceProperty:mPrevGlitches
+  @00B op=52 Class:MGlitchesInterface
+  @013 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 1C 20 94 8D 2B 01 C0 93 38 37 52 00 77 21 27 
+  0010: 2A 16 04 3A 00 7E 38 37 
+
+===== RInteractableItem.EnableChain flags=131074 iNative=0
+RInteractableItem.EnableChain: 284 bytes (script array at +0x44)
+  @001 op=00 InterfaceProperty:Top
+  @006 call GetTop
+  @013 op=1C Function:NotEqual_InterfaceInterface
+  @018 op=00 InterfaceProperty:Top
+  @01D op=52 Class:MGlitchesInterface
+  @026 op=00 InterfaceProperty:Top
+  @032 call SetIsEnabled
+  @03C op=00 BoolProperty:bEnabled
+  @044 op=00 InterfaceProperty:Top
+  @050 call SetCurrentlyActive
+  @05B op=00 BoolProperty:bEnabled
+  @063 op=00 InterfaceProperty:Current
+  @068 op=00 InterfaceProperty:Top
+  @070 op=1C Function:NotEqual_InterfaceInterface
+  @075 op=00 InterfaceProperty:Current
+  @07A op=52 Class:MGlitchesInterface
+  @082 op=00 InterfaceProperty:Next
+  @089 op=00 InterfaceProperty:Current
+  @08F op=00 InterfaceProperty:ReturnValue
+  @095 call GetNext
+  @0A3 op=1C Function:EqualEqual_InterfaceInterface
+  @0A8 op=00 InterfaceProperty:Next
+  @0AD op=52 Class:MGlitchesInterface
+  @0B7 op=1C Function:EqualEqual_InterfaceInterface
+  @0BC op=00 InterfaceProperty:Next
+  @0C1 op=00 InterfaceProperty:Top
+  @0D0 op=00 InterfaceProperty:Next
+  @0DC call SetIsEnabled
+  @0E6 op=00 BoolProperty:bEnabled
+  @0EE op=00 InterfaceProperty:Next
+  @0FA call SetCurrentlyActive
+  @105 op=00 BoolProperty:bEnabled
+  @10D op=00 InterfaceProperty:Current
+  @112 op=00 InterfaceProperty:Next
+  raw:
+  0000: 0F 00 E0 7C 38 37 1B 94 F2 00 00 00 00 00 00 16 
+  0010: 07 1A 01 1C C0 94 8D 2B 00 E0 7C 38 37 52 00 77 
+  0020: 21 27 2A 16 19 51 00 E0 7C 38 37 10 00 00 00 00 
+  0030: 00 00 1B 51 32 01 00 00 00 00 00 2D 00 80 7C 38 
+  0040: 37 16 19 51 00 E0 7C 38 37 12 00 00 00 00 00 00 
+  0050: 1B 80 31 01 00 00 00 00 00 81 2D 00 80 7C 38 37 
+  0060: 16 16 0F 00 40 7D 38 37 00 E0 7C 38 37 07 1A 01 
+  0070: 1C C0 94 8D 2B 00 40 7D 38 37 52 00 77 21 27 2A 
+  0080: 16 0F 00 A0 7D 38 37 19 51 00 40 7D 38 37 0A 00 
+  0090: 00 B7 30 36 00 1B 9E F0 00 00 00 00 00 00 16 07 
+  00A0: CE 00 84 1C 20 94 8D 2B 00 A0 7D 38 37 52 00 77 
+  00B0: 21 27 2A 16 18 11 00 1C 20 94 8D 2B 00 A0 7D 38 
+  00C0: 37 00 E0 7C 38 37 16 16 06 1A 01 06 0C 01 19 51 
+  00D0: 00 A0 7D 38 37 10 00 00 00 00 00 00 1B 51 32 01 
+  00E0: 00 00 00 00 00 2D 00 80 7C 38 37 16 19 51 00 A0 
+  00F0: 7D 38 37 12 00 00 00 00 00 00 1B 80 31 01 00 00 
+  0100: 00 00 00 81 2D 00 80 7C 38 37 16 16 0F 00 40 7D 
+  0110: 38 37 00 A0 7D 38 37 06 6D 00 04 0B 
+
+===== RInteractableItem.StopChain flags=131074 iNative=0
+RInteractableItem.StopChain: 174 bytes (script array at +0x44)
+  @001 op=00 InterfaceProperty:Top
+  @006 call GetTop
+  @013 op=1C Function:NotEqual_InterfaceInterface
+  @018 op=00 InterfaceProperty:Top
+  @01D op=52 Class:MGlitchesInterface
+  @026 op=00 InterfaceProperty:Top
+  @02C op=00 BoolProperty:ReturnValue
+  @032 call Toggle
+  @03E op=00 InterfaceProperty:Next
+  @043 op=00 InterfaceProperty:Top
+  @04B op=1C Function:NotEqual_InterfaceInterface
+  @050 op=00 InterfaceProperty:Next
+  @055 op=52 Class:MGlitchesInterface
+  @05D op=00 InterfaceProperty:Next
+  @064 op=00 InterfaceProperty:Next
+  @06A op=00 InterfaceProperty:ReturnValue
+  @070 call GetNext
+  @07C op=00 InterfaceProperty:Next
+  @082 op=00 BoolProperty:ReturnValue
+  @088 call Toggle
+  @096 op=1C Function:EqualEqual_InterfaceInterface
+  @09B op=00 InterfaceProperty:Next
+  @0A0 op=00 InterfaceProperty:Top
+  raw:
+  0000: 0F 00 C0 7B 38 37 1B 94 F2 00 00 00 00 00 00 16 
+  0010: 07 AC 00 1C C0 94 8D 2B 00 C0 7B 38 37 52 00 77 
+  0020: 21 27 2A 16 19 51 00 C0 7B 38 37 0B 00 E0 B5 30 
+  0030: 36 00 1B 09 45 01 00 00 00 00 00 28 16 0F 00 20 
+  0040: 7C 38 37 00 C0 7B 38 37 07 AC 00 1C C0 94 8D 2B 
+  0050: 00 20 7C 38 37 52 00 77 21 27 2A 16 0F 00 20 7C 
+  0060: 38 37 19 51 00 20 7C 38 37 0A 00 00 B7 30 36 00 
+  0070: 1B 9E F0 00 00 00 00 00 00 16 50 51 00 20 7C 38 
+  0080: 37 0B 00 E0 B5 30 36 00 1B 09 45 01 00 00 00 00 
+  0090: 00 28 16 07 A9 00 1C 20 94 8D 2B 00 20 7C 38 37 
+  00A0: 00 C0 7B 38 37 16 06 AC 00 06 48 00 04 0B 
+
+===== RInteractableItem.ResetChainActivity flags=131074 iNative=0
+RInteractableItem.ResetChainActivity: 220 bytes (script array at +0x44)
+  @001 op=00 InterfaceProperty:Top
+  @006 call GetTop
+  @013 op=1C Function:NotEqual_InterfaceInterface
+  @018 op=00 InterfaceProperty:Top
+  @01D op=52 Class:MGlitchesInterface
+  @026 op=00 InterfaceProperty:Top
+  @032 call SetCurrentlyActive
+  @03C op=00 BoolProperty:currentActivity
+  @043 op=00 InterfaceProperty:Current
+  @048 op=00 InterfaceProperty:Top
+  @050 op=1C Function:NotEqual_InterfaceInterface
+  @055 op=00 InterfaceProperty:Current
+  @05A op=52 Class:MGlitchesInterface
+  @062 op=00 InterfaceProperty:Next
+  @069 op=00 InterfaceProperty:Current
+  @06F op=00 InterfaceProperty:ReturnValue
+  @075 call GetNext
+  @083 op=1C Function:EqualEqual_InterfaceInterface
+  @088 op=00 InterfaceProperty:Next
+  @08D op=52 Class:MGlitchesInterface
+  @097 op=1C Function:EqualEqual_InterfaceInterface
+  @09C op=00 InterfaceProperty:Next
+  @0A1 op=00 InterfaceProperty:Top
+  @0B0 op=00 InterfaceProperty:Next
+  @0BC call SetCurrentlyActive
+  @0C6 op=00 BoolProperty:currentActivity
+  @0CD op=00 InterfaceProperty:Current
+  @0D2 op=00 InterfaceProperty:Next
+  raw:
+  0000: 0F 00 A0 7A 38 37 1B 94 F2 00 00 00 00 00 00 16 
+  0010: 07 DA 00 1C C0 94 8D 2B 00 A0 7A 38 37 52 00 77 
+  0020: 21 27 2A 16 19 51 00 A0 7A 38 37 10 00 00 00 00 
+  0030: 00 00 1B 80 31 01 00 00 00 00 00 2D 00 40 7A 38 
+  0040: 37 16 0F 00 00 7B 38 37 00 A0 7A 38 37 07 DA 00 
+  0050: 1C C0 94 8D 2B 00 00 7B 38 37 52 00 77 21 27 2A 
+  0060: 16 0F 00 60 7B 38 37 19 51 00 00 7B 38 37 0A 00 
+  0070: 00 B7 30 36 00 1B 9E F0 00 00 00 00 00 00 16 07 
+  0080: AE 00 84 1C 20 94 8D 2B 00 60 7B 38 37 52 00 77 
+  0090: 21 27 2A 16 18 11 00 1C 20 94 8D 2B 00 60 7B 38 
+  00A0: 37 00 A0 7A 38 37 16 16 06 DA 00 06 CC 00 19 51 
+  00B0: 00 60 7B 38 37 10 00 00 00 00 00 00 1B 80 31 01 
+  00C0: 00 00 00 00 00 2D 00 40 7A 38 37 16 0F 00 00 7B 
+  00D0: 38 37 00 60 7B 38 37 06 4D 00 04 0B 
+
+===== RInteractableItem.IsChainCurrentlyActivated flags=131074 iNative=0
+RInteractableItem.IsChainCurrentlyActivated: 234 bytes (script array at +0x44)
+  @001 op=00 InterfaceProperty:Top
+  @006 call GetTop
+  @013 op=1C Function:NotEqual_InterfaceInterface
+  @018 op=00 InterfaceProperty:Top
+  @01D op=52 Class:MGlitchesInterface
+  @026 op=00 BoolProperty:bChainCurrentlyActive
+  @02D op=00 InterfaceProperty:Top
+  @033 op=00 BoolProperty:ReturnValue
+  @039 call IsCurrentlyActive
+  @044 op=00 InterfaceProperty:Current
+  @049 op=00 InterfaceProperty:Top
+  @052 op=1C Function:NotEqual_InterfaceInterface
+  @057 op=00 InterfaceProperty:Current
+  @05C op=52 Class:MGlitchesInterface
+  @068 op=00 BoolProperty:bChainCurrentlyActive
+  @070 op=00 InterfaceProperty:Next
+  @077 op=00 InterfaceProperty:Current
+  @07D op=00 InterfaceProperty:ReturnValue
+  @083 call GetNext
+  @090 op=1C Function:EqualEqual_InterfaceInterface
+  @095 op=00 InterfaceProperty:Next
+  @09A op=00 InterfaceProperty:Top
+  @0A5 op=00 BoolProperty:bChainCurrentlyActive
+  @0AC op=00 BoolProperty:bChainCurrentlyActive
+  @0B6 op=00 InterfaceProperty:Next
+  @0BC op=00 BoolProperty:ReturnValue
+  @0C2 call IsCurrentlyActive
+  @0CE op=00 InterfaceProperty:Current
+  @0D3 op=00 InterfaceProperty:Next
+  @0DD op=00 BoolProperty:bChainCurrentlyActive
+  @0E5 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 0F 00 C0 78 38 37 1B 94 F2 00 00 00 00 00 00 16 
+  0010: 07 E2 00 1C C0 94 8D 2B 00 C0 78 38 37 52 00 77 
+  0020: 21 27 2A 16 14 2D 00 E0 79 38 37 19 51 00 C0 78 
+  0030: 38 37 0A 00 20 B2 30 36 00 1B 9F FE 00 00 00 00 
+  0040: 00 00 16 0F 00 80 79 38 37 00 C0 78 38 37 07 DB 
+  0050: 00 82 1C C0 94 8D 2B 00 80 79 38 37 52 00 77 21 
+  0060: 27 2A 16 18 09 00 81 2D 00 E0 79 38 37 16 16 0F 
+  0070: 00 20 79 38 37 19 51 00 80 79 38 37 0A 00 00 B7 
+  0080: 30 36 00 1B 9E F0 00 00 00 00 00 00 16 07 A3 00 
+  0090: 1C 20 94 8D 2B 00 20 79 38 37 00 C0 78 38 37 16 
+  00A0: 06 DB 00 14 2D 00 E0 79 38 37 84 2D 00 E0 79 38 
+  00B0: 37 18 19 00 50 51 00 20 79 38 37 0A 00 20 B2 30 
+  00C0: 36 00 1B 9F FE 00 00 00 00 00 00 16 16 0F 00 80 
+  00D0: 79 38 37 00 20 79 38 37 06 4E 00 04 2D 00 E0 79 
+  00E0: 38 37 04 28 04 3A 60 78 38 37 
+
+===== RInteractableItem.ResetChainAndToggleTop flags=131074 iNative=0
+RInteractableItem.ResetChainAndToggleTop: 254 bytes (script array at +0x44)
+  @001 op=00 InterfaceProperty:Top
+  @006 call GetTop
+  @013 op=1C Function:NotEqual_InterfaceInterface
+  @018 op=00 InterfaceProperty:Top
+  @01D op=52 Class:MGlitchesInterface
+  @026 op=00 InterfaceProperty:Top
+  @032 call SetCurrentlyActive
+  @03D op=00 BoolProperty:Activate
+  @045 op=00 InterfaceProperty:Current
+  @04A op=00 InterfaceProperty:Top
+  @052 op=1C Function:NotEqual_InterfaceInterface
+  @057 op=00 InterfaceProperty:Current
+  @05C op=52 Class:MGlitchesInterface
+  @064 op=00 InterfaceProperty:Next
+  @06B op=00 InterfaceProperty:Current
+  @071 op=00 InterfaceProperty:ReturnValue
+  @077 call GetNext
+  @085 op=1C Function:EqualEqual_InterfaceInterface
+  @08A op=00 InterfaceProperty:Next
+  @08F op=52 Class:MGlitchesInterface
+  @099 op=1C Function:EqualEqual_InterfaceInterface
+  @09E op=00 InterfaceProperty:Next
+  @0A3 op=00 InterfaceProperty:Top
+  @0B2 op=00 InterfaceProperty:Next
+  @0BE call SetCurrentlyActive
+  @0C9 op=00 BoolProperty:Activate
+  @0D1 op=00 InterfaceProperty:Current
+  @0D6 op=00 InterfaceProperty:Next
+  @0E0 op=00 InterfaceProperty:Top
+  @0E6 op=00 BoolProperty:ReturnValue
+  @0EC call Toggle
+  @0F6 op=00 BoolProperty:Activate
+  raw:
+  0000: 0F 00 40 77 38 37 1B 94 F2 00 00 00 00 00 00 16 
+  0010: 07 FC 00 1C C0 94 8D 2B 00 40 77 38 37 52 00 77 
+  0020: 21 27 2A 16 19 51 00 40 77 38 37 12 00 00 00 00 
+  0030: 00 00 1B 80 31 01 00 00 00 00 00 81 2D 00 E0 76 
+  0040: 38 37 16 16 0F 00 A0 77 38 37 00 40 77 38 37 07 
+  0050: DE 00 1C C0 94 8D 2B 00 A0 77 38 37 52 00 77 21 
+  0060: 27 2A 16 0F 00 00 78 38 37 19 51 00 A0 77 38 37 
+  0070: 0A 00 00 B7 30 36 00 1B 9E F0 00 00 00 00 00 00 
+  0080: 16 07 B0 00 84 1C 20 94 8D 2B 00 00 78 38 37 52 
+  0090: 00 77 21 27 2A 16 18 11 00 1C 20 94 8D 2B 00 00 
+  00A0: 78 38 37 00 40 77 38 37 16 16 06 DE 00 06 D0 00 
+  00B0: 19 51 00 00 78 38 37 12 00 00 00 00 00 00 1B 80 
+  00C0: 31 01 00 00 00 00 00 81 2D 00 E0 76 38 37 16 16 
+  00D0: 0F 00 A0 77 38 37 00 00 78 38 37 06 4F 00 19 51 
+  00E0: 00 40 77 38 37 10 00 E0 B5 30 36 00 1B 09 45 01 
+  00F0: 00 00 00 00 00 2D 00 E0 76 38 37 16 04 0B 
+
+===== RInteractableItem.Toggle flags=131074 iNative=0
+RInteractableItem.Toggle: 119 bytes (script array at +0x44)
+  @005 op=01 BoolProperty:mCurrentlyActivated
+  @00B op=00 BoolProperty:bActivate
+  @017 op=00 BoolProperty:bActivate
+  @023 op=01 IntProperty:mMaxLoopCount
+  @02E op=01 IntProperty:mLoopCount
+  @033 op=01 IntProperty:mMaxLoopCount
+  @04B op=01 BoolProperty:mCurrentlyActivated
+  @064 op=01 BoolProperty:mCurrentlyActivated
+  @06C op=01 BoolProperty:mCurrentlyActivated
+  @072 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 07 6A 00 F3 2D 01 00 90 38 37 2D 00 20 76 38 37 
+  0010: 16 07 54 00 82 F2 2D 00 20 76 38 37 27 16 18 1A 
+  0020: 00 84 96 01 20 97 38 37 25 16 18 0D 00 96 01 A0 
+  0030: 98 38 37 01 20 97 38 37 16 16 16 71 21 FB 9E 00 
+  0040: 00 00 00 00 00 4A 4A 4A 16 14 2D 01 00 90 38 37 
+  0050: 27 06 6A 00 71 21 4F FB 00 00 00 00 00 00 4A 4A 
+  0060: 4A 16 14 2D 01 00 90 38 37 28 04 2D 01 00 90 38 
+  0070: 37 04 3A 80 76 38 37 
+
+===== RInteractableItem.CheckForNextGlitchTransit flags=131074 iNative=0
+RInteractableItem.CheckForNextGlitchTransit: 86 bytes (script array at +0x44)
+  @014 op=1C Function:NotEqual_InterfaceInterface
+  @019 call GetNext
+  @023 op=52 Class:MGlitchesInterface
+  @049 call ResetChainAndToggleTop
+  raw:
+  0000: 07 54 00 FE 61 1C 16 21 FB 9E 00 00 00 00 00 00 
+  0010: 16 07 3B 00 1C C0 94 8D 2B 1B 9E F0 00 00 00 00 
+  0020: 00 00 16 52 00 77 21 27 2A 16 71 21 4C 46 01 00 
+  0030: 00 00 00 00 4A 4A 4A 16 06 54 00 71 21 4F FB 00 
+  0040: 00 00 00 00 00 4A 4A 4A 16 1B 14 29 01 00 00 00 
+  0050: 00 00 27 16 04 0B 
+
+===== RInteractableItem.InactivateGlitch.BeginState flags=131074 iNative=0 (state function)
+RInteractableItem.InactivateGlitch.BeginState: 38 bytes (script array at +0x44)
+  @004 op=01 IntProperty:mLoopCount
+  @009 op=01 IntProperty:mMaxLoopCount
+  @00F call UnRegisterGlitch
+  @019 call ActivateGlitchesMaterial
+  raw:
+  0000: 07 19 00 99 01 A0 98 38 37 01 20 97 38 37 16 1B 
+  0010: 0B 49 01 00 00 00 00 00 16 1B FC 9E 00 00 00 00 
+  0020: 00 00 28 16 04 0B 
+
+===== RInteractableItem.InactivateGlitch.EndState flags=131072 iNative=0 (state function)
+RInteractableItem.InactivateGlitch.EndState: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== RInteractableItem.ActivateGlitch.BeginState flags=131074 iNative=0 (state function)
+RInteractableItem.ActivateGlitch.BeginState: 31 bytes (script array at +0x44)
+  @001 op=01 FloatProperty:mCurrentTimeToSwitch
+  @00B call ActivateGlitchesMaterial
+  @017 op=01 IntProperty:mLoopCount
+  raw:
+  0000: 0F 01 40 98 38 37 1E 00 00 00 00 1B FC 9E 00 00 
+  0010: 00 00 00 00 27 16 A3 01 A0 98 38 37 16 04 0B 
+
+===== RInteractableItem.ActivateGlitch.Tick flags=131074 iNative=0 (state function)
+RInteractableItem.ActivateGlitch.Tick: 39 bytes (script array at +0x44)
+  @001 op=01 FloatProperty:mCurrentTimeToSwitch
+  @006 op=00 FloatProperty:DeltaTime
+  @010 op=01 FloatProperty:mCurrentTimeToSwitch
+  @015 op=01 FloatProperty:mTimeToSwitch
+  @01B call CheckForNextGlitchTransit
+  raw:
+  0000: B8 01 40 98 38 37 00 40 74 38 37 16 07 25 00 B1 
+  0010: 01 40 98 38 37 01 80 94 38 37 16 1B D8 C2 00 00 
+  0020: 00 00 00 00 16 04 0B 
+
+===== RInteractableItem.ActivateGlitch.EndState flags=131072 iNative=0 (state function)
+RInteractableItem.ActivateGlitch.EndState: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== RInteractableItem.TransitToNext.BeginState flags=131074 iNative=0 (state function)
+RInteractableItem.TransitToNext.BeginState: 575 bytes (script array at +0x44)
+  @001 op=00 InterfaceProperty:Next
+  @006 call GetNext
+  @013 op=1C Function:NotEqual_InterfaceInterface
+  @018 op=00 InterfaceProperty:Next
+  @01D op=52 Class:MGlitchesInterface
+  @025 op=01 FloatProperty:mBeamCurrentLength
+  @030 op=01 StructProperty:mStartPos
+  @035 call GetGlitchLocation
+  @040 op=01 StructProperty:mEndPos
+  @047 op=00 InterfaceProperty:Next
+  @04D op=00 StructProperty:ReturnValue
+  @053 call GetGlitchLocation
+  @05E op=01 StructProperty:mBeamDir
+  @065 op=01 StructProperty:mEndPos
+  @06A op=01 StructProperty:mStartPos
+  @076 op=01 BoolProperty:mIsParticleEnabled
+  @07E op=00 ObjectProperty:TransitionEmitter
+  @086 op=01 ObjectProperty:WorldInfo
+  @08C op=00 ObjectProperty:GRI
+  @092 op=01 ObjectProperty:GRI
+  @098 op=00 ObjectProperty:ObjectPool
+  @09E op=01 ObjectProperty:ObjectPool
+  @0A4 op=00 ObjectProperty:ReturnValue
+  @0AA op=1C Function:SpawnEmitter
+  @0B1 op=01 ObjectProperty:mOverrideParticle
+  @0BA op=01 ObjectProperty:mOverrideParticle
+  @0C2 op=01 ObjectProperty:mGlitchCont
+  @0C8 op=00 ObjectProperty:mLinkParticle
+  @0CE op=01 ObjectProperty:mLinkParticle
+  @0D3 op=01 StructProperty:mStartPos
+  @0E9 op=00 IntProperty:J
+  @0F3 op=00 IntProperty:J
+  @0FB op=00 ObjectProperty:TransitionEmitter
+  @101 op=00 ComponentProperty:ParticleSystemComponent
+  @107 op=01 ComponentProperty:ParticleSystemComponent
+  @10D op=00 ArrayProperty:EmitterInstances
+  @113 op=01 ArrayProperty:EmitterInstances
+  @11B op=00 ObjectProperty:TransitionEmitter
+  @121 op=00 ComponentProperty:ParticleSystemComponent
+  @127 op=01 ComponentProperty:ParticleSystemComponent
+  @133 op=1C Function:SetBeamSourcePoint
+  @138 op=00 IntProperty:J
+  @13D op=01 StructProperty:mStartPos
+  @146 op=00 ObjectProperty:TransitionEmitter
+  @14C op=00 ComponentProperty:ParticleSystemComponent
+  @152 op=01 ComponentProperty:ParticleSystemComponent
+  @15E op=1C Function:SetBeamSourceTangent
+  @163 op=00 IntProperty:J
+  @168 op=01 StructProperty:mBeamDir
+  @171 op=00 ObjectProperty:TransitionEmitter
+  @177 op=00 ComponentProperty:ParticleSystemComponent
+  @17D op=01 ComponentProperty:ParticleSystemComponent
+  @189 op=1C Function:SetBeamTargetPoint
+  @18E op=00 IntProperty:J
+  @193 op=01 StructProperty:mStartPos
+  @19C op=00 ObjectProperty:TransitionEmitter
+  @1A2 op=00 ComponentProperty:ParticleSystemComponent
+  @1A8 op=01 ComponentProperty:ParticleSystemComponent
+  @1B4 op=1C Function:SetBeamTargetTangent
+  @1B9 op=00 IntProperty:J
+  @1BF op=01 StructProperty:mBeamDir
+  @1C8 op=00 IntProperty:J
+  @1D3 op=00 ObjectProperty:TransitionEmitter
+  @1D9 op=00 ComponentProperty:ParticleSystemComponent
+  @1DF op=01 ComponentProperty:ParticleSystemComponent
+  @1EB op=1C Function:ActivateSystem
+  @1F4 op=01 ComponentProperty:mTransitionParticle
+  @1FA op=00 ObjectProperty:TransitionEmitter
+  @200 op=00 ComponentProperty:ParticleSystemComponent
+  @206 op=01 ComponentProperty:ParticleSystemComponent
+  @20C op=01 StructProperty:mTransitSnd
+  @211 op=1C Function:StartAudioEvent
+  @218 op=01 ObjectProperty:mSpecificTransitSound
+  @221 op=01 ObjectProperty:mSpecificTransitSound
+  @229 op=01 ObjectProperty:mGlitchCont
+  @22F op=00 ObjectProperty:mDefTransitSound
+  @235 op=01 ObjectProperty:mDefTransitSound
+  raw:
+  0000: 0F 00 C0 72 38 37 1B 9E F0 00 00 00 00 00 00 16 
+  0010: 07 3D 02 1C C0 94 8D 2B 00 C0 72 38 37 52 00 77 
+  0020: 21 27 2A 16 0F 01 40 9B 38 37 1E 00 00 00 00 0F 
+  0030: 01 20 9A 38 37 1B 62 EF 00 00 00 00 00 00 16 0F 
+  0040: 01 80 9A 38 37 19 51 00 C0 72 38 37 0A 00 C0 AB 
+  0050: 30 36 00 1B 62 EF 00 00 00 00 00 00 16 0F 01 E0 
+  0060: 9A 38 37 E2 D8 01 80 9A 38 37 01 20 9A 38 37 16 
+  0070: 16 07 0B 02 F2 2D 01 A0 8F 38 37 27 16 0F 00 80 
+  0080: 73 38 37 19 19 19 01 00 39 E7 37 05 00 80 1F 4A 
+  0090: 35 00 01 80 1F 4A 35 05 00 00 4B 66 35 00 01 00 
+  00A0: 4B 66 35 3E 00 20 A9 12 36 00 1C E0 7E 0A 36 45 
+  00B0: 77 01 00 96 38 37 2A 16 05 00 01 00 96 38 37 12 
+  00C0: 00 19 01 E0 97 38 37 05 00 60 AB 30 36 00 01 60 
+  00D0: AB 30 36 01 20 9A 38 37 22 00 00 00 00 00 00 00 
+  00E0: 00 01 00 00 00 4A 4A 16 0F 00 20 73 38 37 25 07 
+  00F0: D1 01 96 00 20 73 38 37 36 19 19 00 80 73 38 37 
+  0100: 05 00 60 C9 24 38 00 01 60 C9 24 38 05 00 40 14 
+  0110: 1F 38 00 01 40 14 1F 38 16 19 19 00 80 73 38 37 
+  0120: 05 00 60 C9 24 38 00 01 60 C9 24 38 11 00 00 00 
+  0130: 00 00 00 1C A0 F0 21 38 00 20 73 38 37 01 20 9A 
+  0140: 38 37 25 16 19 19 00 80 73 38 37 05 00 60 C9 24 
+  0150: 38 00 01 60 C9 24 38 11 00 00 00 00 00 00 1C 60 
+  0160: EF 21 38 00 20 73 38 37 01 E0 9A 38 37 25 16 19 
+  0170: 19 00 80 73 38 37 05 00 60 C9 24 38 00 01 60 C9 
+  0180: 24 38 11 00 00 00 00 00 00 1C 20 EE 21 38 00 20 
+  0190: 73 38 37 01 20 9A 38 37 25 16 19 19 00 80 73 38 
+  01A0: 37 05 00 60 C9 24 38 00 01 60 C9 24 38 13 00 00 
+  01B0: 00 00 00 00 1C E0 EC 21 38 00 20 73 38 37 D3 01 
+  01C0: E0 9A 38 37 16 25 16 A5 00 20 73 38 37 16 06 EF 
+  01D0: 00 19 19 00 80 73 38 37 05 00 60 C9 24 38 00 01 
+  01E0: 60 C9 24 38 08 00 00 00 00 00 00 1C 40 92 1B 38 
+  01F0: 4A 4A 16 0F 01 C0 99 38 37 19 00 80 73 38 37 05 
+  0200: 00 60 C9 24 38 00 01 60 C9 24 38 0F 01 60 99 38 
+  0210: 37 1C 80 11 E6 37 45 77 01 A0 95 38 37 2A 16 05 
+  0220: 00 01 A0 95 38 37 12 00 19 01 E0 97 38 37 05 00 
+  0230: 00 AB 30 36 00 01 00 AB 30 36 4A 4A 16 04 0B 
+
+===== RInteractableItem.TransitToNext.Tick flags=131074 iNative=0 (state function)
+RInteractableItem.TransitToNext.Tick: 207 bytes (script array at +0x44)
+  @001 op=01 FloatProperty:mBeamCurrentLength
+  @007 op=01 FloatProperty:mTransitionSpeed
+  @00C op=00 FloatProperty:DeltaTime
+  @014 op=00 StructProperty:NextEnd
+  @01A op=01 StructProperty:mStartPos
+  @020 op=01 FloatProperty:mBeamCurrentLength
+  @025 op=01 StructProperty:mBeamDir
+  @031 op=01 BoolProperty:mIsParticleEnabled
+  @039 op=00 IntProperty:J
+  @043 op=00 IntProperty:J
+  @04A op=01 ComponentProperty:mTransitionParticle
+  @050 op=00 ArrayProperty:EmitterInstances
+  @056 op=01 ArrayProperty:EmitterInstances
+  @05D op=01 ComponentProperty:mTransitionParticle
+  @069 op=1C Function:SetBeamTargetPoint
+  @06E op=00 IntProperty:J
+  @073 op=00 StructProperty:NextEnd
+  @07B op=00 IntProperty:J
+  @08A op=00 StructProperty:NextEnd
+  @08F op=01 StructProperty:mEndPos
+  @095 op=01 StructProperty:mBeamDir
+  @0B1 call GetNext
+  @0BC op=00 BoolProperty:ReturnValue
+  @0C2 call Toggle
+  raw:
+  0000: B8 01 40 9B 38 37 AB 01 C0 96 38 37 00 40 71 38 
+  0010: 37 16 16 0F 00 00 72 38 37 D7 01 20 9A 38 37 D5 
+  0020: 01 40 9B 38 37 01 E0 9A 38 37 16 16 07 84 00 F2 
+  0030: 2D 01 A0 8F 38 37 27 16 0F 00 A0 71 38 37 25 07 
+  0040: 84 00 96 00 A0 71 38 37 36 19 01 C0 99 38 37 05 
+  0050: 00 40 14 1F 38 00 01 40 14 1F 38 16 19 01 C0 99 
+  0060: 38 37 11 00 00 00 00 00 00 1C 20 EE 21 38 00 A0 
+  0070: 71 38 37 00 00 72 38 37 25 16 A5 00 A0 71 38 37 
+  0080: 16 06 3F 00 07 CD 00 B1 DB D8 00 00 72 38 37 01 
+  0090: 80 9A 38 37 16 01 E0 9A 38 37 16 1E 00 00 00 00 
+  00A0: 16 71 21 4F FB 00 00 00 00 00 00 4A 4A 4A 16 19 
+  00B0: 51 1B 9E F0 00 00 00 00 00 00 16 0B 00 E0 B5 30 
+  00C0: 36 00 1B 09 45 01 00 00 00 00 00 27 16 04 0B 
+
+===== RInteractableItem.TransitToNext.EndState flags=131074 iNative=0 (state function)
+RInteractableItem.TransitToNext.EndState: 56 bytes (script array at +0x44)
+  @001 op=01 FloatProperty:mBeamCurrentLength
+  @010 op=01 BoolProperty:mIsParticleEnabled
+  @018 op=01 ComponentProperty:mTransitionParticle
+  @024 op=1C Function:DeactivateSystem
+  @02A op=1C Function:StopAudioEvent
+  @02F op=01 StructProperty:mTransitSnd
+  raw:
+  0000: 0F 01 40 9B 38 37 1E 00 00 00 00 07 36 00 F2 2D 
+  0010: 01 A0 8F 38 37 27 16 19 01 C0 99 38 37 06 00 00 
+  0020: 00 00 00 00 1C 60 F9 21 38 16 1C 40 10 E6 37 01 
+  0030: 60 99 38 37 4A 16 04 0B 
+
+===== RInteractableItem.ActivateGlitchesMaterial flags=131074 iNative=0
+RInteractableItem.ActivateGlitchesMaterial: 625 bytes (script array at +0x44)
+  @005 op=01 BoolProperty:mCurrentlyActivated
+  @00B op=00 BoolProperty:ActivateMat
+  @015 op=00 BoolProperty:ActivateMat
+  @01B op=01 StructProperty:mGlitchSnd
+  @020 op=1C Function:StartAudioEvent
+  @027 op=01 ObjectProperty:mSpecificGlitchSound
+  @030 op=01 ObjectProperty:mSpecificGlitchSound
+  @038 op=01 ObjectProperty:mGlitchCont
+  @03E op=00 ObjectProperty:mDefGlitchSound
+  @044 op=01 ObjectProperty:mDefGlitchSound
+  @050 op=01 BoolProperty:mIsMaterialEnabled
+  @056 op=01 ComponentProperty:StaticMeshComponent
+  @062 op=1C Function:SetDepthPriorityGroup
+  @06B op=00 IntProperty:Index
+  @075 op=00 IntProperty:Index
+  @07B op=01 ComponentProperty:StaticMeshComponent
+  @081 op=00 IntProperty:ReturnValue
+  @087 op=1C Function:GetNumElements
+  @090 op=00 IntProperty:Index
+  @095 op=01 ArrayProperty:mRefMaterial
+  @09B op=01 ComponentProperty:StaticMeshComponent
+  @0A1 op=00 ObjectProperty:ReturnValue
+  @0A7 op=1C Function:GetMaterial
+  @0AC op=00 IntProperty:Index
+  @0B8 op=00 IntProperty:Index
+  @0BD op=01 ArrayProperty:mRefMaterial
+  @0C3 op=00 ObjectProperty:ReturnValue
+  @0C9 op=1C Function:GetMaterial
+  @0D0 op=00 BoolProperty:bUsedWithVertexLighting
+  @0D7 op=01 BoolProperty:bUsedWithVertexLighting
+  @0DD op=00 ObjectProperty:GlitchesMat
+  @0E4 op=01 ObjectProperty:mSpecificMaterial
+  @0ED op=01 ObjectProperty:mSpecificMaterial
+  @0F5 op=01 ObjectProperty:mGlitchCont
+  @0FB op=00 ObjectProperty:mDefGlitchVertexLitMat
+  @101 op=01 ObjectProperty:mDefGlitchVertexLitMat
+  @10A op=00 ObjectProperty:GlitchesMat
+  @111 op=01 ObjectProperty:mSpecificMaterial
+  @11A op=01 ObjectProperty:mSpecificMaterial
+  @122 op=01 ObjectProperty:mGlitchCont
+  @128 op=00 ObjectProperty:mDefGlitchMat
+  @12E op=01 ObjectProperty:mDefGlitchMat
+  @134 op=01 ComponentProperty:StaticMeshComponent
+  @140 op=1C Function:SetMaterial
+  @145 op=00 IntProperty:Index
+  @14A op=00 ObjectProperty:GlitchesMat
+  @151 op=00 IntProperty:Index
+  @15E op=01 ObjectProperty:mEmitterVFX
+  @166 op=01 ObjectProperty:EmitterVFXInstance
+  @16E op=01 ObjectProperty:WorldInfo
+  @174 op=00 ObjectProperty:GRI
+  @17A op=01 ObjectProperty:GRI
+  @180 op=00 ObjectProperty:ObjectPool
+  @186 op=01 ObjectProperty:ObjectPool
+  @18C op=00 ObjectProperty:ReturnValue
+  @192 op=1C Function:SpawnEmitter
+  @197 op=01 ObjectProperty:mEmitterVFX
+  @19C op=01 StructProperty:Location
+  @1B4 op=1C Function:StopAudioEvent
+  @1B9 op=01 StructProperty:mGlitchSnd
+  @1C4 op=01 BoolProperty:mIsMaterialEnabled
+  @1CA op=01 ComponentProperty:StaticMeshComponent
+  @1D6 op=1C Function:SetDepthPriorityGroup
+  @1DF op=00 IntProperty:Index
+  @1E9 op=00 IntProperty:Index
+  @1EF op=01 ComponentProperty:StaticMeshComponent
+  @1F5 op=00 IntProperty:ReturnValue
+  @1FB op=1C Function:GetNumElements
+  @203 op=01 ComponentProperty:StaticMeshComponent
+  @20F op=1C Function:SetMaterial
+  @214 op=00 IntProperty:Index
+  @21A op=00 IntProperty:Index
+  @21F op=01 ArrayProperty:mRefMaterial
+  @226 op=00 IntProperty:Index
+  @230 op=01 ArrayProperty:mRefMaterial
+  @237 op=01 ArrayProperty:mRefMaterial
+  @241 op=01 ObjectProperty:EmitterVFXInstance
+  @24A op=01 ObjectProperty:EmitterVFXInstance
+  @250 op=00 ComponentProperty:ParticleSystemComponent
+  @256 op=01 ComponentProperty:ParticleSystemComponent
+  @262 op=1C Function:DeactivateSystem
+  @269 op=01 ObjectProperty:EmitterVFXInstance
+  raw:
+  0000: 07 6F 02 F3 2D 01 00 90 38 37 2D 00 C0 6F 38 37 
+  0010: 16 07 B4 01 2D 00 C0 6F 38 37 0F 01 00 99 38 37 
+  0020: 1C 80 11 E6 37 45 77 01 40 95 38 37 2A 16 05 00 
+  0030: 01 40 95 38 37 12 00 19 01 E0 97 38 37 05 00 20 
+  0040: A6 30 36 00 01 20 A6 30 36 4A 4A 16 07 5A 01 2D 
+  0050: 01 40 8F 38 37 19 01 E0 2E 27 38 08 00 00 00 00 
+  0060: 00 00 1C 80 75 5E 35 24 01 16 0F 00 20 70 38 37 
+  0070: 25 07 5A 01 96 00 20 70 38 37 19 01 E0 2E 27 38 
+  0080: 06 00 00 7E 16 38 00 1C A0 F0 1B 38 16 16 0F 10 
+  0090: 00 20 70 38 37 01 00 9C 38 37 19 01 E0 2E 27 38 
+  00A0: 0B 00 80 7F 16 38 00 1C 80 F2 1B 38 00 20 70 38 
+  00B0: 37 16 07 09 01 19 19 10 00 20 70 38 37 01 00 9C 
+  00C0: 38 37 06 00 E0 F1 1F 38 00 1C C0 4E 1A 38 16 06 
+  00D0: 00 40 B9 1F 38 00 2D 01 40 B9 1F 38 0F 00 80 70 
+  00E0: 38 37 45 77 01 E0 94 38 37 2A 16 05 00 01 E0 94 
+  00F0: 38 37 12 00 19 01 E0 97 38 37 05 00 C0 A5 30 36 
+  0100: 00 01 C0 A5 30 36 06 33 01 0F 00 80 70 38 37 45 
+  0110: 77 01 E0 94 38 37 2A 16 05 00 01 E0 94 38 37 12 
+  0120: 00 19 01 E0 97 38 37 05 00 60 A5 30 36 00 01 60 
+  0130: A5 30 36 19 01 E0 2E 27 38 10 00 00 00 00 00 00 
+  0140: 1C E0 F1 1B 38 00 20 70 38 37 00 80 70 38 37 16 
+  0150: A3 00 20 70 38 37 16 06 71 00 07 B1 01 77 01 60 
+  0160: 96 38 37 2A 16 0F 01 60 93 38 37 19 19 19 01 00 
+  0170: 39 E7 37 05 00 80 1F 4A 35 00 01 80 1F 4A 35 05 
+  0180: 00 00 4B 66 35 00 01 00 4B 66 35 1F 00 20 A9 12 
+  0190: 36 00 1C E0 7E 0A 36 01 60 96 38 37 01 00 06 E7 
+  01A0: 37 22 00 00 00 00 00 00 00 00 01 00 00 00 4A 4A 
+  01B0: 16 06 6F 02 1C 40 10 E6 37 01 00 99 38 37 4A 16 
+  01C0: 07 3D 02 2D 01 40 8F 38 37 19 01 E0 2E 27 38 08 
+  01D0: 00 00 00 00 00 00 1C 80 75 5E 35 24 01 16 0F 00 
+  01E0: 20 70 38 37 25 07 2F 02 96 00 20 70 38 37 19 01 
+  01F0: E0 2E 27 38 06 00 00 7E 16 38 00 1C A0 F0 1B 38 
+  0200: 16 16 19 01 E0 2E 27 38 16 00 00 00 00 00 00 1C 
+  0210: E0 F1 1B 38 00 20 70 38 37 10 00 20 70 38 37 01 
+  0220: 00 9C 38 37 16 A3 00 20 70 38 37 16 06 E5 01 40 
+  0230: 01 00 9C 38 37 25 36 01 00 9C 38 37 16 07 6F 02 
+  0240: 77 01 60 93 38 37 2A 16 19 19 01 60 93 38 37 05 
+  0250: 00 60 C9 24 38 00 01 60 C9 24 38 06 00 00 00 00 
+  0260: 00 00 1C 60 F9 21 38 16 0F 01 60 93 38 37 2A 04 
+  0270: 0B 
+
+===== RInteractableItem.PostBeginPlay flags=131074 iNative=0
+RInteractableItem.PostBeginPlay: 94 bytes (script array at +0x44)
+  @004 op=01 FloatProperty:ExtraAutoTargetRange
+  @011 op=01 ComponentProperty:PlayerInteractions
+  @017 op=00 FloatProperty:MaxDistOfTargetPointFromOrigin
+  @01D op=01 FloatProperty:MaxDistOfTargetPointFromOrigin
+  @022 op=01 FloatProperty:ExtraAutoTargetRange
+  @027 call RegisterGlitch
+  @033 op=01 ObjectProperty:WorldInfo
+  @039 op=00 ObjectProperty:GRI
+  @03F op=01 ObjectProperty:GRI
+  @04B call AddXrayActor
+  @056 op=1C Function:PostBeginPlay
+  raw:
+  0000: 07 27 00 B1 01 C0 21 AB 36 1E 00 00 00 00 16 0F 
+  0010: 19 01 00 93 38 37 05 00 E0 22 23 38 00 01 E0 22 
+  0020: 23 38 01 C0 21 AB 36 1B 9F 27 01 00 00 00 00 00 
+  0030: 16 50 19 01 00 39 E7 37 05 00 80 1F 4A 35 00 01 
+  0040: 80 1F 4A 35 0B 00 00 00 00 00 00 1B 46 A0 00 00 
+  0050: 00 00 00 00 17 16 1C 60 68 E6 37 16 04 0B 
+
+===== RInteractableItem.PreStreamOut flags=133122 iNative=0
+RInteractableItem.PreStreamOut: 45 bytes (script array at +0x44)
+  @002 op=01 ObjectProperty:WorldInfo
+  @008 op=00 ObjectProperty:GRI
+  @00E op=01 ObjectProperty:GRI
+  @01A call RemoveXrayActor
+  @025 op=1C Function:PreStreamOut
+  raw:
+  0000: 50 19 01 00 39 E7 37 05 00 80 1F 4A 35 00 01 80 
+  0010: 1F 4A 35 0B 00 00 00 00 00 00 1B 88 28 01 00 00 
+  0020: 00 00 00 17 16 1C C0 21 E6 37 16 04 0B 
+
+===== RInteractableItem.Destroyed flags=133122 iNative=0
+RInteractableItem.Destroyed: 45 bytes (script array at +0x44)
+  @002 op=01 ObjectProperty:WorldInfo
+  @008 op=00 ObjectProperty:GRI
+  @00E op=01 ObjectProperty:GRI
+  @01A call RemoveXrayActor
+  @025 op=1C Function:Destroyed
+  raw:
+  0000: 50 19 01 00 39 E7 37 05 00 80 1F 4A 35 00 01 80 
+  0010: 1F 4A 35 0B 00 00 00 00 00 00 1B 88 28 01 00 00 
+  0020: 00 00 00 17 16 1C 00 9B E6 37 16 04 0B 
+
+===== RInteractableItem.GetUpperPrompt flags=131075 iNative=0
+RInteractableItem.GetUpperPrompt: 18 bytes (script array at +0x44)
+  @001 op=1C Function:GetLocalised
+  @006 op=01 StrProperty:UpperDisplayString
+  @00D op=3A StrProperty:ReturnValue
+  raw:
+  0000: 04 1C 60 BD 8D 2B 01 40 92 38 37 16 04 3A 00 6F 
+  0010: 38 37 
+
+===== RInteractableItem.SetInvestigateHighlighted flags=133122 iNative=0
+RInteractableItem.SetInvestigateHighlighted: 290 bytes (script array at +0x44)
+  @004 op=00 BoolProperty:On
+  @00B op=01 BoolProperty:bCurrentInvestigateHightlighted
+  @012 op=01 ComponentProperty:StaticMeshComponent
+  @01E op=1C Function:SetDepthPriorityGroup
+  @027 op=00 IntProperty:Index
+  @031 op=00 IntProperty:Index
+  @037 op=01 ComponentProperty:StaticMeshComponent
+  @03D op=00 IntProperty:ReturnValue
+  @043 op=1C Function:GetNumElements
+  @04C op=00 IntProperty:Index
+  @051 op=01 ArrayProperty:OldMaterials
+  @057 op=01 ComponentProperty:StaticMeshComponent
+  @05D op=00 ObjectProperty:ReturnValue
+  @063 op=1C Function:GetMaterial
+  @068 op=00 IntProperty:Index
+  @06F op=01 ComponentProperty:StaticMeshComponent
+  @07B op=1C Function:SetMaterial
+  @080 op=00 IntProperty:Index
+  @085 op=00 ObjectProperty:highMat
+  @08C op=00 IntProperty:Index
+  @09D op=00 BoolProperty:On
+  @0A6 op=01 BoolProperty:bCurrentInvestigateHightlighted
+  @0AD op=01 ComponentProperty:StaticMeshComponent
+  @0B9 op=1C Function:SetDepthPriorityGroup
+  @0C2 op=00 IntProperty:Index
+  @0CC op=00 IntProperty:Index
+  @0D2 op=01 ComponentProperty:StaticMeshComponent
+  @0D8 op=00 IntProperty:ReturnValue
+  @0DE op=1C Function:GetNumElements
+  @0E6 op=01 ComponentProperty:StaticMeshComponent
+  @0F2 op=1C Function:SetMaterial
+  @0F7 op=00 IntProperty:Index
+  @0FD op=00 IntProperty:Index
+  @102 op=01 ArrayProperty:OldMaterials
+  @109 op=00 IntProperty:Index
+  @113 op=01 ArrayProperty:OldMaterials
+  @11A op=01 ArrayProperty:OldMaterials
+  raw:
+  0000: 07 98 00 2D 00 40 6E 38 37 14 2D 01 00 36 E7 37 
+  0010: 27 19 01 E0 2E 27 38 08 00 00 00 00 00 00 1C 80 
+  0020: 75 5E 35 24 02 16 0F 00 A0 6E 38 37 25 07 95 00 
+  0030: 96 00 A0 6E 38 37 19 01 E0 2E 27 38 06 00 00 7E 
+  0040: 16 38 00 1C A0 F0 1B 38 16 16 0F 10 00 A0 6E 38 
+  0050: 37 01 C0 9C 38 37 19 01 E0 2E 27 38 0B 00 80 7F 
+  0060: 16 38 00 1C 80 F2 1B 38 00 A0 6E 38 37 16 19 01 
+  0070: E0 2E 27 38 10 00 00 00 00 00 00 1C E0 F1 1B 38 
+  0080: 00 A0 6E 38 37 00 E0 6D 38 37 16 A3 00 A0 6E 38 
+  0090: 37 16 06 2D 00 06 20 01 07 20 01 F2 2D 00 40 6E 
+  00A0: 38 37 28 16 14 2D 01 00 36 E7 37 28 19 01 E0 2E 
+  00B0: 27 38 08 00 00 00 00 00 00 1C 80 75 5E 35 24 01 
+  00C0: 16 0F 00 A0 6E 38 37 25 07 12 01 96 00 A0 6E 38 
+  00D0: 37 19 01 E0 2E 27 38 06 00 00 7E 16 38 00 1C A0 
+  00E0: F0 1B 38 16 16 19 01 E0 2E 27 38 16 00 00 00 00 
+  00F0: 00 00 1C E0 F1 1B 38 00 A0 6E 38 37 10 00 A0 6E 
+  0100: 38 37 01 C0 9C 38 37 16 A3 00 A0 6E 38 37 16 06 
+  0110: C8 00 40 01 C0 9C 38 37 25 36 01 C0 9C 38 37 16 
+  0120: 04 0B 
+
+===== RInteractableItem.GetPrompt flags=131330 iNative=0
+RInteractableItem.GetPrompt: 110 bytes (script array at +0x44)
+  @005 op=01 BoolProperty:bDisallowDuringCombat
+  @00F op=01 ObjectProperty:WorldInfo
+  @015 op=00 ObjectProperty:GRI
+  @01B op=01 ObjectProperty:GRI
+  @021 op=00 BoolProperty:ReturnValue
+  @027 op=1C Function:IsBatmanInCombat
+  @02F op=1C Function:GetLocalisedString
+  @05D op=1C Function:GetLocalised
+  @062 op=01 StrProperty:Prompt
+  @069 op=3A StrProperty:ReturnValue
+  raw:
+  0000: 07 5C 00 82 2D 01 C0 8D 38 37 18 21 00 19 19 01 
+  0010: 00 39 E7 37 05 00 80 1F 4A 35 00 01 80 1F 4A 35 
+  0020: 06 00 E0 10 66 35 00 1C 60 A4 08 36 16 16 04 1C 
+  0030: C0 BC 8D 2B 1F 46 72 6F 6E 74 65 6E 64 00 1F 48 
+  0040: 65 6C 70 54 65 78 74 00 1F 43 6C 65 61 72 54 68 
+  0050: 65 41 72 65 61 54 68 75 67 73 00 16 04 1C 60 BD 
+  0060: 8D 2B 01 20 85 38 37 16 04 3A 80 6D 38 37 
+
+===== RInteractableItem.GetUsedEvent flags=131075 iNative=0
+RInteractableItem.GetUsedEvent: 91 bytes (script array at +0x44)
+  @001 op=00 IntProperty:Idx
+  @00B op=00 IntProperty:Idx
+  @011 op=01 ArrayProperty:GeneratedEvents
+  @01B op=2E Class:SeqEvent_Used
+  @021 op=00 IntProperty:Idx
+  @026 op=01 ArrayProperty:GeneratedEvents
+  @02C op=00 BoolProperty:bEnabled
+  @033 op=01 BoolProperty:bEnabled
+  @039 op=2E Class:SeqEvent_Used
+  @03F op=00 IntProperty:Idx
+  @044 op=01 ArrayProperty:GeneratedEvents
+  @04A op=00 IntProperty:Idx
+  @056 op=3A ObjectProperty:ReturnValue
+  raw:
+  0000: 0F 00 C0 6C 38 37 25 07 53 00 96 00 C0 6C 38 37 
+  0010: 36 01 80 4C E7 37 16 07 49 00 19 2E 80 65 89 2B 
+  0020: 10 00 C0 6C 38 37 01 80 4C E7 37 06 00 E0 25 5D 
+  0030: 35 00 2D 01 E0 25 5D 35 04 2E 80 65 89 2B 10 00 
+  0040: C0 6C 38 37 01 80 4C E7 37 A5 00 C0 6C 38 37 16 
+  0050: 06 07 00 04 2A 04 3A 60 6C 38 37 
+
+===== RInteractableItem.Interact flags=8519938 iNative=0
+RInteractableItem.Interact: 430 bytes (script array at +0x44)
+  @005 op=01 BoolProperty:bDisallowDuringCombat
+  @00F op=01 ObjectProperty:WorldInfo
+  @015 op=00 ObjectProperty:GRI
+  @01B op=01 ObjectProperty:GRI
+  @021 op=00 BoolProperty:ReturnValue
+  @027 op=1C Function:IsBatmanInCombat
+  @034 op=01 BoolProperty:bDisallowWhenUnderChopperAttack
+  @03D op=00 ObjectProperty:PC
+  @043 op=00 BoolProperty:ReturnValue
+  @049 op=1C Function:DoesAggressiveHelicopterPreventAction
+  @050 op=00 ObjectProperty:PC
+  @05C op=1C Function:SetOverridePromptForAggressiveHelicopter
+  @064 call UsedBy
+  @06E op=00 ObjectProperty:PC
+  @074 op=00 ObjectProperty:Pawn
+  @07A op=01 ObjectProperty:Pawn
+  @084 op=01 ObjectProperty:InteractMove
+  @08F op=01 ObjectProperty:InteractMoveReference
+  @097 op=35 StructProperty:Location
+  @09B op=36 ScriptStruct:EnvironmentSpecialMoveLocator
+  @0A2 op=00 StructProperty:Loc
+  @0A8 op=01 ObjectProperty:InteractMoveReference
+  @0AE op=00 StructProperty:Location
+  @0B4 op=01 StructProperty:Location
+  @0BA op=35 StructProperty:Normal
+  @0BE op=36 ScriptStruct:EnvironmentSpecialMoveLocator
+  @0C5 op=00 StructProperty:Loc
+  @0CE op=01 ObjectProperty:InteractMoveReference
+  @0D4 op=00 StructProperty:Rotation
+  @0DA op=01 StructProperty:Rotation
+  @0E1 op=35 FloatProperty:Distance
+  @0E5 op=36 ScriptStruct:EnvironmentSpecialMoveLocator
+  @0EC op=00 StructProperty:Loc
+  @0F4 op=01 ObjectProperty:InteractMoveReference
+  @0FA op=00 StructProperty:Location
+  @100 op=01 StructProperty:Location
+  @106 op=00 ObjectProperty:PC
+  @10C op=00 StructProperty:Location
+  @112 op=01 StructProperty:Location
+  @11D op=35 StructProperty:Location
+  @121 op=36 ScriptStruct:EnvironmentSpecialMoveLocator
+  @128 op=00 StructProperty:Loc
+  @12D op=01 StructProperty:Location
+  @133 op=35 StructProperty:Normal
+  @137 op=36 ScriptStruct:EnvironmentSpecialMoveLocator
+  @13E op=00 StructProperty:Loc
+  @146 op=01 StructProperty:Rotation
+  @14D op=35 FloatProperty:Distance
+  @151 op=36 ScriptStruct:EnvironmentSpecialMoveLocator
+  @158 op=00 StructProperty:Loc
+  @15F op=01 StructProperty:Location
+  @165 op=00 ObjectProperty:PC
+  @16B op=00 StructProperty:Location
+  @171 op=01 StructProperty:Location
+  @179 op=35 ObjectProperty:ActorInstance
+  @17D op=36 ScriptStruct:EnvironmentSpecialMoveLocator
+  @184 op=00 StructProperty:Loc
+  @18B op=01 ObjectProperty:InteractMove
+  @197 call TriggerSpecialMove
+  @1A0 op=00 ObjectProperty:PC
+  @1A5 op=00 StructProperty:Loc
+  raw:
+  0000: 07 30 00 82 2D 01 C0 8D 38 37 18 21 00 19 19 01 
+  0010: 00 39 E7 37 05 00 80 1F 4A 35 00 01 80 1F 4A 35 
+  0020: 06 00 E0 10 66 35 00 1C 60 A4 08 36 16 16 04 0B 
+  0030: 07 64 00 2D 01 60 8D 38 37 07 64 00 19 00 40 6B 
+  0040: 38 37 06 00 60 93 23 36 00 1C 20 62 22 36 16 19 
+  0050: 00 40 6B 38 37 06 00 00 00 00 00 00 1C E0 60 22 
+  0060: 36 16 04 0B 1B 95 8A 00 00 00 00 00 00 19 00 40 
+  0070: 6B 38 37 05 00 20 10 5D 35 00 01 20 10 5D 35 16 
+  0080: 07 AC 01 77 01 20 91 38 37 2A 16 07 1C 01 77 01 
+  0090: 80 91 38 37 2A 16 0F 35 80 16 3A 36 80 5C 1D 36 
+  00A0: 00 01 00 A0 6B 38 37 19 01 80 91 38 37 05 00 00 
+  00B0: 06 E7 37 00 01 00 06 E7 37 0F 35 20 16 3A 36 80 
+  00C0: 5C 1D 36 00 01 00 A0 6B 38 37 D3 38 39 19 01 80 
+  00D0: 91 38 37 05 00 60 06 E7 37 00 01 60 06 E7 37 16 
+  00E0: 0F 35 20 E5 1F 36 80 5C 1D 36 00 01 00 A0 6B 38 
+  00F0: 37 E1 D8 19 01 80 91 38 37 05 00 00 06 E7 37 00 
+  0100: 01 00 06 E7 37 19 00 40 6B 38 37 05 00 00 06 E7 
+  0110: 37 00 01 00 06 E7 37 16 16 06 78 01 0F 35 80 16 
+  0120: 3A 36 80 5C 1D 36 00 01 00 A0 6B 38 37 01 00 06 
+  0130: E7 37 0F 35 20 16 3A 36 80 5C 1D 36 00 01 00 A0 
+  0140: 6B 38 37 D3 38 39 01 60 06 E7 37 16 0F 35 20 E5 
+  0150: 1F 36 80 5C 1D 36 00 01 00 A0 6B 38 37 E1 D8 01 
+  0160: 00 06 E7 37 19 00 40 6B 38 37 05 00 00 06 E7 37 
+  0170: 00 01 00 06 E7 37 16 16 0F 35 00 15 3A 36 80 5C 
+  0180: 1D 36 00 01 00 A0 6B 38 37 17 19 01 20 91 38 37 
+  0190: 15 00 00 00 00 00 00 1B 14 4B 00 00 00 00 00 00 
+  01A0: 00 40 6B 38 37 00 A0 6B 38 37 4A 16 04 0B 
+
+===== RInteractableItem.GetRange flags=131331 iNative=0
+RInteractableItem.GetRange: 12 bytes (script array at +0x44)
+  @001 op=01 FloatProperty:Range
+  @007 op=3A FloatProperty:ReturnValue
+  raw:
+  0000: 04 01 E0 85 38 37 04 3A E0 6A 38 37 
+
+===== RInteractableItem.GetLocationOffset flags=131331 iNative=0
+RInteractableItem.GetLocationOffset: 20 bytes (script array at +0x44)
+  @00F op=3A StructProperty:ReturnValue
+  raw:
+  0000: 04 23 00 00 00 00 00 00 00 00 00 00 00 00 04 3A 
+  0010: 80 6A 38 37 
+
+===== RInteractableItem.GetHeightRange flags=131331 iNative=0
+RInteractableItem.GetHeightRange: 12 bytes (script array at +0x44)
+  @001 op=01 FloatProperty:HeightRange
+  @007 op=3A FloatProperty:ReturnValue
+  raw:
+  0000: 04 01 40 86 38 37 04 3A 20 6A 38 37 
+
+===== RInteractableItem.GetFOVDegrees flags=131330 iNative=0
+RInteractableItem.GetFOVDegrees: 12 bytes (script array at +0x44)
+  @001 op=01 FloatProperty:FovRange
+  @007 op=3A FloatProperty:ReturnValue
+  raw:
+  0000: 04 01 A0 92 38 37 04 3A C0 69 38 37 
+
+===== RInteractableItem.GetPriority flags=131331 iNative=0
+RInteractableItem.GetPriority: 12 bytes (script array at +0x44)
+  @001 op=01 FloatProperty:InteractPriorityDistance
+  @007 op=3A FloatProperty:ReturnValue
+  raw:
+  0000: 04 01 A0 86 38 37 04 3A 60 69 38 37 
+
+===== RInteractableItem.IsUsableBy flags=131074 iNative=0
+RInteractableItem.IsUsableBy: 466 bytes (script array at +0x44)
+  @00A op=01 BoolProperty:bUsableByBatman
+  @015 op=00 ObjectProperty:PC
+  @01B op=00 ObjectProperty:CombatPawn
+  @021 op=01 ObjectProperty:CombatPawn
+  @027 op=00 NameProperty:CharacterName
+  @02D op=01 NameProperty:CharacterName
+  @042 op=01 BoolProperty:bUsableByCatwoman
+  @04D op=00 ObjectProperty:PC
+  @053 op=00 ObjectProperty:CombatPawn
+  @059 op=01 ObjectProperty:CombatPawn
+  @05F op=00 NameProperty:CharacterName
+  @065 op=01 NameProperty:CharacterName
+  @07B op=01 BoolProperty:bUsableByJoker
+  @086 op=00 ObjectProperty:PC
+  @08C op=00 ObjectProperty:CombatPawn
+  @092 op=01 ObjectProperty:CombatPawn
+  @098 op=00 NameProperty:CharacterName
+  @09E op=01 NameProperty:CharacterName
+  @0B4 op=01 BoolProperty:bUsableByBane
+  @0BF op=00 ObjectProperty:PC
+  @0C5 op=00 ObjectProperty:CombatPawn
+  @0CB op=01 ObjectProperty:CombatPawn
+  @0D1 op=00 NameProperty:CharacterName
+  @0D7 op=01 NameProperty:CharacterName
+  @0ED op=01 BoolProperty:bUsableByDeathStroke
+  @0F8 op=00 ObjectProperty:PC
+  @0FE op=00 ObjectProperty:CombatPawn
+  @104 op=01 ObjectProperty:CombatPawn
+  @10A op=00 NameProperty:CharacterName
+  @110 op=01 NameProperty:CharacterName
+  @126 op=01 BoolProperty:bUsableByNinjaBruce
+  @131 op=00 ObjectProperty:PC
+  @137 op=00 ObjectProperty:CombatPawn
+  @13D op=01 ObjectProperty:CombatPawn
+  @143 op=00 NameProperty:CharacterName
+  @149 op=01 NameProperty:CharacterName
+  @15F op=01 BoolProperty:bUsableByBruceWayne
+  @16A op=00 ObjectProperty:PC
+  @170 op=00 ObjectProperty:CombatPawn
+  @176 op=01 ObjectProperty:CombatPawn
+  @17C op=00 NameProperty:CharacterName
+  @182 op=01 NameProperty:CharacterName
+  @198 op=01 BoolProperty:bUsableByBmCash
+  @1A3 op=00 ObjectProperty:PC
+  @1A9 op=00 ObjectProperty:CombatPawn
+  @1AF op=01 ObjectProperty:CombatPawn
+  @1B5 op=00 NameProperty:CharacterName
+  @1BB op=01 NameProperty:CharacterName
+  @1CD op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 84 84 84 84 84 84 84 82 2D 01 A0 89 38 37 18 
+  0010: 2B 00 FE 19 19 00 A0 68 38 37 05 00 00 5D 0F 36 
+  0020: 00 01 00 5D 0F 36 05 00 20 28 0F 36 00 01 20 28 
+  0030: 0F 36 21 79 53 00 00 00 00 00 00 16 16 18 36 00 
+  0040: 82 2D 01 00 8A 38 37 18 2B 00 FE 19 19 00 A0 68 
+  0050: 38 37 05 00 00 5D 0F 36 00 01 00 5D 0F 36 05 00 
+  0060: 20 28 0F 36 00 01 20 28 0F 36 21 26 5E 00 00 00 
+  0070: 00 00 00 16 16 16 18 36 00 82 2D 01 C0 8A 38 37 
+  0080: 18 2B 00 FE 19 19 00 A0 68 38 37 05 00 00 5D 0F 
+  0090: 36 00 01 00 5D 0F 36 05 00 20 28 0F 36 00 01 20 
+  00A0: 28 0F 36 21 0F 94 00 00 00 00 00 00 16 16 16 18 
+  00B0: 36 00 82 2D 01 60 8A 38 37 18 2B 00 FE 19 19 00 
+  00C0: A0 68 38 37 05 00 00 5D 0F 36 00 01 00 5D 0F 36 
+  00D0: 05 00 20 28 0F 36 00 01 20 28 0F 36 21 8D 21 01 
+  00E0: 00 00 00 00 00 16 16 16 18 36 00 82 2D 01 20 8B 
+  00F0: 38 37 18 2B 00 FE 19 19 00 A0 68 38 37 05 00 00 
+  0100: 5D 0F 36 00 01 00 5D 0F 36 05 00 20 28 0F 36 00 
+  0110: 01 20 28 0F 36 21 16 CE 00 00 00 00 00 00 16 16 
+  0120: 16 18 36 00 82 2D 01 80 8B 38 37 18 2B 00 FE 19 
+  0130: 19 00 A0 68 38 37 05 00 00 5D 0F 36 00 01 00 5D 
+  0140: 0F 36 05 00 20 28 0F 36 00 01 20 28 0F 36 21 F1 
+  0150: 13 01 00 00 00 00 00 16 16 16 18 36 00 82 2D 01 
+  0160: E0 8B 38 37 18 2B 00 FE 19 19 00 A0 68 38 37 05 
+  0170: 00 00 5D 0F 36 00 01 00 5D 0F 36 05 00 20 28 0F 
+  0180: 36 00 01 20 28 0F 36 21 94 B8 00 00 00 00 00 00 
+  0190: 16 16 16 18 36 00 82 2D 01 40 8C 38 37 18 2B 00 
+  01A0: FE 19 19 00 A0 68 38 37 05 00 00 5D 0F 36 00 01 
+  01B0: 00 5D 0F 36 05 00 20 28 0F 36 00 01 20 28 0F 36 
+  01C0: 21 85 B4 00 00 00 00 00 00 16 16 16 04 3A 00 69 
+  01D0: 38 37 
+
+===== RInteractableItem.IsActive flags=131330 iNative=0
+RInteractableItem.IsActive: 349 bytes (script array at +0x44)
+  @005 op=01 BoolProperty:bDisallowDuringCombat
+  @00F op=01 ObjectProperty:WorldInfo
+  @015 op=00 ObjectProperty:GRI
+  @01B op=01 ObjectProperty:GRI
+  @021 op=00 BoolProperty:ReturnValue
+  @027 op=1C Function:IsBatmanInCombat
+  @033 op=01 ObjectProperty:WorldInfo
+  @039 op=00 ObjectProperty:GRI
+  @03F op=01 ObjectProperty:GRI
+  @045 op=00 BoolProperty:ReturnValue
+  @04B op=1C Function:IsBatmanInActiveCombat
+  @054 op=00 IntProperty:Index
+  @05E op=00 IntProperty:Index
+  @064 op=01 ArrayProperty:DisallowFlags
+  @070 op=01 ObjectProperty:WorldInfo
+  @076 op=00 ObjectProperty:GRI
+  @07C op=01 ObjectProperty:GRI
+  @082 op=00 ObjectProperty:FlagManager
+  @088 op=01 ObjectProperty:FlagManager
+  @08E op=00 BoolProperty:ReturnValue
+  @094 op=1C Function:GetGlobalFlag
+  @09A op=00 IntProperty:Index
+  @09F op=01 ArrayProperty:DisallowFlags
+  @0A8 op=00 IntProperty:Index
+  @0B5 call IsUsableBy
+  @0BE op=00 ObjectProperty:PC
+  @0CC op=01 BoolProperty:bIsActiveOverride
+  @0D9 op=01 BoolProperty:OnlyInXrayMode
+  @0E3 op=00 ObjectProperty:PC
+  @0E9 op=00 BoolProperty:bInvestigateMode
+  @0F0 op=01 BoolProperty:bInvestigateMode
+  @0FA op=00 ObjectProperty:U
+  @0FF op=1C Function:GetUsedEvent
+  @109 op=00 ObjectProperty:U
+  @116 op=00 ObjectProperty:U
+  @11C op=00 IntProperty:TriggerCount
+  @122 op=01 IntProperty:TriggerCount
+  @128 op=00 ObjectProperty:U
+  @12E op=00 IntProperty:MaxTriggerCount
+  @134 op=01 IntProperty:MaxTriggerCount
+  @13F op=00 ObjectProperty:U
+  @145 op=00 IntProperty:MaxTriggerCount
+  @14B op=01 IntProperty:MaxTriggerCount
+  @158 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 07 53 00 82 2D 01 C0 8D 38 37 18 21 00 19 19 01 
+  0010: 00 39 E7 37 05 00 80 1F 4A 35 00 01 80 1F 4A 35 
+  0020: 06 00 E0 10 66 35 00 1C 60 A4 08 36 16 16 07 53 
+  0030: 00 19 19 01 00 39 E7 37 05 00 80 1F 4A 35 00 01 
+  0040: 80 1F 4A 35 06 00 80 10 66 35 00 1C C0 A3 08 36 
+  0050: 16 04 28 0F 00 40 68 38 37 25 07 B1 00 96 00 40 
+  0060: 68 38 37 36 01 80 9D 38 37 16 07 A7 00 19 19 19 
+  0070: 01 00 39 E7 37 05 00 80 1F 4A 35 00 01 80 1F 4A 
+  0080: 35 05 00 00 C0 00 36 00 01 00 C0 00 36 11 00 00 
+  0090: 84 00 36 00 1C C0 7B F9 35 10 00 40 68 38 37 01 
+  00A0: 80 9D 38 37 16 04 28 A5 00 40 68 38 37 16 06 5A 
+  00B0: 00 07 C7 00 81 1B 9F 00 01 00 00 00 00 00 00 20 
+  00C0: 67 38 37 16 16 04 28 07 D5 00 F2 2D 01 20 8E 38 
+  00D0: 37 28 16 04 28 07 F9 00 2D 01 80 88 38 37 07 F9 
+  00E0: 00 F2 19 00 20 67 38 37 06 00 80 D9 23 36 00 2D 
+  00F0: 01 80 D9 23 36 28 16 04 28 0F 00 E0 67 38 37 1C 
+  0100: A0 50 37 37 16 07 55 01 77 00 E0 67 38 37 2A 16 
+  0110: 07 55 01 84 96 19 00 E0 67 38 37 05 00 20 25 5D 
+  0120: 35 00 01 20 25 5D 35 19 00 E0 67 38 37 05 00 80 
+  0130: 25 5D 35 00 01 80 25 5D 35 16 18 16 00 9A 19 00 
+  0140: E0 67 38 37 05 00 80 25 5D 35 00 01 80 25 5D 35 
+  0150: 25 16 16 04 27 04 28 04 3A 80 67 38 37 
+
+===== RInteractableItem.EitherButtonAllowed flags=131331 iNative=0
+RInteractableItem.EitherButtonAllowed: 8 bytes (script array at +0x44)
+  @003 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 28 04 3A C0 66 38 37 
+
+===== RInteractableItem.IsButtonPrompt flags=131330 iNative=0
+RInteractableItem.IsButtonPrompt: 15 bytes (script array at +0x44)
+  @003 op=01 BoolProperty:bDontShowPrompt
+  @00A op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 81 2D 01 A0 8C 38 37 16 04 3A 60 66 38 37 
+
+===== RInteractableItem.IsCounterButton flags=131331 iNative=0
+RInteractableItem.IsCounterButton: 13 bytes (script array at +0x44)
+  @002 op=01 BoolProperty:bUsesCounterButton
+  @008 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 2D 01 00 8D 38 37 04 3A 00 66 38 37 
+
+===== RInteractableItem.GetOverrideInteractIcon flags=131330 iNative=0
+RInteractableItem.GetOverrideInteractIcon: 9 bytes (script array at +0x44)
+  @004 op=3A ByteProperty:ReturnValue
+  raw:
+  0000: 04 24 00 04 3A A0 65 38 37 
+
+===== RInteractableItem.MustBeCrouched flags=131331 iNative=0
+RInteractableItem.MustBeCrouched: 8 bytes (script array at +0x44)
+  @003 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 28 04 3A 40 65 38 37 
+
+===== RInteractableItem.InteractionRequiresMoveInput flags=131330 iNative=0
+RInteractableItem.InteractionRequiresMoveInput: 8 bytes (script array at +0x44)
+  @003 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 27 04 3A E0 64 38 37 
+
+===== RInteractableItem.CanUseInCinematicMode flags=131331 iNative=0
+RInteractableItem.CanUseInCinematicMode: 13 bytes (script array at +0x44)
+  @002 op=01 BoolProperty:bAllowInCineMode
+  @008 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 2D 01 40 89 38 37 04 3A 80 64 38 37 
+
+===== RInteractableItem.GetBatarangPriority flags=131075 iNative=0
+RInteractableItem.GetBatarangPriority: 12 bytes (script array at +0x44)
+  @007 op=3A FloatProperty:ReturnValue
+  raw:
+  0000: 04 1E 00 00 00 00 04 3A 00 63 38 37 
+
+===== RInteractableItem.ForceHitAtEndOfFlight flags=131075 iNative=0
+RInteractableItem.ForceHitAtEndOfFlight: 8 bytes (script array at +0x44)
+  @003 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 27 04 3A A0 62 38 37 
+
+===== RInteractableItem.GetBatarangSpeedBoost flags=131075 iNative=0
+RInteractableItem.GetBatarangSpeedBoost: 12 bytes (script array at +0x44)
+  @007 op=3A FloatProperty:ReturnValue
+  raw:
+  0000: 04 1E 00 00 00 00 04 3A 40 62 38 37 
+
+===== RInteractableItem.TakeDamage flags=147458 iNative=0
+RInteractableItem.TakeDamage: 216 bytes (script array at +0x44)
+  @00B op=01 BoolProperty:ExplosiveGelTrigger
+  @014 op=13 Class:RDmgType_ExplosiveGel
+  @019 op=00 ClassProperty:DamageType
+  @026 op=01 BoolProperty:ElectricBataranagable
+  @02F op=13 Class:RDmgType_ElectrifiedBatarang
+  @034 op=00 ClassProperty:DamageType
+  @042 op=01 BoolProperty:Bataranagable
+  @04B op=13 Class:RDmgType_Batarang
+  @050 op=00 ClassProperty:DamageType
+  @05E op=01 BoolProperty:RECTrigger
+  @067 op=13 Class:RDmgType_RECHit
+  @06C op=00 ClassProperty:DamageType
+  @07A op=01 BoolProperty:WhipTrigger
+  @083 op=13 Class:RDmgType_WhipDisarm
+  @088 op=00 ClassProperty:DamageType
+  @091 call UsedBy
+  @09B op=00 ObjectProperty:InstigatedBy
+  @0A1 op=00 ObjectProperty:Pawn
+  @0A7 op=01 ObjectProperty:Pawn
+  @0AD op=1C Function:TakeDamage
+  @0B2 op=00 IntProperty:Damage
+  @0B7 op=00 ObjectProperty:InstigatedBy
+  @0BC op=00 StructProperty:HitLocation
+  @0C1 op=00 StructProperty:Momentum
+  @0C6 op=00 ClassProperty:DamageType
+  @0CB op=00 StructProperty:HitInfo
+  @0D0 op=00 ObjectProperty:DamageCauser
+  raw:
+  0000: 0B 0B 07 AD 00 84 84 84 84 82 2D 01 60 87 38 37 
+  0010: 18 0E 00 77 13 40 E5 26 36 00 C0 60 38 37 2A 16 
+  0020: 16 18 19 00 82 2D 01 A0 AA A9 36 18 0E 00 77 13 
+  0030: C0 4E 24 36 00 C0 60 38 37 2A 16 16 16 18 19 00 
+  0040: 82 2D 01 00 87 38 37 18 0E 00 77 13 40 D7 DC 20 
+  0050: 00 C0 60 38 37 2A 16 16 16 18 19 00 82 2D 01 C0 
+  0060: 87 38 37 18 0E 00 77 13 00 70 24 36 00 C0 60 38 
+  0070: 37 2A 16 16 16 18 19 00 82 2D 01 20 88 38 37 18 
+  0080: 0E 00 77 13 C0 F6 C7 36 00 C0 60 38 37 2A 16 16 
+  0090: 16 1B 95 8A 00 00 00 00 00 00 19 00 A0 5F 38 37 
+  00A0: 05 00 20 10 5D 35 00 01 20 10 5D 35 16 1C 80 61 
+  00B0: E6 37 00 40 5F 38 37 00 A0 5F 38 37 00 00 60 38 
+  00C0: 37 00 60 60 38 37 00 C0 60 38 37 00 20 61 38 37 
+  00D0: 00 80 61 38 37 16 04 0B 
+
+===== RInteractableItem.UsesAttackButton flags=131331 iNative=0
+RInteractableItem.UsesAttackButton: 13 bytes (script array at +0x44)
+  @002 op=01 BoolProperty:bUseStrikeButton
+  @008 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 2D 01 E0 88 38 37 04 3A E0 5E 38 37 
+
+===== RInteractableItem.OverridesRun flags=131331 iNative=0
+RInteractableItem.OverridesRun: 12 bytes (script array at +0x44)
+  @001 op=01 FloatProperty:OverridesRunVal
+  @007 op=3A FloatProperty:ReturnValue
+  raw:
+  0000: 04 01 E0 91 38 37 04 3A 80 5E 38 37 
+
+===== RInteractableItem.CanReachItem flags=131330 iNative=0
+RInteractableItem.CanReachItem: 8 bytes (script array at +0x44)
+  @003 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 27 04 3A C0 5D 38 37 
+
+===== RInteractableItem.SetFrozen flags=133120 iNative=0
+RInteractableItem.SetFrozen: 2 bytes (script array at +0x44)
+  raw:
+  0000: 04 0B 
+
+===== RInteractableItem.IsFrozen flags=133122 iNative=0
+RInteractableItem.IsFrozen: 8 bytes (script array at +0x44)
+  @003 op=3A BoolProperty:ReturnValue
+  raw:
+  0000: 04 28 04 3A A0 5C 38 37 
+

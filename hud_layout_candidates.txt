@@ -1,0 +1,28 @@
+# Candidate HUD placements (copy a block's lines into hud_layout.txt to use one). Format: <piece> <player> <x> <y> <scale>
+
+# Candidate 1 (2026-12-11): user's pick for the boss bar on P1's screen; part of it runs past P1's pane into P2's and is cut off there.
+boss 1 -200 -200 1.5999994
+boss 2 520 -560 1
+
+# Candidate 2 (2026-12-11): both bars placed separately (boss_bar_link = false), P2's copy lined up with P1's across the middle by hand.
+boss 1 -160 -200 1.5999994
+boss 2 -1240 -200 1.5999994
+
+# Candidate 3 (2026-12-11): joined bar lined up by hand with per-pixel moves (25 segments, clean join), placed separately (boss_bar_link = false).
+boss 1 -124 -200 1.5999994
+boss 2 -1234 -200 1.5999994
+# Same spot with boss_bar_link = true (P2's line is then its offset from where it follows P1's; side by side panes shift it by -1280):
+# boss 1 -124 -200 1.5999994
+# boss 2 170 0 1
+
+# Candidate 4 (2026-12-11): joined bar centred by the user (lock on, boss_bar_link = true).
+boss 1 -95 -200 1.5999994
+boss 2 170 0 1
+
+# Candidate 5 (2026-12-11): candidate 4 moved right to centre it (screenshot measured 8 px left in a 2000 px shot = about 10 px on the 2560 px screen). Lock on.
+boss 1 -85 -200 1.5999994
+boss 2 170 0 1
+
+# Candidate 6 (2026-12-11): candidate 5 with P1 moved 1 px right to close a slight gap at the join; P2's line left at 170 (user). Lock on.
+boss 1 -84 -200 1.5999994
+boss 2 170 0 1
