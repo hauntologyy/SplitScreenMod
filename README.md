@@ -14,9 +14,6 @@ This mod was made for the unofficial BmSDK port found here https://github.com/Mi
 3. Your `Mods` folder should now have a `SplitScreenMod-AO` folder inside it.
 4. Start the game and choose MULTIPLAYER on the main menu to add P2. A second controller is needed for P2.
 
-## Choosing P2's character
-
-
 ## Controls
 Keyboard (in game):
 - O: Remove a player
