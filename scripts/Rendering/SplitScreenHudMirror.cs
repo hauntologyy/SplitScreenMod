@@ -388,7 +388,7 @@ public sealed class SplitScreenHudMirror : Script
     {
         try
         {
-            return Game.GetGameInfo()?.GetPathName(null).ToString() ?? "";
+            return Game.GetGameInfo()?.GetPathName(null) ?? "";
         }
         catch
         {

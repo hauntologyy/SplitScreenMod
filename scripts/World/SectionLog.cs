@@ -533,7 +533,7 @@ public sealed class SectionLog : Script
         }
     }
 
-    private static string Map() => Safe(() => Game.GetWorldInfo()?.GetMapName(true).ToString());
+    private static string Map() => Safe(() => Game.GetWorldInfo()?.GetMapName(true).TakeText());
 
     private static string Room() =>
         Safe(() => Game.GetEngine().GamePlayers[0]?.Actor is RPlayerController pc && pc.IsValid ? pc.GetRoomName().ToString() : "");
@@ -555,7 +555,7 @@ public sealed class SectionLog : Script
                     }
                 }
             }
-            var map = Game.GetWorldInfo()?.GetMapName(true).ToString();
+            var map = Game.GetWorldInfo()?.GetMapName(true).TakeText();
             if (!string.IsNullOrEmpty(map))
             {
                 list.Add(map);

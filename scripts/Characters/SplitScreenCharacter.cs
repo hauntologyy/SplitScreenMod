@@ -280,6 +280,45 @@ public class SplitScreenCharacter : Script
         return (us >= 0 ? leaf[(us + 1)..] : leaf).ToLowerInvariant();
     }
 
+    // 2026-12-26 (speed): the per-frame check compared every mesh name of every player for each stand-in. A stand-in whose
+    // meshes and visibility, and the players' characters, are the same as at its last check is skipped; it is still checked
+    // in full every 2 s, and at once when anything changes.
+    private static readonly Dictionary<IntPtr, (long Sig, long Until)> s_standInChecked = new();
+
+    private static long StandInSignature(RCinematicPlayerCharacter s)
+    {
+        var h = new HashCode();
+        h.Add(s.bHidden);
+        foreach (var comp in s.AllComponents)
+        {
+            if (comp is SkeletalMeshComponent smc)
+            {
+                h.Add(smc.SkeletalMesh?.Ptr ?? IntPtr.Zero);
+            }
+        }
+        var engine = Game.GetEngine();
+        for (var i = 0; i < engine.GamePlayers.Count && i < 4; i++)
+        {
+            h.Add(engine.GamePlayers[i]?.Actor?.Pawn?.Ptr ?? IntPtr.Zero);
+        }
+        return h.ToHashCode();
+    }
+
+    private static bool StandInChecked(RCinematicPlayerCharacter s, long now)
+    {
+        if (!s.IsValid || !Etkramer.SplitScreen.World.SplitScreenWorldGate.Settled)
+        {
+            return false;
+        }
+        var sig = StandInSignature(s);
+        if (s_standInChecked.TryGetValue(s.Ptr, out var last) && last.Sig == sig && now < last.Until)
+        {
+            return true;
+        }
+        s_standInChecked[s.Ptr] = (sig, now + 2000); // a swap changes the meshes, so the next frame checks it again
+        return false;
+    }
+
     private static void SwapHiddenStandInMeshes()
     {
         try
@@ -301,6 +340,10 @@ public class SplitScreenCharacter : Script
             {
                 s_lastKnownScan = now;
                 s_knownStandIns.Clear();
+                if (s_standInChecked.Count > 64)
+                {
+                    s_standInChecked.Clear();
+                }
                 foreach (var s in Game.FindObjects<RCinematicPlayerCharacter>())
                 {
                     if (s != null && s.IsValid && !s.ToString().Contains("Default__"))
@@ -311,9 +354,22 @@ public class SplitScreenCharacter : Script
             }
             foreach (var s in s_knownStandIns)
             {
+                if (StandInChecked(s, now))
+                {
+                    continue;
+                }
                 SwapStandIn(s, false);
             }
-            if (now - s_lastWearerScan >= 2000)
+            // 2026-12-26 (speed): only during a cutscene and 5 s after. Every cutscene Batman this ever found is a stand-in
+            // (RCinematicBatman), which the check above already covers before the cutscene starts.
+            for (var i = 0; i < engine.GamePlayers.Count && i < 4; i++)
+            {
+                if (engine.GamePlayers[i]?.Actor is { bCinematicMode: true })
+                {
+                    s_wearerScanUntil = now + 5000;
+                }
+            }
+            if (now < s_wearerScanUntil && now - s_lastWearerScan >= 2000)
             {
                 s_lastWearerScan = now;
                 ScanP2MeshWearers();
@@ -396,6 +452,7 @@ public class SplitScreenCharacter : Script
     }
 
     private static long s_lastWearerScan;
+    private static long s_wearerScanUntil;
     private static readonly HashSet<string> s_wearerLogged = new();
 
     private static void ScanP2MeshWearers()
@@ -406,12 +463,12 @@ public class SplitScreenCharacter : Script
         }
         foreach (var smc in Game.FindObjects<SkeletalMeshComponent>())
         {
-            if (smc == null || !smc.IsValid || smc.SkeletalMesh == null || smc.ToString()!.Contains("Default__"))
+            if (smc == null || !smc.IsValid || smc.SkeletalMesh == null)
             {
                 continue;
             }
             var name = smc.SkeletalMesh.ToString()!;
-            if (!p2Meshes.Contains(name))
+            if (!p2Meshes.Contains(name) || smc.ToString()!.Contains("Default__"))
             {
                 continue;
             }

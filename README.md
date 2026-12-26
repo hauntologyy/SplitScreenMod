@@ -1,5 +1,7 @@
 # Split-Screen Mod (Arkham Origins)
 
+**Version 1.0**
+
 ##  About
 Adds up to 4 player splitscreen to Batman: Arkham Origins. Ported from the Arkham City split-screen mod and built for the Arkham Origins BmSDK mod.
 
@@ -12,7 +14,7 @@ This mod was made for the unofficial BmSDK port found here https://github.com/Mi
 1. Install BmSDK for Arkham Origins.
 2. Extract this .zip into `\Batman Arkham Origins\SinglePlayer\BMGame\Mods` (create the Mods folder if BmSDK hasn't already). Nothing else in the game folder is changed.
 3. Your `Mods` folder should now have a `SplitScreenMod-AO` folder inside it.
-4. Start the game and choose MULTIPLAYER on the main menu to add P2. A second controller is needed for P2.
+4. Start the game and choose SPLITSCREEN on the main menu to add P2. A second controller is needed for P2.
 
 ## Controls
 Keyboard (in game):
@@ -36,6 +38,17 @@ The city has pretty bad LOD ranges compared to Arkham City and if your extra pla
 Since XP is finite and I haven't looked into extending it currently every player shares P1's upgrades including health, armor and combat moves if you're Batman.
 
 Critical Strikes are turned on by default for everyone, since they're usually gained in a side mission that's untested for splitscreen.
+
+If P2, P3 or P4 dies, every player gets the game over and the checkpoint reloads, the same as when P1 dies, so nobody is left waiting for P1 to finish. Set `shared_game_over = false` in `mod.toml` to turn this off.
+
+## New in V1.0
+- Shared game over when any player dies (see above).
+- 3 and 4 player HUD layouts, including boss bars for every player (mirrored on the right-hand panes).
+- Experimental, not yet tested in play (each can be turned off in `mod.toml`):
+  - `cutscene_isolation`: story cutscenes fill the screen for P1, and P2-P4 are hidden until they end.
+  - `district_streaming`: the open world also loads the city around P2-P4, so they don't fall through far-away buildings.
+  - `evidence_share`, `evidence_trails_all_players`, `evidence_native_overlay`: crime scene evidence is shared by every player.
+  - `player_hooks`: some game moments that always used P1 now use the player who is acting.
 
 ## Crime scenes
 Only P1 is doing these at the moment, giving every player working evidence scanners is a possibility but for the moment this is what works.

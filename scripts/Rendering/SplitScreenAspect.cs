@@ -36,6 +36,7 @@ public sealed class SplitScreenAspect : Script
     private static float s_origConstrained;
     private static float s_origViewTarget;
     private static float s_origLoaded;
+    private static bool s_origConstrainFlag; // 2026-12-24: P1's bConstrainAspectRatio before the camera method
 
     // Per player (index * 4 + slot): the value we last wrote. Slots: 0 Default, 1 Constrained, 2 ViewTarget, 3 Loaded.
     private static readonly float[] s_lastWritten = new float[16];
@@ -130,10 +131,12 @@ public sealed class SplitScreenAspect : Script
     // Applied right after the game's own camera update. If the game recomputed POV.FOV this frame we
     // scale the fresh value; if it left our previous write in place we reuse the stored base, so the
     // scale never compounds.
-    private static void ApplyFov(R3rdPersonCamera cam, int i, float? scaleOverride = null)
+    // 2026-12-24 (camera method, ported from City): paneFactor = NarrowFactor(pane), the correction that keeps a narrow
+    // pane's view the same as under the old matrix fix (see ApplyTo). Any camera, not only the third-person one.
+    private static void ApplyFov(Camera cam, int i, float? scaleOverride = null, float paneFactor = 1f)
     {
         // one full-screen view on the frontend: keep the game's own FOV
-        var scale = Etkramer.SplitScreen.SplitScreen.SingleView ? 1f : scaleOverride ?? FovScale;
+        var scale = (Etkramer.SplitScreen.SplitScreen.SingleView ? 1f : scaleOverride ?? FovScale) * paneFactor;
 
         try
         {
@@ -220,7 +223,7 @@ public sealed class SplitScreenAspect : Script
                 if (Multiplayer)
                 {
                     // multiplayer: shape fixed above; a pane wider than the screen sees wider, nothing else is changed
-                    ApplyFov(self, owner, WideFovScale(aspect));
+                    ApplyFov(self, owner, WideFovScale(aspect), NarrowFactor(aspect));
                     return;
                 }
                 try
@@ -232,7 +235,7 @@ public sealed class SplitScreenAspect : Script
                     s_centerCamera = false;
                     ModLog.Write($"CombatCam disabled after error: {e.GetType().Name}: {e.Message}\n{e.StackTrace}");
                 }
-                ApplyFov(self, owner);
+                ApplyFov(self, owner, null, NarrowFactor(aspect));
             }
         }
         catch (Exception e)
@@ -692,11 +695,19 @@ public sealed class SplitScreenAspect : Script
         }
     }
 
-    // True only for the layout this fix is meant for: exactly 2 players, letterboxing off.
+    // True only when the screen is split: 2 or more players, in game, letterboxing off.
     private static bool IsActive()
     {
         var inst = global::Etkramer.SplitScreen.SplitScreen.Instance;
         if (inst == null || inst.UseLetterboxing)
+        {
+            return false;
+        }
+
+        // The menus are one full-screen view however many players have joined: leave the game's own camera alone there.
+        // (2026-12-26, user: the menu background zoomed in as soon as a player count was picked. bConstrainAspectRatio
+        // makes the game read the camera's FOV differently, even at the same 16:9 shape.)
+        if (global::Etkramer.SplitScreen.SplitScreen.InFrontend)
         {
             return false;
         }
@@ -765,6 +776,7 @@ public sealed class SplitScreenAspect : Script
                     cam0.DefaultAspectRatio = s_origDefault;
                     cam0.ConstrainedAspectRatio = s_origConstrained;
                     cam0.ViewTarget.AspectRatio = s_origViewTarget;
+                    cam0.bConstrainAspectRatio = s_origConstrainFlag;
                     if (cam0 is R3rdPersonCamera tp0)
                     {
                         tp0.LoadedAspectRatio = s_origLoaded;
@@ -802,11 +814,19 @@ public sealed class SplitScreenAspect : Script
                 s_origConstrained = cam.ConstrainedAspectRatio;
                 s_origViewTarget = cam.ViewTarget.AspectRatio;
                 s_origLoaded = cam is R3rdPersonCamera tp ? tp.LoadedAspectRatio : s_origDefault;
+                s_origConstrainFlag = cam.bConstrainAspectRatio;
                 s_saved = true;
                 ModLog.Write($"AspectFix: original camera values -> {Describe(cam)}");
             }
 
             ApplyTo(cam, i, aspect, "tick");
+
+            // 2026-12-24: third-person cameras get their FOV in UpdateCameraRedirect; any other camera (cutscenes) only needs
+            // the narrow-pane correction, so it shows the same height as before.
+            if (cam is not R3rdPersonCamera)
+            {
+                ApplyFov(cam, i, 1f, NarrowFactor(aspect));
+            }
 
             var msg = $"AspectFix P{i + 1}: pane aspect {aspect:0.###}{(Multiplayer ? $" (multiplayer, FOV x{WideFovScale(aspect):0.##})" : "")} -> after write: {Describe(cam)}";
             if (msg != s_lastLog[i])
@@ -831,7 +851,21 @@ public sealed class SplitScreenAspect : Script
         {
             thirdPerson.LoadedAspectRatio = Sync("Loaded", i, 3, thirdPerson.LoadedAspectRatio, s_origLoaded, aspect, source);
         }
+
+        // 2026-12-24 camera method (ported from City, from the group repo): the engine builds the projection from the whole
+        // window's aspect unless bConstrainAspectRatio is set, and the game keeps clearing it, so the values above were
+        // ignored and the image matrices had to be rescaled every frame (SplitScreenRendering, fix_projection). Forcing the
+        // flag and the pane's aspect after every camera update makes the game build the right shape itself. Nothing is
+        // cached, so a new camera after a game over or map load is fixed on its first frame.
+        cam.bConstrainAspectRatio = true;
+        cam.ConstrainedAspectRatio = aspect;
     }
+
+    // The constrained projection keeps the horizontal FOV, the old matrix fix kept the vertical one for narrow panes (the
+    // 2-player halves) and the horizontal one for wide panes. This factor (tan scale) gives a narrow pane the same view as
+    // before, so fov_scale keeps its tuning: pane / screen for a pane narrower than the screen by the old 1.25 threshold.
+    private static float NarrowFactor(float paneAspect) =>
+        s_fullAspect > 0.01f && s_fullAspect > paneAspect * 1.25f ? paneAspect / s_fullAspect : 1f;
 
     // Returns the value that should be written: the pane's aspect, unless the current value looks
     // like a deliberate override. Also logs (a limited number of times) whenever the game has

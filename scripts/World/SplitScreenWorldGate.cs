@@ -38,7 +38,7 @@ public sealed class SplitScreenWorldGate : Script
     {
         try
         {
-            return Convert.ToString(Game.GetWorldInfo()?.GetMapName(false)) ?? "";
+            return Game.GetWorldInfo()?.GetMapName(false).TakeText() ?? "";
         }
         catch
         {

@@ -177,7 +177,7 @@ public sealed class SplitScreenHudLayout : Script
             {
                 try
                 {
-                    next = g.GetObject(new FString(n), null);
+                    next = g.GetObject(N(n), null);
                 }
                 catch
                 {
@@ -200,7 +200,7 @@ public sealed class SplitScreenHudLayout : Script
             string text;
             try
             {
-                text = (o as BmSDK.GFxUI.GFxObject)?.GetObject(new FString("Title"), null)?.GetObject(new FString("Label"), null)?.GetString(new FString("text")).ToString() ?? "(no Title.Label)";
+                text = (o as BmSDK.GFxUI.GFxObject)?.GetObject(N("Title"), null)?.GetObject(N("Label"), null)?.GetString(N("text")).TakeText() ?? "(no Title.Label)";
             }
             catch
             {
@@ -285,7 +285,7 @@ public sealed class SplitScreenHudLayout : Script
             }
             try
             {
-                g = g.GetObject(new FString(seg), null);
+                g = g.GetObject(N(seg), null);
             }
             catch
             {
@@ -305,14 +305,17 @@ public sealed class SplitScreenHudLayout : Script
         { "SetMaster.TitleGraphics", "NameText", "GadgetName.NameText", "GadgetName", "Load.NameText", "Load.GadgetName", "Load.GadgetName.NameText", "Gadget.GadgetName", "Gadget.NameText" };
     private static readonly Dictionary<IntPtr, string?> s_namePath = new();
 
+    // 2026-12-26 (leak + speed): every new FString is memory the game never gives back, so each member name is made once and kept.
+    private static FString N(string name) => GameText.Of(name);
+
     private static string Str(BmSDK.GFxUI.GFxObject g, string m)
     {
-        try { return g.GetString(new FString(m)).ToString() ?? ""; } catch { return "?"; }
+        try { return g.GetString(N(m)).TakeText() ?? ""; } catch { return "?"; }
     }
 
     private static float Num(BmSDK.GFxUI.GFxObject g, string m)
     {
-        try { return g.GetFloat(new FString(m)); } catch { return float.NaN; }
+        try { return g.GetFloat(N(m)); } catch { return float.NaN; }
     }
 
     // 2026-12-13 run: "GadgetName" is a function of the wheel, not a clip. DEV probe: every identifier in the wheel's Flash
@@ -438,7 +441,7 @@ public sealed class SplitScreenHudLayout : Script
             try
             {
                 System.IO.File.WriteAllText(cur, cp);
-                try { c = parent.GetObject(new FString(n), null); } catch { c = null; }
+                try { c = parent.GetObject(N(n), null); } catch { c = null; }
                 System.IO.File.Delete(cur);
             }
             catch
@@ -466,14 +469,89 @@ public sealed class SplitScreenHudLayout : Script
         }
         return false;
     }
+    // 2026-12-26 (speed): the labels used to be looked up and read in full 5 times a second, about 300 game calls and 100 new
+    // game objects per player each time. Now each label's clip is kept, and one GetDisplayInfo per label shows whether the game
+    // moved it; only a label that changed goes through the full read and move below. Everything is looked up again every 10 s,
+    // and whenever the wheel's clip, its HUD movie or the player's placement changes.
+    private sealed class LabelCache
+    {
+        public IntPtr Gm, Movie;
+        public long Until;
+        public float X, Y, S;
+        public readonly Dictionary<int, (BmSDK.GFxUI.GFxObject Clip, float X, float Y, float XS, float YS)> Clips = new();
+    }
+
+    private static readonly Dictionary<IntPtr, LabelCache> s_labels = new();
+    private static readonly HashSet<IntPtr> s_namesMoved = new(); // wheels whose labels were ever placed away from the game's spot
+    private static bool s_labelCacheOffLogged;
+
+    private static bool Near(float a, float b) => Math.Abs(a - b) <= 0.05f; // false for NaN
+
+    // True when the label is still exactly where it was last left.
+    private static bool LabelUnchanged(LabelCache cache, int slot)
+    {
+        if (!cache.Clips.TryGetValue(slot, out var c))
+        {
+            return false;
+        }
+        if (c.Clip.IsValid)
+        {
+            var di = c.Clip.GetDisplayInfo();
+            if (Near(di.X, c.X) && Near(di.Y, c.Y) && Near(di.XScale, c.XS) && Near(di.YScale, c.YS))
+            {
+                return true;
+            }
+        }
+        cache.Clips.Remove(slot);
+        return false;
+    }
+
+    // Keeps a label's clip for the quick check, only when its display info agrees with the _x / _y / scales just read.
+    private static void RememberLabel(LabelCache cache, int slot, BmSDK.GFxUI.GFxObject clip, float x, float y, float xs, float ys)
+    {
+        var di = clip.GetDisplayInfo();
+        if (Near(di.X, x) && Near(di.Y, y) && Near(di.XScale, xs) && Near(di.YScale, ys))
+        {
+            cache.Clips[slot] = (clip, di.X, di.Y, di.XScale, di.YScale);
+        }
+        else if (!s_labelCacheOffLogged)
+        {
+            s_labelCacheOffLogged = true;
+            NameLog($"label {slot}: display info {di.X:0.00},{di.Y:0.00} {di.XScale:0.0}/{di.YScale:0.0} differs from {x:0.00},{y:0.00} {xs:0.0}/{ys:0.0}; read in full each time");
+        }
+    }
+
     private static void GadgetNames(int k, int i, long now, bool restore)
     {
-        var ext = Find(k, i);
-        if (ext == null || Call(ext, "GetGrandMaster") is not BmSDK.GFxUI.GFxObject gm)
+        if (Find(k, i) is not RHudExtensionGadgets ext)
         {
             return;
         }
         var wheel = ext.Ptr;
+        var at = restore ? new Place { X = 0f, Y = 0f, S = 1f } : At("gadgetname", i);
+        if (at.X == 0f && at.Y == 0f && at.S == 1f && !s_namesMoved.Contains(wheel) && !OptB("gadget_name_probe", false))
+        {
+            s_seenAt["gadgetname"] = now;
+            return; // the game's own spot, and never moved from it: nothing to place
+        }
+        s_namesMoved.Add(wheel);
+        if (ext.GetGrandMaster() is not { } gm)
+        {
+            return;
+        }
+        var movie = ext.HostMovie?.Ptr ?? IntPtr.Zero;
+        if (!s_labels.TryGetValue(wheel, out var cache))
+        {
+            s_labels[wheel] = cache = new LabelCache();
+        }
+        if (cache.Gm != gm.Ptr || cache.Movie != movie || now >= cache.Until || cache.X != at.X || cache.Y != at.Y || cache.S != at.S)
+        {
+            cache.Clips.Clear();
+            cache.Gm = gm.Ptr;
+            cache.Movie = movie;
+            cache.Until = now + 10000;
+            (cache.X, cache.Y, cache.S) = (at.X, at.Y, at.S);
+        }
         if (!s_namePath.TryGetValue(wheel, out var path))
         {
             path = null;
@@ -508,12 +586,17 @@ public sealed class SplitScreenHudLayout : Script
             s_namePath[wheel] = path;
             NameLog($"P{i + 1}: moving {(path ?? "nothing (no candidate is a display object)")}");
         }
+        if (path != null && LabelUnchanged(cache, 0))
+        {
+            s_seenAt["gadgetname"] = now;
+            MoveSlotNames(gm, wheel, i, at, cache);
+            return;
+        }
         if (path == null || Child(gm, path) is not { } label)
         {
             return;
         }
         s_seenAt["gadgetname"] = now;
-        var at = restore ? new Place { X = 0f, Y = 0f, S = 1f } : At("gadgetname", i);
         float cx = Num(label, "_x"), cy = Num(label, "_y"), cxs = Num(label, "_xscale"), cys = Num(label, "_yscale");
         if (float.IsNaN(cx) || float.IsNaN(cy))
         {
@@ -536,18 +619,19 @@ public sealed class SplitScreenHudLayout : Script
         var tys = b.BYS * at.S;
         try
         {
-            if (Math.Abs(cx - tx) >= 0.05f) label.SetFloat(new FString("_x"), tx);
-            if (Math.Abs(cy - ty) >= 0.05f) label.SetFloat(new FString("_y"), ty);
-            if (Math.Abs(cxs - txs) >= 0.05f) label.SetFloat(new FString("_xscale"), txs);
-            if (Math.Abs(cys - tys) >= 0.05f) label.SetFloat(new FString("_yscale"), tys);
+            if (Math.Abs(cx - tx) >= 0.05f) label.SetFloat(N("_x"), tx);
+            if (Math.Abs(cy - ty) >= 0.05f) label.SetFloat(N("_y"), ty);
+            if (Math.Abs(cxs - txs) >= 0.05f) label.SetFloat(N("_xscale"), txs);
+            if (Math.Abs(cys - tys) >= 0.05f) label.SetFloat(N("_yscale"), tys);
         }
         catch (Exception e)
         {
             NameLog($"P{i + 1} name text move failed: {e.Message}");
         }
-        s_nameBase[key] = (b.BX, b.BY, b.BXS, b.BYS, Num(label, "_x"), Num(label, "_y"), Num(label, "_xscale"), Num(label, "_yscale"));
-        MoveSlotNames(gm, wheel, i, at);
-
+        float ex = Num(label, "_x"), ey = Num(label, "_y"), exs = Num(label, "_xscale"), eys = Num(label, "_yscale");
+        s_nameBase[key] = (b.BX, b.BY, b.BXS, b.BYS, ex, ey, exs, eys);
+        RememberLabel(cache, 0, label, ex, ey, exs, eys);
+        MoveSlotNames(gm, wheel, i, at, cache);
     }
     // 2026-12-14 (user: "only the text box moves, I need text box + text"): TitleGraphics is the box; the name text is each
     // gadget slot's own GadgetName label (SetMaster.GadgetSet1/GadgetSet2 Gadget_1..8, GadgetSetPC Gadget_1..6 and 9..14, as in
@@ -570,7 +654,7 @@ public sealed class SplitScreenHudLayout : Script
         return l.ToArray();
     }
 
-    private static void MoveSlotNames(BmSDK.GFxUI.GFxObject gm, IntPtr wheel, int i, Place at)
+    private static void MoveSlotNames(BmSDK.GFxUI.GFxObject gm, IntPtr wheel, int i, Place at, LabelCache cache)
     {
         if (!s_slotOk.TryGetValue(wheel, out var ok))
         {
@@ -593,6 +677,10 @@ public sealed class SplitScreenHudLayout : Script
         }
         foreach (var s in ok)
         {
+            if (LabelUnchanged(cache, 1 + s))
+            {
+                continue;
+            }
             var lbl = Child(gm, s_slotNames[s] + ".GadgetName");
             if (lbl == null)
             {
@@ -612,17 +700,19 @@ public sealed class SplitScreenHudLayout : Script
             float tx = b.BX + at.X, ty = b.BY + at.Y, txs = b.BXS * at.S, tys = b.BYS * at.S;
             try
             {
-                if (Math.Abs(cx - tx) >= 0.05f) lbl.SetFloat(new FString("_x"), tx);
-                if (Math.Abs(cy - ty) >= 0.05f) lbl.SetFloat(new FString("_y"), ty);
-                if (Math.Abs(cxs - txs) >= 0.05f) lbl.SetFloat(new FString("_xscale"), txs);
-                if (Math.Abs(cys - tys) >= 0.05f) lbl.SetFloat(new FString("_yscale"), tys);
+                if (Math.Abs(cx - tx) >= 0.05f) lbl.SetFloat(N("_x"), tx);
+                if (Math.Abs(cy - ty) >= 0.05f) lbl.SetFloat(N("_y"), ty);
+                if (Math.Abs(cxs - txs) >= 0.05f) lbl.SetFloat(N("_xscale"), txs);
+                if (Math.Abs(cys - tys) >= 0.05f) lbl.SetFloat(N("_yscale"), tys);
             }
             catch (Exception e)
             {
                 NameLog($"P{i + 1} slot name move failed: {e.Message}");
                 return;
             }
-            s_nameBase[key] = (b.BX, b.BY, b.BXS, b.BYS, Num(lbl, "_x"), Num(lbl, "_y"), Num(lbl, "_xscale"), Num(lbl, "_yscale"));
+            float ex = Num(lbl, "_x"), ey = Num(lbl, "_y"), exs = Num(lbl, "_xscale"), eys = Num(lbl, "_yscale");
+            s_nameBase[key] = (b.BX, b.BY, b.BXS, b.BYS, ex, ey, exs, eys);
+            RememberLabel(cache, 1 + s, lbl, ex, ey, exs, eys);
         }
     }
 
@@ -669,7 +759,7 @@ public sealed class SplitScreenHudLayout : Script
         BmSDK.GFxUI.GFxObject? master;
         try
         {
-            master = g.GetObject(new FString("HealthAndXPMaster"), null);
+            master = g.GetObject(N("HealthAndXPMaster"), null);
         }
         catch
         {
@@ -889,19 +979,19 @@ public sealed class SplitScreenHudLayout : Script
 
     private static void LogCombo(int player, object clip, object root)
     {
-        if (clip is not BmSDK.GFxUI.GFxObject c || s_comboLogs >= ModLog.Cap(60))
+        if (!ModLog.Enabled || clip is not BmSDK.GFxUI.GFxObject c || s_comboLogs >= ModLog.Cap(60))
         {
             return;
         }
         try
         {
-            var vis = c.GetBool(new FString("_visible"));
-            var alpha = c.GetFloat(new FString("_alpha"));
-            var frame = c.GetFloat(new FString("_currentframe"));
-            var x = c.GetFloat(new FString("_x"));
-            var y = c.GetFloat(new FString("_y"));
-            var w = c.GetFloat(new FString("_width"));
-            var h = c.GetFloat(new FString("_height"));
+            var vis = c.GetBool(N("_visible"));
+            var alpha = c.GetFloat(N("_alpha"));
+            var frame = c.GetFloat(N("_currentframe"));
+            var x = c.GetFloat(N("_x"));
+            var y = c.GetFloat(N("_y"));
+            var w = c.GetFloat(N("_width"));
+            var h = c.GetFloat(N("_height"));
             var state = $"visible {vis} alpha {alpha:0}"; // frames left out: the meter animates constantly
             if (s_comboState.TryGetValue(player, out var was) && was == state)
             {
@@ -912,13 +1002,13 @@ public sealed class SplitScreenHudLayout : Script
             float mx = 0, my = 0, rx = 0, ry = 0;
             if (root is BmSDK.GFxUI.GFxObject r)
             {
-                rx = r.GetFloat(new FString("_x"));
-                ry = r.GetFloat(new FString("_y"));
-                var m = r.GetObject(new FString("HealthAndXPMaster"), null);
+                rx = r.GetFloat(N("_x"));
+                ry = r.GetFloat(N("_y"));
+                var m = r.GetObject(N("HealthAndXPMaster"), null);
                 if (m != null)
                 {
-                    mx = m.GetFloat(new FString("_x"));
-                    my = m.GetFloat(new FString("_y"));
+                    mx = m.GetFloat(N("_x"));
+                    my = m.GetFloat(N("_y"));
                 }
             }
             s_comboLogs++;
@@ -1199,7 +1289,7 @@ public sealed class SplitScreenHudLayout : Script
             {
                 return;
             }
-            var contents = root.GetObject(new FString("Contents"), null);
+            var contents = root.GetObject(N("Contents"), null);
             var rdi = Call(root, "GetDisplayInfo");
             var cdi = contents == null ? null : Call(contents, "GetDisplayInfo");
             if (rdi == null || cdi == null)
@@ -1290,9 +1380,9 @@ public sealed class SplitScreenHudLayout : Script
                 {
                     try
                     {
-                        clip.GotoAndStop(new FString("Hold"));
-                        clip.SetBool(new FString("_visible"), true);
-                        clip.SetFloat(new FString("_alpha"), 100f);
+                        clip.GotoAndStop(N("Hold"));
+                        clip.SetBool(N("_visible"), true);
+                        clip.SetFloat(N("_alpha"), 100f);
                     }
                     catch
                     {
@@ -1404,7 +1494,7 @@ public sealed class SplitScreenHudLayout : Script
                         s_orig[key + k] = o;
                         try
                         {
-                            s_width[wkey] = top is BmSDK.GFxUI.GFxObject g ? g.GetFloat(new FString("_width")) : 0f;
+                            s_width[wkey] = top is BmSDK.GFxUI.GFxObject g ? g.GetFloat(N("_width")) : 0f;
                         }
                         catch
                         {
@@ -1421,6 +1511,13 @@ public sealed class SplitScreenHudLayout : Script
                         // (P2's at scale 0, P1's at scale 160 above the screen), then held there. A boss bar clip always loads
                         // at 0,0 and full size, so in 3-4 players that is its starting spot.
                         o = (0f, 0f, 100f, 100f);
+                    }
+                    if (mp && piece.Name == "wheel")
+                    {
+                        // 2026-12-24 (user: wheels half off the panes): when P3 joins a two-player game the wheels were read where
+                        // SplitScreenGadgetWheel had put them for two players, and placed from there. The game always loads a wheel
+                        // at this spot and size (every run in the log), so that is the starting spot.
+                        o = (220.45f, 521.05f, 169.9997f, 169.9997f);
                     }
                     var at = At(piece.Name, Locked(piece.Name) ? 0 : i);
                     if (restore)
@@ -1737,11 +1834,11 @@ public sealed class SplitScreenHudLayout : Script
                 return fix;
             }
             var bar = ext.LocalRootStringPath + ".Master.HealthBar0";
-            if (hm.GetVariableObject(bar, null) == null)
+            if (hm.GetVariableObject(GameText.Of(bar), null) == null)
             {
                 return fix;
             }
-            var moved = (hm.GetVariableNumber(bar + "._x") - 6f) * scale;
+            var moved = (hm.GetVariableNumber(GameText.Of(bar + "._x")) - 6f) * scale;
             if (moved < move * 0.5f)
             {
                 return fix; // not moved yet
@@ -1853,7 +1950,7 @@ public sealed class SplitScreenHudLayout : Script
             {
                 s_bossNames[e.Ptr] = bn = new BossName();
             }
-            string V(string p) => m.GetVariableString(new FString(p)).ToString();
+            string V(string p) => m.GetVariableString(GameText.Of(p)).TakeText();
             bool Has(string p) => V(p + "._x") is { Length: > 0 } s && s != "undefined";
             static float N(string s) => float.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out var f) ? f : float.NaN;
             if (bn.Path.Length == 0 || !Has(bn.Path))
@@ -1909,8 +2006,8 @@ public sealed class SplitScreenHudLayout : Script
                                 if (s_holdBossNames)
                                 {
                                     // debug "bossnamehold": stop the name's clip so the name stays up for a screenshot
-                                    m.GetVariableObject(new FString(holder), null)?.Invoke(new FString("stop"), new TArray<BmSDK.GFxUI.GFxMoviePlayer.FASValue>(0));
-                                    m.GetVariableObject(new FString(clip), null)?.Invoke(new FString("stop"), new TArray<BmSDK.GFxUI.GFxMoviePlayer.FASValue>(0));
+                                    m.GetVariableObject(GameText.Of(holder), null)?.Invoke(GameText.Of("stop"), new TArray<BmSDK.GFxUI.GFxMoviePlayer.FASValue>(0));
+                                    m.GetVariableObject(GameText.Of(clip), null)?.Invoke(GameText.Of("stop"), new TArray<BmSDK.GFxUI.GFxMoviePlayer.FASValue>(0));
                                 }
                                 Log($"P{i + 1} boss name text found at {field[(e.LocalRootStringPath.ToString().Length + 1)..]} ('{t}', x {bn.OrigX:0.0})");
                                 break;
@@ -1928,8 +2025,8 @@ public sealed class SplitScreenHudLayout : Script
             {
                 if (xs < 0f)
                 {
-                    m.SetVariableNumber(new FString(bn.Path + "._xscale"), -xs);
-                    m.SetVariableNumber(new FString(bn.Path + "._x"), bn.OrigX);
+                    m.SetVariableNumber(GameText.Of(bn.Path + "._xscale"), -xs);
+                    m.SetVariableNumber(GameText.Of(bn.Path + "._x"), bn.OrigX);
                 }
                 bn.Done = "";
                 return;
@@ -1950,8 +2047,8 @@ public sealed class SplitScreenHudLayout : Script
             {
                 return;
             }
-            m.SetVariableNumber(new FString(bn.Path + "._xscale"), -Math.Abs(float.IsNaN(xs) ? 100f : xs));
-            m.SetVariableNumber(new FString(bn.Path + "._x"), nx);
+            m.SetVariableNumber(GameText.Of(bn.Path + "._xscale"), -Math.Abs(float.IsNaN(xs) ? 100f : xs));
+            m.SetVariableNumber(GameText.Of(bn.Path + "._x"), nx);
             bn.Done = state;
             Log(string.Format(CultureInfo.InvariantCulture, "P{0} boss name text flipped back (field width {1:0.0}, letters {2:0.0}, {3}): x {4:0.0} -> {5:0.0}",
                 i + 1, w, tw, html.Contains("ALIGN=\"LEFT\"") ? "left" : html.Contains("ALIGN=\"CENTER\"") ? "centred" : "right-aligned", bn.OrigX, nx));
@@ -1989,8 +2086,8 @@ public sealed class SplitScreenHudLayout : Script
                     {
                         continue;
                     }
-                    var mine = pm.GetVariableNumber(p1Bar.LocalRootStringPath + ".Master.HealthBar0._x");
-                    var theirs = om.GetVariableNumber(o.LocalRootStringPath + ".Master.HealthBar0._x");
+                    var mine = pm.GetVariableNumber(GameText.Of(p1Bar.LocalRootStringPath + ".Master.HealthBar0._x"));
+                    var theirs = om.GetVariableNumber(GameText.Of(o.LocalRootStringPath + ".Master.HealthBar0._x"));
                     // only once the game has moved both (a bar not yet moved reads its unmoved spot)
                     value = theirs > 50f && mine > 50f ? Math.Max(0f, theirs - mine) : value;
                     if (value > 0.5f && s_logged.Add($"shortfall:{p1Bar.Ptr}:{(int)value}"))

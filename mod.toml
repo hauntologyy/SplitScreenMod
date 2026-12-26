@@ -1,7 +1,8 @@
 # Upgrades every player has while 2+ players are in the story, even if the save hasn't unlocked them (the save isn't changed; solo play keeps the save's upgrades). "none" = off.
 splitscreen_free_upgrades = "Batman_CriticalStrikes, Batman_CounterCriticalStrikes"
 name = "Split-Screen Mod (Arkham Origins)"
-description = "Adds support for 2-player split-screen to Batman: Arkham Origins"
+version = "1.0"
+description = "Adds support for up to 4-player split-screen to Batman: Arkham Origins"
 
 [preload]
 packages = [
@@ -22,8 +23,10 @@ section_log_key = "F7"        # DEV: F7 turns the section log on / off by hand
 layout_horizontal = false # Whether 2P split screen should prefer a horizontal split (true) or side by side (false)
 letterboxing = false # Whether black bars should appear (true) or each pane should fill its half of the screen (false)
 multiplayer_aspect_fix = true # 3-4 players: every pane's picture gets that pane's real shape (no stretch, e.g. P1's wide top pane with 3 players)
+fix_projection = false # old stretch fix (rescales the image matrices every frame). Off since 2026-12-24: the camera method in SplitScreenAspect fixes the shape itself (ported from City, where the old fix broke after a few game overs). true = turn the old fix back on
 multiplayer_wide_fov = true # 3-4 players: a pane wider than the screen also sees wider, in proportion (false = same sideways view, cropped top and bottom)
 multiplayer_wide_fov_extra = 1.15 # 3-4 players: extra zoom-out for a wide pane (P1's with 3 players); 1 = same height as a full-screen view. Page Up / Page Down change it live in multiplayer (0.05 steps), Home resets
+reflections_off_from_players = 3 # with this many players or more, the game's reflections are switched off in levels (about 20% more fps indoors with 3-4 players); 0 = never. The game's own settings file is not changed
 multiplayer_p3_health_flip = true # the right-hand small pane's health bar (P3 with 3 players; P2 and P4 with 4) is shown as a mirror image, flipped in place; it is placed with P3's own HUD keys (not tied to P2)
 multiplayer_p3_health_flip_width = 375.9 # how far (HUD units, before scaling) the flipped bar is moved right to stay in place; fixed, because the bar's measured width changes while it animates
 multiplayer_p3_mirror = false # 3-4 players: P3's combo meter, level up prompt and compass mirror P2's (same height and size, right side); P3's own moves nudge them
@@ -57,7 +60,7 @@ player_hooks_off = "" # turn single ones off, comma separated: FinalCounterCam, 
 combat_point_guard = true  # crash fix: the game's combat-point check reads a knocked-out thug's missing AI controller (crash during takedowns). Logged as "CombatGuard:"
 p2_health_like_batman = true  # P2's health and armour follow Batman's (P1's): armour switched on and at Batman's armour tier, so P2 is protected by Batman's armour upgrades. Never lowered. Logged as "HealthShare:"
 shared_health_refill = true   # when one player's health is refilled (end of a fight, level-up, story refills), every other living player's is too. Logged as "HealthShare:"
-cutscene_log = true           # log cutscene stand-ins and any model wearing P2's meshes during cutscenes ("Cutscene:" lines in the log)
+cutscene_log = false           # log cutscene stand-ins and any model wearing P2's meshes during cutscenes ("Cutscene:" lines in the log)
 boss_focus = true             # Bane, Deathstroke and Killer Croc fight whichever player hits them (attacks, counters, beatdowns and boss cameras go to that player; the boss health bar stays on P1's HUD) instead of only P1. Logged as "BossFocus:"
 boss_croc_bite = true         # Killer Croc's bite on P2+: the bite takes that player's A presses (if the game ignores them, the mod reads their pad and counts each press). Logged as "CrocBite:"
 boss_croc_bite_hud = true     # Killer Croc's bite on P2+: his HUD (where the mash-A prompt is drawn) is that player's during the bite, then back on P1
@@ -71,6 +74,14 @@ boss_titan_takedown_lock = true # once a player starts a takedown on Titan Bane,
 boss_titan_beatdown_guard = true # P2's Titan beatdown ended at once when a press reached it before it had started; true = that early press is held back (P2+ only)
 boss_titan_end_regroup = true # Titan Bane's ending: 0.8 s after the showdown begins (or when it ends, if sooner; 90 s after the wall break at the latest), every player not in the showdown is moved next to the one who is (P1 or P2)
 guard_scripted_deaths = true # P2+ is not killed by a script while still on health (Firefly's end cutscene killed a P2 who also grappled him, and that counted as a game over); real deaths from damage still count. The player is brought back next to P1 after the cutscene
+shared_game_over = true # when P2, P3 or P4 dies, every player gets the game over (Mission Failed, checkpoint reload), the same as when P1 dies. false = they stay down until P1 finishes. Logged as "SharedGameOver:"
+glide_dive_bomb = true # 2+ players: any player whose character can glide (e.g. Robin from the RobinMod DLC) can also dive bomb and use the grapnel boost (grapple accelerator). Changes only the loaded character config in memory, never the Robin mod's files
+busy_target_guard = true # 2+ players: an enemy another player is hitting, countering or taking down can't be picked by your strike's auto-targeting (you go for another enemy instead of being pulled into their move)
+combat_slowmo_off = true # 2+ players: no slow motion from combat (counters, strikes, takedowns, finisher cameras, boss counter windows); cutscenes and the Titan Bane / Firefly showdowns keep theirs
+remote_batarang_slowmo = true # 2+ players: the remote batarang's slow motion plays as in single player (false = normal speed while it flies)
+deathstroke_fair_damage = true # 2+ players: Deathstroke takes no damage from zip kicks, or from a player he isn't fighting (the hit that turns him to a new player lands for 0; he then fights that player by his own rules)
+story_gadgets = "story" # story mode: P2-P4 as Robin, Deathstroke or Ninja Bruce also get the gadgets everyone needs (remote batarang, explosive gel, glue grenade, smoke pellet, Disruptor) once Batman has them, unless they have their own version; their wheel and quickfire buttons follow Batman's layout. "off" = only their own gadgets
+robin_claw_puzzles = true # Robin's zip claw also pulls what the Batclaw can: vent grates, pull points, Riddler trophies
 firefly_one_rider = true # Firefly's ending when both players grapple him: the first to win the ride ends it for everyone (no second end cutscene, no counters to keep pressing); a loss while the other is still riding is not a game over
 firefly_sync_rides = true # Firefly's ending when both players grapple him together: the second rider's ride is kept on the first rider's progress, so both get their counter prompts at the same time
 firefly_long_path = true # Firefly's ending with both players: the second rider is started with Firefly's state as it was before the first rider's start, so both get the full ride (the short ride is a glitch); if it still comes back short, the first rider's ride is restarted so both ride together
@@ -81,8 +92,9 @@ gadget_name_probe = false # DEV: checks the gadget wheel's Flash names one at a 
 room_name_always_shown = false # TEST: the location name banner stays on screen (held on its Hold frame) so it can be placed (turn off when done)
 xp_always_shown = false # TEST: every player's XP bar stays on screen so it can be placed (turn off when done)
 hide_room_name = true # the location name banner (shown on entering a district) is hidden while two or more players are in. Logged as "RoomName:"
+controller_order = true   # on the main menu the first controller pressed is P1's, the next one P2's, and so on (Back out of the multiplayer menu to choose again); false = the order they were plugged in
 menu_shared_input = true # P2's pad can drive P1's in-game menus (pause, map, upgrades): whichever pad is pressed last controls the open menu. P2's Start / Back open the pause menu / map. Logged as "MenuInput:"
-multiplayer_count_menu = true # MULTIPLAYER on the main menu first asks for 2, 3 or 4 players, then opens the story menu (false = always 2 players)
+multiplayer_count_menu = true # SPLITSCREEN on the main menu first asks for 2, 3 or 4 players, then opens the story menu (false = always 2 players)
 pause_pp = false # false = skip the pause backdrop effect with two players (the game only puts it on P1's view)
 p2_health_flip = true # P2's health bar (the bar only) is mirrored
 p2_combo_mirror = true # P2's combo meter mirrors P1's position (same height and size); P2's own HUD-key moves nudge it
@@ -93,6 +105,7 @@ p2_select_sound = "Play_UI_FinalSelect" # sound on the challenge P1 -> P2 pick c
 camera_follow_p1 = true # the level's fight cameras (e.g. Firefly's FireFlyCam) and scripted look-ats/zooms that the game gives P1 are given to P2 too
 camera_tracking_all_players = true # the level's forced-perspective (tracking) cameras follow every player's position, not only P1's
 cutscene_isolation = true # story cutscenes belong to P1: P1's view fills the screen, P2-P4 are hidden, locked and can't be hurt until it ends, and only P1's character appears in it (logged as "CutsceneIsolation:")
+skip_forced_films = true # story films the game forces on you (Croc beaten, end of the Joker level, Bane intro...) can be skipped once loading is done; loading screens and Batwing clips stay as they are
 cutscene_single_view = true # cutscenes that show every player the same camera are shown once, full screen, instead of twice in the split
 camera_tracking_single_view = true # 2-4 players: while the level's forced-perspective (tracking) camera runs, the split is replaced by one full-screen view of it (it frames every player)
 camera_firefly_attack_for_all = true # Firefly's attack/stun camera is shown on every player's view, not only P1's
@@ -105,7 +118,8 @@ p2_hud_hide_in_cinematics = true # P2-P4's HUD hides whenever the game hides P1'
 others_can_interrogate = true # P2-P4 get the interrogate prompt on a surrendered thug too and can do the interrogation
 protect_interrogation_thug = true # nobody can knock out a surrendered thug who still has to be interrogated (that softlocked the story)
 boss_bar_link = true # true = P2's copy follows P1's bar, lined up across the middle (P2's hud_layout line is then a nudge on top); false = each player's bar placed on its own with the HUD keys
-coop_death_fx_mute = true # co-op: mute the enemy death effect (Deathstroke's 3D effect showed for everyone); logged as DeathFx
+coop_death_fx_mute = true # co-op: mute the enemy death effect (Deathstroke's 3D effect showed for everyone)
+coop_death_fx_log = false # DEV: search the whole world after each enemy death and log every effect seen ("DeathFx:" lines, needs mod_log); slow, leave off for play
 coop_death_fx_mute_names = "" # extra comma-separated particle name parts to mute after an enemy death (fill in from the DeathFx log)
 boss_titan_nearest = false    # old rule: point Titan Bane at whichever player is clearly nearer (made him flip between players)
 boss_camera_center = true     # zero the sideways camera offset the Deathstroke fight leaves on a player's camera (logged as "BossCamera: P1 camera ...")
@@ -120,6 +134,16 @@ auto_start = ""         # dev: a BmGame.ini level start name, "start batentry?..
 auto_start_slot = 3
 auto_start_delay = 3
 auto_start_players = 3   # dev: after an auto start / debug 'level', add players up to this many (1 = single player)
+perf_log = false         # DEV: frame time, script cost and memory for every area, level and menu: Logs\Perf.csv, Perf-scripts.csv, Perf-hitches.txt
+perf_log_hitch_ms = 50    # DEV: frames longer than this are listed in Perf-hitches.txt
+perf_log_segment_s = 60   # DEV: at least one line per this many seconds in the same area
+perf_menu_test = false    # DEV: on the main menu, start the automatic menu test (needs perf_log = true; 2 and 3 players, split-screen only)
+perf_menu_test_levels = "Regent Hotel; Open World - Old Gotham"
+perf_menu_test_screens = "" # DEV: extra pause screens to open, separated by ;
+perf_menu_test_seconds = 12
+perf_menu_test_players = "2,3,4" # DEV: which player counts the menu test measures
+perf_menu_test_mode = "menus" # DEV: "menus", or "experiments" = switch one graphics feature off at a time in each level
+perf_experiment_list = "" # DEV: own experiments, "Setting=test/normal + Setting=test/normal; ..."; empty = the built-in list
 dev_godmode = true       # dev: keep every player's health full (testing only)
 p2_fall_rescue = true         # far from P1 the city's buildings can be drawn without their collision; when P2 falls through (lands in water, or drops far while not gliding), P2 is moved next to P1. Logged as "FallRescue:"
 p2_tether = true # a player who can't glide (e.g. Deathstroke) and falls more than p2_tether_start units from P1 is pulled through the air to P1 and trails P1 while P1 glides or grapples; ends on landing. Logged as "Tether:"

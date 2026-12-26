@@ -167,7 +167,7 @@ public sealed class SplitScreenBossBarSpan : Script
             if (e.HostMovie is not BmSDK.GFxUI.GFxMoviePlayer m || !m.IsValid || !m.bMovieIsOpen) continue;
             var who = s_copy != null && e.Ptr == s_copy.Ptr ? "P2 copy" : IsP1(e) ? "P1" : "other";
             var path = e.LocalRootStringPath + "." + rel;
-            sb.Append($"{who}: {m.GetVariableString(path)} | ");
+            sb.Append($"{who}: {m.GetVariableString(GameText.Of(path))} | ");
         }
         return sb.Length > 0 ? sb.ToString() : "no open boss bar";
     }
@@ -193,10 +193,10 @@ public sealed class SplitScreenBossBarSpan : Script
                     for (var n = 0; n <= max; n++)
                     {
                         var c = $"{p}.instance{n}";
-                        var x = m.GetVariableString(new FString(c + "._x")).ToString();
+                        var x = m.GetVariableString(GameText.Of(c + "._x")).TakeText();
                         if (string.IsNullOrEmpty(x) || x == "undefined") continue;
-                        var t = m.GetVariableString(new FString(c + ".text")).ToString();
-                        sb.Append($"{c[(e.LocalRootStringPath.ToString().Length + 1)..]} x={x} y={m.GetVariableString(new FString(c + "._y"))} w={m.GetVariableString(new FString(c + "._width"))} xs={m.GetVariableString(new FString(c + "._xscale"))} tw={m.GetVariableString(new FString(c + ".textWidth"))}{(string.IsNullOrEmpty(t) || t == "undefined" ? "" : $" text='{t}'")}; ");
+                        var t = m.GetVariableString(GameText.Of(c + ".text")).TakeText();
+                        sb.Append($"{c[(e.LocalRootStringPath.ToString().Length + 1)..]} x={x} y={m.GetVariableString(GameText.Of(c + "._y"))} w={m.GetVariableString(GameText.Of(c + "._width"))} xs={m.GetVariableString(GameText.Of(c + "._xscale"))} tw={m.GetVariableString(GameText.Of(c + ".textWidth"))}{(string.IsNullOrEmpty(t) || t == "undefined" ? "" : $" text='{t}'")}; ");
                         next.Add(c);
                     }
                 }
@@ -274,7 +274,7 @@ public sealed class SplitScreenBossBarSpan : Script
             return false;
         }
         var root = c.LocalRootStringPath.ToString();
-        if (string.IsNullOrEmpty(root) || m.GetVariableObject(root, null) == null)
+        if (string.IsNullOrEmpty(root) || m.GetVariableObject(GameText.Of(root), null) == null)
         {
             if (!s_pausedLogged) { s_pausedLogged = true; Log($"calls on P2's copy paused: its clip {root} is gone"); }
             return false;
@@ -538,7 +538,7 @@ public sealed class SplitScreenBossBarSpan : Script
             {
                 var movie = m.Bar.HostMovie as BmSDK.GFxUI.GFxMoviePlayer;
                 var root = m.Bar.LocalRootStringPath.ToString();
-                if (movie != null && movie.IsValid && movie.bMovieIsOpen && !string.IsNullOrEmpty(root) && movie.GetVariableObject(root, null) != null)
+                if (movie != null && movie.IsValid && movie.bMovieIsOpen && !string.IsNullOrEmpty(root) && movie.GetVariableObject(GameText.Of(root), null) != null)
                 {
                     m.Bar.bReadyToCallFunctions = true;
                     m.ReadyForced = true;
@@ -588,9 +588,9 @@ public sealed class SplitScreenBossBarSpan : Script
                     {
                         var path = c.LocalRootStringPath.ToString();
                         var cut = path.LastIndexOf('.');
-                        hm.SetVariableBool(path + "._visible", true);
-                        if (cut > 0) hm.SetVariableBool(path.Substring(0, cut) + "._visible", true);
-                        hm.SetVariableNumber(path + "._alpha", 100);
+                        hm.SetVariableBool(GameText.Of(path + "._visible"), true);
+                        if (cut > 0) hm.SetVariableBool(GameText.Of(path.Substring(0, cut) + "._visible"), true);
+                        hm.SetVariableNumber(GameText.Of(path + "._alpha"), 100);
                     }
                     Log($"mp: P{j + 1}'s {(m.Own ? "own bar" : "copy")} is up (health {s_health?.ToString("0.##") ?? "?"}, init {s_init?.ToString("0.##") ?? "100"})");
                 }
@@ -614,11 +614,11 @@ public sealed class SplitScreenBossBarSpan : Script
                     if (!string.IsNullOrEmpty(pr) && !string.IsNullOrEmpty(cr))
                     {
                         var pp = pr.LastIndexOf('.') > 0 ? pr.Substring(0, pr.LastIndexOf('.')) : pr;
-                        var shown = pm.GetVariableBool(pr + "._visible") && pm.GetVariableNumber(pr + "._alpha") > 0 && pm.GetVariableBool(pp + "._visible");
+                        var shown = pm.GetVariableBool(GameText.Of(pr + "._visible")) && pm.GetVariableNumber(GameText.Of(pr + "._alpha")) > 0 && pm.GetVariableBool(GameText.Of(pp + "._visible"));
                         if (m.Shown != shown)
                         {
                             m.Shown = shown;
-                            cm.SetVariableBool(cr + "._visible", shown);
+                            cm.SetVariableBool(GameText.Of(cr + "._visible"), shown);
                             Log($"mp: P{j + 1}'s copy {(shown ? "shown" : "hidden")}: P1's bar is {(shown ? "shown" : "not shown")}");
                         }
                     }
@@ -910,7 +910,7 @@ public sealed class SplitScreenBossBarSpan : Script
         {
             var movie = s_copy.HostMovie as BmSDK.GFxUI.GFxMoviePlayer;
             var root = s_copy.LocalRootStringPath.ToString();
-            if (movie != null && !string.IsNullOrEmpty(root) && movie.GetVariableObject(root, null) != null)
+            if (movie != null && !string.IsNullOrEmpty(root) && movie.GetVariableObject(GameText.Of(root), null) != null)
             {
                 s_copy.bReadyToCallFunctions = true;
                 s_readyForced = true;
@@ -966,9 +966,9 @@ public sealed class SplitScreenBossBarSpan : Script
                     // P2's HUD is built by the mod, so the slot the clip loads into may be left hidden.
                     var path = c.LocalRootStringPath.ToString();
                     var cut = path.LastIndexOf('.');
-                    hm.SetVariableBool(path + "._visible", true);
-                    if (cut > 0) hm.SetVariableBool(path.Substring(0, cut) + "._visible", true);
-                    hm.SetVariableNumber(path + "._alpha", 100);
+                    hm.SetVariableBool(GameText.Of(path + "._visible"), true);
+                    if (cut > 0) hm.SetVariableBool(GameText.Of(path.Substring(0, cut) + "._visible"), true);
+                    hm.SetVariableNumber(GameText.Of(path + "._alpha"), 100);
                 }
                 Log($"P2's copy is up (health {s_health?.ToString() ?? "?"}, init {(s_init?.ToString() ?? "none seen, sent 100")})");
                 s_compareAt = Environment.TickCount64 + 2000;
@@ -1049,13 +1049,13 @@ public sealed class SplitScreenBossBarSpan : Script
                 return;
             }
             var pp = pr.LastIndexOf('.') > 0 ? pr.Substring(0, pr.LastIndexOf('.')) : pr;
-            var shown = pm.GetVariableBool(pr + "._visible") && pm.GetVariableNumber(pr + "._alpha") > 0 && pm.GetVariableBool(pp + "._visible");
+            var shown = pm.GetVariableBool(GameText.Of(pr + "._visible")) && pm.GetVariableNumber(GameText.Of(pr + "._alpha")) > 0 && pm.GetVariableBool(GameText.Of(pp + "._visible"));
             if (s_copyShown == shown)
             {
                 return;
             }
             s_copyShown = shown;
-            cm.SetVariableBool(cr + "._visible", shown);
+            cm.SetVariableBool(GameText.Of(cr + "._visible"), shown);
             Log($"P2's copy {(shown ? "shown" : "hidden")}: P1's bar is {(shown ? "shown" : "not shown")}");
         }
         catch (Exception e)
@@ -1088,7 +1088,7 @@ public sealed class SplitScreenBossBarSpan : Script
                 var sb = new System.Text.StringBuilder($"{who} {root}: ready={e.bReadyToCallFunctions}");
                 foreach (var p in new[] { parent, root })
                 {
-                    sb.Append($" | {p.Substring(p.LastIndexOf('.') + 1)}: vis={hm.GetVariableBool(p + "._visible")} alpha={hm.GetVariableNumber(p + "._alpha")} x={hm.GetVariableNumber(p + "._x")} y={hm.GetVariableNumber(p + "._y")} xs={hm.GetVariableNumber(p + "._xscale")} w={hm.GetVariableNumber(p + "._width")} h={hm.GetVariableNumber(p + "._height")} frame={hm.GetVariableNumber(p + "._currentframe")}/{hm.GetVariableNumber(p + "._totalframes")}");
+                    sb.Append($" | {p.Substring(p.LastIndexOf('.') + 1)}: vis={hm.GetVariableBool(GameText.Of(p + "._visible"))} alpha={hm.GetVariableNumber(GameText.Of(p + "._alpha"))} x={hm.GetVariableNumber(GameText.Of(p + "._x"))} y={hm.GetVariableNumber(GameText.Of(p + "._y"))} xs={hm.GetVariableNumber(GameText.Of(p + "._xscale"))} w={hm.GetVariableNumber(GameText.Of(p + "._width"))} h={hm.GetVariableNumber(GameText.Of(p + "._height"))} frame={hm.GetVariableNumber(GameText.Of(p + "._currentframe"))}/{hm.GetVariableNumber(GameText.Of(p + "._totalframes"))}");
                 }
                 Log(sb.ToString());
             }

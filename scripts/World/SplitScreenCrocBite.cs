@@ -312,6 +312,10 @@ public sealed class SplitScreenCrocBite : Script
         {
             // player index as pad index
         }
+        if (Gameplay.SplitScreenControllerOrder.Active)
+        {
+            return Gameplay.SplitScreenControllerOrder.Read((int)id, out var q) ? q.Buttons : (ushort)0;
+        }
         XInputState st;
         try
         {

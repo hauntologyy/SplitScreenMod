@@ -8,6 +8,9 @@ namespace Etkramer.SplitScreen;
 // Force() writes even with mod_log = false: used for things the player asks for explicitly (Shift+T / Shift+Y).
 internal static class ModLog
 {
+    // 2026-12-22 (user: "add a version number for V1.0"): the mod's version, shown in each log session header (also in mod.toml and the README).
+    public const string Version = "1.0";
+
     // 2026-12-11: mod_log_extended = true (for long boss fights, 15-20 min): every per-topic line cap is 10x
     // (ModLog.Cap), the log moves to .old.txt only past 50 MB instead of 5 MB, and BossFocus writes a boss heartbeat.
     private static long MaxBytes => Extended ? 50L * 1024 * 1024 : 5L * 1024 * 1024;
@@ -106,7 +109,7 @@ internal static class ModLog
         }
         System.IO.File.AppendAllText(
             path,
-            $"{Environment.NewLine}===== session {DateTime.Now:yyyy-MM-dd HH:mm:ss} (mod_log={s_enabled}, extended={s_extended}) ====={Environment.NewLine}"
+            $"{Environment.NewLine}===== session {DateTime.Now:yyyy-MM-dd HH:mm:ss} (V{Version}, mod_log={s_enabled}, extended={s_extended}) ====={Environment.NewLine}"
         );
 
         // A .NET exception nobody caught ends the game; put it in this log too, since BmSDK's own log is replaced on the next start.

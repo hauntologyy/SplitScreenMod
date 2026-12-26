@@ -103,7 +103,7 @@ public sealed class CutsceneMeshLog : Script
     {
         base.OnTick();
         var now = Environment.TickCount64;
-        if (now < s_next || !On() || s_lines >= 600)
+        if (now < s_next || !ModLog.Enabled || !On() || s_lines >= 600)
         {
             return;
         }

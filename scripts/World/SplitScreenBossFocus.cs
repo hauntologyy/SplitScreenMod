@@ -40,6 +40,7 @@ public sealed class SplitScreenBossFocus : Script
         public int Focus; // player index the boss is pointed at
         public readonly long[] LastStrike = new long[4];
         public long LastSwitch;
+        public bool StrikeSwitch; // the last switch was made by a strike (not a counter press)
         public long LockUntil; // Titan: no switching while a player's takedown plays out
         public int LockPlayer = -1;
     }
@@ -647,6 +648,7 @@ public sealed class SplitScreenBossFocus : Script
         }
         // A beatdown in progress is NOT protected beyond the 1.5 s above: the other player may break in on purpose (e.g. P1
         // taking over to save P2 from a game over). User decision 2026-12-10.
+        b.StrikeSwitch = isStrike;
         PointAt(b, i, $"{(isStrike ? "hit" : "counter pressed")} by P{i + 1} ({move})");
     }
 
@@ -958,6 +960,116 @@ public sealed class SplitScreenBossFocus : Script
         }
     }
 
+    // 2026-12-24 (user: "P2 seems to be able to take Deathstroke out in combat with a combination of him being treated as a
+    // regular enemy sometimes and with specific gadgets batman doesn't have that the game might not account for like zip
+    // kick"). Deathstroke only blocks, dodges and counters the player he is fighting (Batman / BatmanRPC); a hit from anyone
+    // else landed like a hit on a thug. And Robin's zip kick (RDmgType_ZipKick / ZipKickNear) is a move the fight was never
+    // built for. With 2+ players his ModifyDamageAmount (damage type + amount only, no structs) now zeroes:
+    //   - zip kick damage;
+    //   - a hit from a player he isn't fighting, including the strike that turns him to that player (that strike landed
+    //     before he could react). From then on he fights that player and their hits go through his own rules as for P1.
+    // The attacker is the player whose current attack move is on him (shared paired move, or the move's Target). Gadget hits
+    // with no player move on him are left alone. Option deathstroke_fair_damage (default true). Logged "BossFocus: DS ...".
+    // Deathstroke's health at the last tick, to undo a zip kick's hit (applied before his zip-kicked reaction starts, and not
+    // through ModifyDamageAmount: a direct TakeDamage with RDmgType_ZipKick skipped it in the 2026-12-24 test).
+    private static readonly Dictionary<nint, int> s_dsHealth = new();
+
+    // Robin's zip kick is a batclaw pull (RBMBehaviour_ZipKicked : RBMBehaviour_BatClawed). On Deathstroke with 2+ players
+    // the pull is cancelled the moment it starts and the hit it did is given back, so it can't knock him down for free.
+    [Redirect(typeof(RBMBehaviour_BatClawed), nameof(RBMBehaviour_BatClawed.Activated), IncludeOverrides = true)]
+    private static void BatClawedActivated(RBMBehaviour_BatClawed self)
+    {
+        self.Activated();
+        try
+        {
+            if (self is not RBMBehaviour_ZipKicked || (self.Villain ?? self.HostPawn) is not MPawnVillainDeathStrokeBase ds ||
+                Game.GetEngine().GamePlayers.Count < 2 || !Opt("deathstroke_fair_damage", true))
+            {
+                return;
+            }
+            var hp = ds.Health;
+            if (s_dsHealth.TryGetValue(ds.Ptr, out var was) && was > hp)
+            {
+                ds.Health = was;
+            }
+            self.CancelBatclawed();
+            Log($"DS shrugged off a zip kick (hp {hp} -> {ds.Health})");
+        }
+        catch (Exception e)
+        {
+            Log($"DS zip kick check failed: {e.GetType().Name}: {e.Message}");
+        }
+    }
+
+    // Dev debug channel: point every live focus boss at player i ("dsfocus <n>").
+    internal static string DebugFocus(int i)
+    {
+        var sb = new System.Text.StringBuilder();
+        foreach (var ds in Game.FindObjects<MPawnVillainDeathStrokeBase>())
+        {
+            if (ds.IsValid && !ds.IsClassDefaultObject && ds.Health > 0 && PawnOf(i) != null)
+            {
+                var b = Find(ds);
+                b.StrikeSwitch = false;
+                PointAt(b, i, "debug");
+                sb.Append($"{ds.Name} now on P{CurrentFocus(ds) + 1}; ");
+            }
+        }
+        return sb.Length > 0 ? sb.ToString() : "no live Deathstroke";
+    }
+
+    [Redirect(typeof(MPawnVillainDeathStroke), nameof(MPawnVillainDeathStroke.ModifyDamageAmount), IncludeOverrides = true)]
+    private static void DeathstrokeModifyDamage(MPawnVillainDeathStroke self, Class dmgType, out float DmgAmount)
+    {
+        // the SDK wrapper reads the incoming amount from this slot before calling the game (IL checked 2026-12-24)
+        self.ModifyDamageAmount(dmgType, out DmgAmount);
+        try
+        {
+            if (DmgAmount <= 0f || Game.GetEngine().GamePlayers.Count < 2 || !Opt("deathstroke_fair_damage", true))
+            {
+                return;
+            }
+            var type = dmgType?.Name.ToString() ?? "";
+            var attacker = -1;
+            for (var i = 0; i < 4; i++)
+            {
+                if (PawnOf(i) is RPawnCombat p && p.IsValid && p.CombatMove is RCombatMove_BatmanAttack atk && atk.IsValid &&
+                    ((atk.Target != null && atk.Target.Ptr == self.Ptr) || (self.CombatMove != null && self.CombatMove.Ptr == atk.Ptr)))
+                {
+                    attacker = i;
+                    break;
+                }
+            }
+            string? why = null;
+            if (type.Contains("ZipKick", StringComparison.OrdinalIgnoreCase))
+            {
+                why = "zip kick isn't part of this fight";
+            }
+            else if (attacker >= 0)
+            {
+                var focus = CurrentFocus(self);
+                var b = Find(self);
+                if (focus != attacker)
+                {
+                    why = $"he is fighting P{focus + 1}, not P{attacker + 1}";
+                }
+                else if (b.StrikeSwitch && Environment.TickCount64 - b.LastSwitch < 400)
+                {
+                    why = $"this strike just turned him to P{attacker + 1}; he hadn't been fighting them";
+                }
+            }
+            if (why != null)
+            {
+                Log($"DS refused {DmgAmount} damage ({type}, attacker {(attacker >= 0 ? $"P{attacker + 1} {PawnOf(attacker)?.CombatMove?.Class.Name}" : "?")}, hp {self.Health}): {why}");
+                DmgAmount = 0f;
+            }
+        }
+        catch (Exception e)
+        {
+            Log($"DS damage check failed: {e.GetType().Name}: {e.Message}");
+        }
+    }
+
     [Redirect(typeof(MPawnVillainDeathStrokeBase), nameof(MPawnVillainDeathStrokeBase.CounteringDeathstroke), IncludeOverrides = true)]
     private static bool CounteringDeathstroke(MPawnVillainDeathStrokeBase self)
     {
@@ -998,6 +1110,20 @@ public sealed class SplitScreenBossFocus : Script
     {
         base.OnTick();
         var now = Environment.TickCount64;
+        try
+        {
+            foreach (var b in s_bosses)
+            {
+                if (b.Pawn is MPawnVillainDeathStrokeBase && b.Pawn.IsValid)
+                {
+                    s_dsHealth[b.Pawn.Ptr] = b.Pawn.Health;
+                }
+            }
+        }
+        catch
+        {
+            // optional
+        }
         try
         {
             AssistBeatdowns(now);

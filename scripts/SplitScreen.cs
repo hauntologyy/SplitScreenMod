@@ -173,8 +173,7 @@ public class SplitScreen : Script
                 }
 
                 // Remove the most recently added player, never P1
-                var gameViewport = Game.GetGameViewportClient();
-                gameViewport.RemovePlayer(engine.GamePlayers[engine.GamePlayers.Count - 1]);
+                Characters.PlayerRemoval.RemoveLast();
             }
         }
         else

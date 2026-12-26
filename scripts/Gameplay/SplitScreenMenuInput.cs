@@ -96,7 +96,17 @@ public sealed class SplitScreenMenuInput : Script
     private static bool ReadPad(int pad, out XInputGamepad g)
     {
         g = default;
-        if (pad < 0 || pad > 3 || s_xinput < 0)
+        if (pad < 0 || pad > 3)
+        {
+            return false;
+        }
+        if (SplitScreenControllerOrder.Active)
+        {
+            var ok = SplitScreenControllerOrder.Read(pad, out var q);
+            g = new XInputGamepad { Buttons = q.Buttons, LeftTrigger = q.LeftTrigger, RightTrigger = q.RightTrigger, ThumbLX = q.LX, ThumbLY = q.LY, ThumbRX = q.RX, ThumbRY = q.RY };
+            return ok;
+        }
+        if (s_xinput < 0)
         {
             return false;
         }
@@ -347,7 +357,9 @@ public sealed class SplitScreenMenuInput : Script
     private static void ViewportTickRedirect(GameViewportClient self, float deltaTime)
     {
         self.Tick(deltaTime);
+        var from = System.Diagnostics.Stopwatch.GetTimestamp();
         SafeTick();
+        ViewportTicks += System.Diagnostics.Stopwatch.GetTimestamp() - from;
         try
         {
             ViewportTicked?.Invoke();
@@ -360,6 +372,9 @@ public sealed class SplitScreenMenuInput : Script
 
     // Runs every viewport tick, paused or not (dev tools such as DebugChannel listen; nothing in the release does).
     public static event Action? ViewportTicked;
+
+    // time spent in SafeTick from the viewport tick; read and set back to 0 by the dev-only PerfLog
+    internal static long ViewportTicks;
 
     // Which player opened the in-game menu now open (-1: none known).
     public static int MenuOpenBy => s_menuOpenBy;
@@ -389,6 +404,7 @@ public sealed class SplitScreenMenuInput : Script
 
     private static void Tick(long now)
     {
+        SplitScreenControllerOrder.Tick(now);
         var engine = Game.GetEngine();
         // in game: the player who opened the menu (Start / Back rerouted to P1's menu, or their own menu)
         var mp = s_menuOpenBy >= 1 ? s_menuOpenBy : s_menuPartner;

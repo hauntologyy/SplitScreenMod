@@ -149,7 +149,7 @@ public sealed class RestartLog : Script
     {
         try
         {
-            return Game.GetWorldInfo()?.GetMapName(true).ToString() ?? "none";
+            return Game.GetWorldInfo()?.GetMapName(true).TakeText() ?? "none";
         }
         catch
         {

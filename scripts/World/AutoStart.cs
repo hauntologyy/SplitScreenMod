@@ -138,6 +138,9 @@ public class AutoStart : Script
         return sb.Length > 0 ? sb.ToString().TrimEnd() : "none match";
     }
 
+    // for PerfMenuTest: the last armed level has been reached
+    internal static bool Arrived => s_done && s_menuAt == 0;
+
     private static long s_frontSince;
 
     // 2026-12-21 (user: "you are also loading into singleplayer ensure you check that split screen is active whenever you load
@@ -224,6 +227,15 @@ public class AutoStart : Script
     private static long s_gatherNext;
     private static int s_gatherOk;
 
+    // 2026-12-26 (user: "p3 has no pawn"): players added after the first gathering was over were missed. Whoever adds players
+    // later (PerfMenuTest, the debug channel) asks for another 15 s of it.
+    internal static void GatherAgain()
+    {
+        s_gatherUntil = Environment.TickCount64 + 15000;
+        s_gatherNext = Environment.TickCount64 + 500;
+        s_gatherOk = 0;
+    }
+
     private static void Gather()
     {
         var now = Environment.TickCount64;
@@ -251,6 +263,7 @@ public class AutoStart : Script
             if (engine.GamePlayers[i]?.Actor?.Pawn is not { } pawn || !pawn.IsValid)
             {
                 moved++; // no pawn yet: not settled
+                Log($"players: P{i + 1} has no pawn (controller {engine.GamePlayers[i]?.Actor?.Name})");
                 continue;
             }
             if (System.Numerics.Vector3.Distance(pawn.Location, p1.Location) <= 600f)
@@ -263,7 +276,8 @@ public class AutoStart : Script
             var ok = pawn.SetLocation(to);
             if (!ok)
             {
-                pawn.Location = to; // blocked spot: placed directly, as the T-key teleport does
+                to = p1.Location; // blocked spot (a wall): on P1's own spot, where players who start together stand too
+                pawn.Location = to;
             }
             pawn.Rotation = p1.Rotation;
             try { pawn.Velocity = default; } catch { }
@@ -276,6 +290,36 @@ public class AutoStart : Script
             Log("players: everyone is beside P1");
             s_gatherUntil = 0;
         }
+    }
+
+    // 2026-12-24: the game finds its DLC after "press start", which an auto start skips; a DLC character (Robin, Ninja Bruce)
+    // then crashes the load. Ask for the same scan once and wait for it (10 s at most).
+    private static long s_dlcAskedAt;
+    private static bool s_dlcDone;
+
+    private static bool DlcReady(long now)
+    {
+        if (s_dlcDone)
+        {
+            return true;
+        }
+        if (BmSDK.Engine.GameEngine.GetDLCManager() is not RDownloadableContentManager dlc)
+        {
+            return s_dlcDone = true;
+        }
+        if (s_dlcAskedAt == 0)
+        {
+            s_dlcAskedAt = now;
+            dlc.RefreshDLC();
+            return false;
+        }
+        if (now - s_dlcAskedAt < 1500 || (dlc.IsScanInProgress() && now - s_dlcAskedAt < 10000))
+        {
+            return false;
+        }
+        s_dlcDone = true;
+        Log($"DLC scan done after {now - s_dlcAskedAt} ms (still scanning: {dlc.IsScanInProgress()})");
+        return true;
     }
 
     public override void OnTick()
@@ -309,6 +353,10 @@ public class AutoStart : Script
             }
             // wait the delay on the menu itself (after a debug "level" from in game, the menu loads later than arming)
             if (now < s_fireAt || now - s_frontSince < Math.Clamp(OptI("auto_start_delay", 3), 0, 60) * 1000L)
+            {
+                return;
+            }
+            if (!DlcReady(now))
             {
                 return;
             }
@@ -360,7 +408,7 @@ public class AutoStart : Script
         {
             try
             {
-                var map = Game.GetGameInfo()?.WorldInfo?.GetMapName(false).ToString() ?? "?";
+                var map = Game.GetGameInfo()?.WorldInfo?.GetMapName(false).TakeText() ?? "?";
                 Log($"in game {(Environment.TickCount64 - s_menuAt) / 1000.0:0.0} s after the menu: map {map}");
                 s_playersFrom = Environment.TickCount64 + 6000; // add players once the map has settled
             }

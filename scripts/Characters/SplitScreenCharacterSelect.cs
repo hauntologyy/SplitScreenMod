@@ -12,7 +12,11 @@ namespace Etkramer.SplitScreen.Characters;
 [Script]
 public class SplitScreenCharacterSelect : Script
 {
-    private const int MultiplayerButtonId = 2; // RGFxMovieUI_MainMenu.MainMenuItems.MMI_MultiPlayer
+    // Our own main menu row (2026-12-26, user: "a new menu option renamed SPLITSCREEN instead of simply replacing ONLINE").
+    // The game numbers its rows 1-10; ONLINE (MMI_MultiPlayer = 2) is left exactly as the game made it.
+    private const int StoryButtonId = 5;
+    private const int SplitScreenButtonId = 9500;
+    private const string RowIcon = "SplitScreen_Row"; // the list shows "$Menus." + this until RenameRow puts the label in
 
     // Which player the character select is picking for: 0 = nobody (the game's own pick), 1 = P2, 2 = P3, 3 = P4.
     // 2026-12-12 (user): with 3-4 players the story options pick for P2, then P3, then P4 on one screen.
@@ -145,14 +149,19 @@ public class SplitScreenCharacterSelect : Script
 
     // Relabel the Multiplayer button if the main menu builds it with AddGridItem (4th argument = label override).
     // Every main-menu AddGridItem call is logged once so the ids/labels can be checked.
-    private const string ButtonLabel = "MULTIPLAYER"; // 2026-12-12 (user: co-op IS multiplayer; 2-4 players)
+    private const string ButtonLabel = "SPLITSCREEN";
     private static int s_gridLogs;
 
     [Redirect(typeof(RGFxMovieUI), nameof(RGFxMovieUI.AddGridItem))]
     private static void AddGridItemRedirect(RGFxMovieUI self, int id, FString icon, FString iconPackage, FString label, bool b1, bool b2, bool b3)
     {
+        var added = false;
         try
         {
+            if (self is RGFxMovieUI_SinglePlayerMenu story)
+            {
+                s_storyMenu = story;
+            }
             if (self is RGFxMovieUI_MainMenu mm)
             {
                 s_mainMenu = mm; // for the live row rename
@@ -160,9 +169,16 @@ public class SplitScreenCharacterSelect : Script
                 {
                     ModLog.Write($"CharacterSelect: main menu AddGridItem id={id} icon='{icon}' label='{label}'");
                 }
-                if (id == MultiplayerButtonId)
+                if (id == StoryButtonId)
                 {
-                    label = new FString(ButtonLabel);
+                    // our row goes right under STORY; fresh strings, because the game frees the ones it is given
+                    var pkg = iconPackage.ToString() ?? "";
+                    self.AddGridItem(id, icon, iconPackage, label, b1, b2, b3);
+                    added = true;
+                    s_nextRename = 0;                                   // label it as soon as the list is there:
+                    s_labelSoonUntil = Environment.TickCount64 + 1500; // look every tick for a moment
+                    self.AddGridItem(SplitScreenButtonId, new FString(RowIcon), new FString(pkg), new FString(ButtonLabel), false, false, false);
+                    return;
                 }
             }
             else if (self is RGFxMovieUI_SinglePlayerMenu && s_countMenu)
@@ -194,20 +210,22 @@ public class SplitScreenCharacterSelect : Script
         self.AddGridItem(id, icon, iconPackage, label, b1, b2, b3);
     }
 
-    // ---- Live rename of the Multiplayer row (no game files touched) ----------------------------------------------------
+    // ---- Live label of the SPLITSCREEN row (no game files touched) ----------------------------------------------------
     // Origins ignores AddGridItem's label for the list rows. The menu's Flash (WBMtl.as.frontend.ListWrapper, BmGame.upk) builds
     // each row's text as "$Menus." + icon into an array and hands it to its CLIK ScrollingList "sl" as the dataProvider; the row
-    // text field then translates "$Menus.1Player_MultiPlayer" -> "Online" (GFXUI.INT). So while the main menu is up, swap that
-    // array entry for "CO-OP" and ask the list to redraw (CLIK invalidateData).
-    private const string TitleKey = "$Menus.1Player_MultiPlayer";
+    // text field then translates "$Menus.<icon>" -> its name (GFXUI.INT). So while the main menu is up, swap that
+    // array entry for "SPLITSCREEN" and ask the list to redraw (CLIK invalidateData).
+    private const string TitleKey = "$Menus." + RowIcon;
     private const string ListPath = "_root.ScreenRoot.TheScreen.MenuTween.Menu.sl";
     private static RGFxMovieUI_MainMenu? s_mainMenu;
     private static long s_nextRename;
+    private static long s_labelSoonUntil;
     private static int s_renameLogs;
 
     public override void OnTick()
     {
         base.OnTick();
+        ApplyPlayerCount();
         ReplayHeldOption();
         TickCut();
         if (s_countMenu)
@@ -235,7 +253,7 @@ public class SplitScreenCharacterSelect : Script
         {
             return;
         }
-        s_nextRename = now + 250;
+        s_nextRename = now < s_labelSoonUntil ? 0 : now + 250;
 
         try
         {
@@ -255,20 +273,47 @@ public class SplitScreenCharacterSelect : Script
         }
     }
 
+    // Nine rows don't fit: the description box starts right under the eighth, and only about 20 units are free between that
+    // box and the Back / Select prompts (a row is 27; measured 2026-12-26). There is plenty of room above, so the title and
+    // the list go up one row per extra row, and the box and the prompts stay put. The inner parts are moved, not the clips
+    // the menu's own fade animates (a clip moved from code stops following its animation).
+    private const int RowsThatFit = 8;
+    private const float RowHeight = 27f;
+    private const float TitleTextY = -26.7f; // Title.text's own position in Frontend2.FE_AOMainMenu
+
+    private static void MakeRoom(RGFxMovieUI_MainMenu menu, int rows)
+    {
+        var up = Math.Max(0, rows - RowsThatFit) * RowHeight;
+        if (up <= 0f || Math.Abs(menu.GetVariableNumber(GameText.Of(MenuY)) + up) < 0.5f)
+        {
+            return;
+        }
+        menu.SetVariableNumber(GameText.Of(MenuY), -up);
+        menu.SetVariableNumber(GameText.Of(TitleY), TitleTextY - up);
+        if (s_renameLogs++ < ModLog.Cap(20))
+        {
+            ModLog.Write($"CharacterSelect: main menu has {rows} rows: title and list moved up {up}");
+        }
+    }
+
+    private const string MenuY = "_root.ScreenRoot.TheScreen.MenuTween.Menu._y";
+    private const string TitleY = "_root.ScreenRoot.TheScreen.Title.text._y";
+
     private static void RenameRow(RGFxMovieUI_MainMenu menu)
     {
-        var sl = menu.GetVariableObject(new FString(ListPath), null);
+        var sl = menu.GetVariableObject(GameText.Of(ListPath), null);
         if (sl == null)
         {
             return; // list not built yet (or the menu is mid-transition)
         }
-        var dp = sl.GetObject(new FString("_dataProvider"), null);
+        var dp = sl.GetObject(GameText.Of("_dataProvider"), null);
         if (dp == null)
         {
             return;
         }
 
-        var count = (int)dp.GetFloat(new FString("length"));
+        var count = (int)dp.GetFloat(GameText.Of("length"));
+        MakeRoom(menu, count);
         var changed = false;
         for (var i = 0; i < count && i < 32; i++)
         {
@@ -286,7 +331,7 @@ public class SplitScreenCharacterSelect : Script
 
         if (changed)
         {
-            sl.Invoke(new FString("invalidateData"), new TArray<BmSDK.GFxUI.GFxMoviePlayer.FASValue>(0));
+            sl.Invoke(GameText.Of("invalidateData"), new TArray<BmSDK.GFxUI.GFxMoviePlayer.FASValue>(0));
         }
         FixRenderers(sl);
     }
@@ -297,12 +342,12 @@ public class SplitScreenCharacterSelect : Script
     // "CO-OP" and set the text. A later reveal (on selection) then animates "CO-OP".
     private static void FixRenderers(BmSDK.GFxUI.GFxObject sl)
     {
-        var renderers = sl.GetObject(new FString("renderers"), null);
+        var renderers = sl.GetObject(GameText.Of("renderers"), null);
         if (renderers == null)
         {
             return;
         }
-        var count = (int)renderers.GetFloat(new FString("length"));
+        var count = (int)renderers.GetFloat(GameText.Of("length"));
         for (var i = 0; i < count && i < 32; i++)
         {
             var r = renderers.GetElementObject(i, null);
@@ -310,30 +355,30 @@ public class SplitScreenCharacterSelect : Script
             {
                 continue;
             }
-            var data = r.GetString(new FString("data")).ToString() ?? "";
+            var data = r.GetString(GameText.Of("data")).TakeText() ?? "";
             if (!IsOurLabel(data))
             {
                 continue;
             }
-            var tf = r.GetObject(new FString("textField"), null);
+            var tf = r.GetObject(GameText.Of("textField"), null);
             if (tf == null)
             {
                 continue;
             }
-            var dec = r.GetObject(new FString("Decrypter"), null);
-            var orgText = dec?.GetString(new FString("_orgText")).ToString() ?? "";
-            var shown = tf.GetString(new FString("text")).ToString() ?? "";
+            var dec = r.GetObject(GameText.Of("Decrypter"), null);
+            var orgText = dec?.GetString(GameText.Of("_orgText")).TakeText() ?? "";
+            var shown = tf.GetString(GameText.Of("text")).TakeText() ?? "";
             if (shown == data && (dec == null || orgText == data))
             {
                 continue; // already right
             }
             if (dec != null)
             {
-                dec.Invoke(new FString("RestoreTextField"), new TArray<BmSDK.GFxUI.GFxMoviePlayer.FASValue>(0));
-                dec.SetString(new FString("_orgText"), new FString(data), null);
-                dec.SetBool(new FString("_animDone"), true);
+                dec.Invoke(GameText.Of("RestoreTextField"), new TArray<BmSDK.GFxUI.GFxMoviePlayer.FASValue>(0));
+                dec.SetString(GameText.Of("_orgText"), new FString(data), null);
+                dec.SetBool(GameText.Of("_animDone"), true);
             }
-            tf.SetString(new FString("text"), new FString(data), null);
+            tf.SetString(GameText.Of("text"), new FString(data), null);
             if (s_renameLogs++ < ModLog.Cap(20))
             {
                 ModLog.Write($"CharacterSelect: fixed row renderer {i} text '{shown}' (decrypt '{orgText}') -> '{data}'");
@@ -349,6 +394,10 @@ public class SplitScreenCharacterSelect : Script
     [Redirect(typeof(RGFxMovieUI_MainMenu), nameof(RGFxMovieUI_MainMenu.GetGridButtonContext))]
     private static FString GetGridButtonContextRedirect(RGFxMovieUI_MainMenu self, int id)
     {
+        if (id == SplitScreenButtonId)
+        {
+            return new FString(ButtonDescription);
+        }
         var original = self.GetGridButtonContext(id);
         try
         {
@@ -356,12 +405,6 @@ public class SplitScreenCharacterSelect : Script
             if (s_contextLogged.Add(id))
             {
                 ModLog.Write($"CharacterSelect: main menu context id={id} '{text}'");
-            }
-            if (id == MultiplayerButtonId
-                || text.IndexOf("multiplayer", StringComparison.OrdinalIgnoreCase) >= 0
-                || text.IndexOf("online", StringComparison.OrdinalIgnoreCase) >= 0)
-            {
-                return new FString(ButtonDescription);
             }
         }
         catch
@@ -374,18 +417,20 @@ public class SplitScreenCharacterSelect : Script
     private static void MainMenuOnClickedRedirect(RGFxMovieUI_MainMenu self, int id)
     {
         ModLog.Write($"CharacterSelect: main menu clicked id={id}");
-        if (id != MultiplayerButtonId)
+        if (Busy)
+        {
+            return;
+        }
+        LeftMultiplayer(); // whatever was half done
+        if (id != SplitScreenButtonId)
         {
             // Any other button (the normal story menu, challenge maps etc.) works as in single player.
-            s_pickingFor = 0;
-            s_coopMenu = false;
-            s_coopRiddler = false;
-            s_heldOption = -1;
             self.OnClicked(id);
             return;
         }
+        SetBusy(400);
 
-        // MULTIPLAYER (2026-12-12, user: "co op IS multiplayer and leads to a changed submenu asking for 2 to 4 players
+        // SPLITSCREEN (called MULTIPLAYER until 2026-12-26; 2026-12-12, user: "co op IS multiplayer and leads to a changed submenu asking for 2 to 4 players
         // then enter the actual story submenu"): opens the game's story menu as a player-count menu (2 / 3 / 4 PLAYERS).
         // Picking a count adds (or removes) players to that count and opens the real story menu in co-op mode
         // (Continue, New Game Plus, I Am The Night, Challenge Mode...): the option picked there is held while P2 picks a
@@ -397,16 +442,16 @@ public class SplitScreenCharacterSelect : Script
             s_pickingFor = 0;
             if (!CountMenuOn())
             {
-                EnsurePlayers(2);
+                WantPlayers(2);
                 s_coopMenu = true;
-                ModLog.Write("CharacterSelect: MULTIPLAYER -> story menu (co-op, 2 players)");
+                ModLog.Write("CharacterSelect: SPLITSCREEN -> story menu (co-op, 2 players)");
                 self.TransitionForwards(new FString("FE_StoryMenu"), true);
                 return;
             }
             s_countMenu = true;
             s_countIds.Clear();
             s_coopMenu = false;
-            ModLog.Write("CharacterSelect: MULTIPLAYER -> player-count menu");
+            ModLog.Write("CharacterSelect: SPLITSCREEN -> player-count menu");
             self.TransitionForwards(new FString("FE_StoryMenu"), true);
         }
         catch (Exception e)
@@ -415,6 +460,81 @@ public class SplitScreenCharacterSelect : Script
             s_countMenu = false;
             ModLog.Write($"CharacterSelect: opening the multiplayer menu failed ({e.Message})");
         }
+    }
+
+    // ---- presses at the wrong moment, and the player count (2026-12-26, user: "stress tested against random button presses so
+    // hitting back or loading 3 players when you meant to hit 2 ... simply unloads and reloads the correct player count")
+    // A screen being swapped still takes presses for a moment. After each of the mod's own steps presses are ignored briefly,
+    // so a double press can't start the next step on the screen that is going away.
+    private static long s_busyUntil;
+    private static bool Busy => Environment.TickCount64 < s_busyUntil || s_replayAt != 0 || s_cutScreen != null;
+    private static void SetBusy(int ms) => s_busyUntil = Environment.TickCount64 + ms;
+    private const int ScreenChangeMs = 900; // the next screen was up 870 ms after a Back
+    private static bool InMultiplayerMenus => s_countMenu || s_coopMenu || s_coopReturn || s_coopRiddler || s_heldOption >= 0;
+
+    // The count the menu asked for, applied on the next tick (never inside the press itself, which can come from the very
+    // player being removed). 0 = the menu has set nothing.
+    private static int s_wantPlayers;
+    private static int s_wantTries;
+
+    private static void WantPlayers(int n)
+    {
+        s_wantPlayers = n;
+        LastWanted = n;
+        s_wantTries = 0;
+    }
+
+    private static void LeftMultiplayer()
+    {
+        s_countMenu = false;
+        s_coopMenu = false;
+        s_coopReturn = false;
+        s_coopRiddler = false;
+        s_p1ChallengePick = -1;
+        s_heldOption = -1;
+        s_heldMenu = null;
+        s_pickingFor = 0;
+        s_replayAt = 0;
+        s_countIds.Clear();
+    }
+
+    // for World\MenuStress.cs: what the menu on screen does, what it says, and the players it should have
+    internal static string Mode => s_countMenu ? "count" : s_coopMenu ? "co-op" : "normal";
+    internal static int LastWanted { get; private set; }
+    internal static bool Settled => !Busy && s_wantPlayers == 0;
+    internal static RGFxMovieUI_SinglePlayerMenu? StoryOnScreen => OpenStoryMenu();
+    internal static List<string> ScreenRows()
+    {
+        var rows = new List<string>();
+        var sl = OpenStoryMenu()?.GetVariableObject(GameText.Of(ListPath), null);
+        var renderers = sl?.GetObject(GameText.Of("renderers"), null);
+        var count = renderers == null ? 0 : (int)renderers.GetFloat(GameText.Of("length"));
+        for (var i = 0; i < count && i < 32; i++)
+        {
+            var tf = renderers!.GetElementObject(i, null)?.GetObject(GameText.Of("textField"), null);
+            var text = tf?.GetString(GameText.Of("text")).TakeText() ?? "";
+            if (text.Length > 0) rows.Add(text);
+        }
+        return rows;
+    }
+
+    private static void ApplyPlayerCount()
+    {
+        if (s_wantPlayers == 0)
+        {
+            return;
+        }
+        if (!(Game.GetGameInfo()?.IsFrontend() ?? false))
+        {
+            s_wantPlayers = 0; // a game has started: its players stay as they are
+            return;
+        }
+        if (Game.GetEngine().GamePlayers.Count == s_wantPlayers || s_wantTries++ >= 5)
+        {
+            s_wantPlayers = 0;
+            return;
+        }
+        EnsurePlayers(s_wantPlayers);
     }
 
     // ---- player-count menu (2026-12-12) --------------------------------------------------------------------------------
@@ -455,8 +575,7 @@ public class SplitScreenCharacterSelect : Script
             }
             for (var guard = 0; engine.GamePlayers.Count > n && engine.GamePlayers.Count > 1 && guard < 4; guard++)
             {
-                var last = engine.GamePlayers[engine.GamePlayers.Count - 1] as LocalPlayer;
-                if (last == null || !vc.RemovePlayer(last))
+                if (!PlayerRemoval.RemoveLast())
                 {
                     ModLog.Write($"CharacterSelect: removing P{engine.GamePlayers.Count} failed");
                     break;
@@ -471,18 +590,13 @@ public class SplitScreenCharacterSelect : Script
         }
     }
 
-    // The story menu's open instance, if any.
-    private static RGFxMovieUI_SinglePlayerMenu? OpenStoryMenu()
-    {
-        foreach (var m in Game.FindObjects<RGFxMovieUI_SinglePlayerMenu>())
-        {
-            if (m.IsValid && !m.IsClassDefaultObject)
-            {
-                return m;
-            }
-        }
-        return null;
-    }
+    // The story menu on screen. The game keeps closed ones around until its next cleanup, so searching for "a" story menu could
+    // find an old one: after Back the player counts were written there and the screen read CONTINUE STORY (user, 2026-12-26).
+    // The one that last built its buttons (AddGridItem) is the one on screen.
+    private static RGFxMovieUI_SinglePlayerMenu? s_storyMenu;
+
+    private static RGFxMovieUI_SinglePlayerMenu? OpenStoryMenu() =>
+        s_storyMenu is { } m && m.IsValid && m.bMovieIsOpen ? m : null;
 
     // Rows 0-2 of the count menu read "2 PLAYERS", "3 PLAYERS", "4 PLAYERS".
     private static void RenameCountRows()
@@ -492,8 +606,8 @@ public class SplitScreenCharacterSelect : Script
         {
             return;
         }
-        var sl = menu.GetVariableObject(new FString(ListPath), null);
-        var dp = sl?.GetObject(new FString("_dataProvider"), null);
+        var sl = menu.GetVariableObject(GameText.Of(ListPath), null);
+        var dp = sl?.GetObject(GameText.Of("_dataProvider"), null);
         if (sl == null || dp == null)
         {
             if (s_countRenameLogs++ < ModLog.Cap(3))
@@ -502,7 +616,7 @@ public class SplitScreenCharacterSelect : Script
             }
             return;
         }
-        var count = (int)dp.GetFloat(new FString("length"));
+        var count = (int)dp.GetFloat(GameText.Of("length"));
         var changed = false;
         for (var i = 0; i < count && i < s_countIds.Count; i++)
         {
@@ -520,7 +634,7 @@ public class SplitScreenCharacterSelect : Script
         }
         if (changed)
         {
-            sl.Invoke(new FString("invalidateData"), new TArray<BmSDK.GFxUI.GFxMoviePlayer.FASValue>(0));
+            sl.Invoke(GameText.Of("invalidateData"), new TArray<BmSDK.GFxUI.GFxMoviePlayer.FASValue>(0));
         }
         FixRenderers(sl);
     }
@@ -549,6 +663,9 @@ public class SplitScreenCharacterSelect : Script
     private static RGFxMovieUI_SinglePlayerMenu? s_heldMenu;
     private static long s_replayAt;
     private static bool s_replaying;
+    // 2026-12-26: the held button has been pressed for real, but the players can still come back to the story menu (Back on the
+    // New Game difficulty screen, "No" to overwriting): the menu is then the co-op one again, with the picks offered again.
+    private static bool s_coopReturn;
 
     private const int ChallengeButtonId = 10;
 
@@ -566,7 +683,7 @@ public class SplitScreenCharacterSelect : Script
     {
         try
         {
-            screen.SetVariableNumber(new FString("_root._alpha"), 0);
+            screen.SetVariableNumber(GameText.Of("_root._alpha"), 0);
             s_cutScreen = screen;
             s_cutUntil = Environment.TickCount64 + CutMs;
         }
@@ -589,7 +706,7 @@ public class SplitScreenCharacterSelect : Script
         {
             if (screen.IsValid)
             {
-                screen.SetVariableNumber(new FString("_root._alpha"), 100);
+                screen.SetVariableNumber(GameText.Of("_root._alpha"), 100);
             }
         }
         catch { }
@@ -778,6 +895,16 @@ public class SplitScreenCharacterSelect : Script
     [Redirect(typeof(RGFxMovieUI), nameof(RGFxMovieUI.TransitionBack))]
     private static void TransitionBackRedirect(RGFxMovieUI self, FString screen, bool b)
     {
+        // Back pressed twice quickly on the challenge mode select used to open the story menu on top of the character select,
+        // with neither working (random button test, 2026-12-26): one screen change at a time.
+        if (InMultiplayerMenus && self is (RGFxMovieUI_RiddlerCharacterSelect or RGFxMovieUI_RiddlerModeSelect or RGFxMovieUI_DifficultySelect))
+        {
+            if (Busy)
+            {
+                return;
+            }
+            SetBusy(ScreenChangeMs);
+        }
         if (s_coopRiddler && self is RGFxMovieUI_RiddlerCharacterSelect select)
         {
             if (s_pickingFor > 0 && s_p1ChallengePick >= 0)
@@ -815,6 +942,21 @@ public class SplitScreenCharacterSelect : Script
     [Redirect(typeof(RGFxMovieUI_SinglePlayerMenu), nameof(RGFxMovieUI_SinglePlayerMenu.OnClicked))]
     private static void StoryMenuOnClickedRedirect(RGFxMovieUI_SinglePlayerMenu self, int id)
     {
+        if (self.bInputBlocked)
+        {
+            self.OnClicked(id); // fading out into a game: the menu ignores the press itself
+            return;
+        }
+        if ((s_countMenu || s_coopMenu || s_coopReturn) && !s_replaying && (Busy || !self.bMovieIsOpen))
+        {
+            return;
+        }
+        if (s_coopReturn && !s_replaying)
+        {
+            s_coopReturn = false;
+            s_coopMenu = true;
+            ModLog.Write("CharacterSelect: back on the story menu -> co-op again");
+        }
         string ctx;
         try
         {
@@ -835,7 +977,8 @@ public class SplitScreenCharacterSelect : Script
             var players = row + 2;
             s_countMenu = false;
             s_countIds.Clear();
-            EnsurePlayers(players);
+            WantPlayers(players);
+            SetBusy(400);
             s_coopMenu = true;
             s_heldOption = -1;
             s_pickingFor = 0;
@@ -856,6 +999,11 @@ public class SplitScreenCharacterSelect : Script
             self.OnClicked(id);
             return;
         }
+        if (ctx.EndsWith("_Locked", StringComparison.OrdinalIgnoreCase))
+        {
+            self.OnClicked(id); // a locked mode: the game does nothing with it, so no character picks for it either
+            return;
+        }
         if (id == ChallengeButtonId || ctx.IndexOf("Riddler", StringComparison.OrdinalIgnoreCase) >= 0)
         {
             // Challenge Mode: on to the game's own challenge character select, where P1 picks, then P2 (see CharacterSelectOnClickedRedirect).
@@ -871,6 +1019,7 @@ public class SplitScreenCharacterSelect : Script
             s_heldOption = id;
             s_heldMenu = self;
             s_pickingFor = 1;
+            SetBusy(400);
             self.TransitionForwards(new FString("FE_RiddlerCharacterSelect"), true);
         }
         catch (Exception e)
@@ -886,18 +1035,16 @@ public class SplitScreenCharacterSelect : Script
     [Redirect(typeof(RGFxMovieUI_SinglePlayerMenu), nameof(RGFxMovieUI_SinglePlayerMenu.OnBack))]
     private static void StoryMenuOnBackRedirect(RGFxMovieUI_SinglePlayerMenu self)
     {
-        if (s_countMenu)
+        if (s_countMenu || s_coopMenu || s_coopReturn)
         {
-            ModLog.Write("CharacterSelect: left the player-count menu");
-            s_countMenu = false;
-            s_countIds.Clear();
-        }
-        if (s_coopMenu && s_pickingFor == 0)
-        {
-            ModLog.Write("CharacterSelect: left the co-op story menu");
-            s_coopMenu = false;
-            s_coopRiddler = false;
-            s_heldOption = -1;
+            if (Busy || s_pickingFor > 0)
+            {
+                return;
+            }
+            ModLog.Write($"CharacterSelect: left the {(s_countMenu ? "player-count" : "co-op story")} menu");
+            LeftMultiplayer();
+            Gameplay.SplitScreenControllerOrder.ClaimAgain("left the multiplayer menu");
+            SetBusy(400);
         }
         self.OnBack();
     }
@@ -906,21 +1053,6 @@ public class SplitScreenCharacterSelect : Script
     private static long s_replayStarted;
     private static RGFxMovieUI_SinglePlayerMenu? s_menuSeen;
     private static long s_menuSeenAt;
-
-    // The newest live story menu (the one on screen), skipping the one P2's pick was started from if it is gone.
-    private static RGFxMovieUI_SinglePlayerMenu? CurrentStoryMenu()
-    {
-        RGFxMovieUI_SinglePlayerMenu? best = null;
-        foreach (var m in Game.FindObjects<RGFxMovieUI_SinglePlayerMenu>())
-        {
-            if (m == null || !m.IsValid || m.IsClassDefaultObject)
-            {
-                continue;
-            }
-            best = m; // later objects are newer
-        }
-        return best;
-    }
 
     private static void ReplayHeldOption()
     {
@@ -931,7 +1063,7 @@ public class SplitScreenCharacterSelect : Script
         }
         // Going back from the character select makes a new story menu (about 0.8 s later, 2026-12-11), so wait for the
         // current one to appear (up to 6 s) and give it 0.4 s to set up before pressing the held button on it.
-        var current = CurrentStoryMenu();
+        var current = OpenStoryMenu();
         if (current == null)
         {
             if (now - s_replayStarted < 6000)
@@ -962,6 +1094,7 @@ public class SplitScreenCharacterSelect : Script
             ModLog.Write("CharacterSelect: no story menu to carry out the held option on");
             return;
         }
+        s_coopReturn = true;
         s_replaying = true;
         try
         {
@@ -1001,6 +1134,10 @@ public class SplitScreenCharacterSelect : Script
     [Redirect(typeof(RGFxMovieUI_RiddlerCharacterSelect), nameof(RGFxMovieUI_RiddlerCharacterSelect.OnClicked))]
     private static void CharacterSelectOnClickedRedirect(RGFxMovieUI_RiddlerCharacterSelect self, int id)
     {
+        if (Busy && (s_coopRiddler || s_coopMenu || s_heldOption >= 0))
+        {
+            return; // still changing over from the last press
+        }
         if (s_coopRiddler && s_pickingFor == 0)
         {
             // P1's pick is held; the same screen then picks for P2.
@@ -1059,6 +1196,7 @@ public class SplitScreenCharacterSelect : Script
                 // Now P1's held pick goes through the game's own way (on to the mode select).
                 var p1 = s_p1ChallengePick;
                 s_p1ChallengePick = -1;
+                SetBusy(ScreenChangeMs);
                 self.OnClicked(p1);
                 return;
             }

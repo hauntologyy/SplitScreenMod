@@ -155,6 +155,12 @@ public sealed class SplitScreenGadgets : Script
 
     private static bool ReadPad(uint index, out XInputState st)
     {
+        if (Gameplay.SplitScreenControllerOrder.Active)
+        {
+            var ok = Gameplay.SplitScreenControllerOrder.Read((int)index, out var q);
+            st = new XInputState { PacketNumber = q.Packet, Gamepad = new XInputGamepad { Buttons = q.Buttons, LeftTrigger = q.LeftTrigger, RightTrigger = q.RightTrigger, ThumbLX = q.LX, ThumbLY = q.LY, ThumbRX = q.RX, ThumbRY = q.RY } };
+            return ok;
+        }
         try
         {
             if (!s_use14)
@@ -202,6 +208,7 @@ public sealed class SplitScreenGadgets : Script
         var buttons = st.Gamepad.Buttons;
         var pressed = (ushort)(buttons & ~s_prevButtons[p]);
         s_prevButtons[p] = buttons;
+        NoteOwnSelection(p);
         var now = Environment.TickCount64;
 
         // XInput: UP=0x1 DOWN=0x2 LEFT=0x4 RIGHT=0x8
@@ -230,7 +237,10 @@ public sealed class SplitScreenGadgets : Script
                         : (m & 0x4) != 0 ? GroupLeft
                         : down ? GroupDown
                         : GroupRight;
-                    SelectGroup(p, group);
+                    if (!GameSelects(p) && !SelectPlace(p, m))
+                    {
+                        SelectGroup(p, group);
+                    }
                 }
             }
             return;
@@ -367,6 +377,75 @@ public sealed class SplitScreenGadgets : Script
 
     private static List<GameObject> GroupMembers(List<GameObject> items, int group) => BuildGroups(items)[group];
 
+    // 2026-12-24: once a player's wheel is filled the game may select on their D-pad itself (seen on P2 with the shared gadgets);
+    // selecting here as well then skips a gadget. A change that wasn't made here, within a press, means the game does it.
+    private static readonly IntPtr[] s_lastCurrent = new IntPtr[4];
+    private static readonly long[] s_gameChangedAt = new long[4];
+    private static readonly bool[] s_gameSelects = new bool[4];
+    private static int s_selectGen = -1;
+
+    private static IntPtr CurrentPtr(int p) =>
+        Game.GetEngine().GamePlayers[p]?.Actor?.Pawn is RPawnPlayer { InvManager: RInventoryManager inv } ? inv.CurrentGadget?.Ptr ?? IntPtr.Zero : IntPtr.Zero;
+
+    private static void NoteOwnSelection(int p)
+    {
+        if (s_selectGen != World.SplitScreenWorldGate.Generation)
+        {
+            s_selectGen = World.SplitScreenWorldGate.Generation;
+            Array.Clear(s_gameSelects);
+            Array.Clear(s_lastCurrent);
+            Array.Clear(s_gameChangedAt);
+        }
+        var cur = CurrentPtr(p);
+        if (cur != s_lastCurrent[p] && s_lastCurrent[p] != IntPtr.Zero)
+        {
+            s_gameChangedAt[p] = Environment.TickCount64;
+        }
+        s_lastCurrent[p] = cur;
+    }
+
+    private static bool GameSelects(int p)
+    {
+        if (!s_gameSelects[p] && s_gameChangedAt[p] != 0 && Environment.TickCount64 - s_gameChangedAt[p] <= ChordWindowMs + 60)
+        {
+            s_gameSelects[p] = true;
+            ModLog.Write($"Gadgets: the game selects on P{p + 1}'s D-pad itself; the mod leaves it alone");
+        }
+        return s_gameSelects[p];
+    }
+
+    // 2026-12-24: the D-pad follows the wheel that is drawn (InvManager.BM2SelectableGadgets, laid out by the game for Batman and
+    // by SplitScreenStoryGadgets for the others): place 0-7 = the direction clockwise from up, 8-15 = the same pressed again.
+    // False = the wheel is not filled yet, the fixed groups are used.
+    internal static bool SelectPlace(int p, int mask)
+    {
+        if (Game.GetEngine().GamePlayers[p]?.Actor?.Pawn is not RPawnPlayer { InvManager: RInventoryManager inv } || inv.BM2SelectableGadgets.Count < 16)
+        {
+            return false;
+        }
+
+        bool up = (mask & 0x1) != 0, down = (mask & 0x2) != 0, left = (mask & 0x4) != 0, right = (mask & 0x8) != 0;
+        var place = up ? (right ? 1 : left ? 7 : 0) : down ? (right ? 3 : left ? 5 : 4) : right ? 2 : 6;
+        var there = new[] { place, place + 8 }
+            .Select(i => SplitScreenStoryGadgets.Held(inv, inv.BM2SelectableGadgets[i].ToString())).OfType<RInventoryGadget>().ToList();
+        if (there.Count == 0)
+        {
+            return true;
+        }
+        // like the game: the first press of a direction is always its inner gadget, the next press of the same one steps outwards
+        var again = s_lastPlace[p] == place;
+        s_lastPlace[p] = place;
+        var target = again ? there[(there.FindIndex(g => g == inv.CurrentGadget) + 1) % there.Count] : there[0];
+        inv.SetCurrentGadget(target, false);
+        s_lastCurrent[p] = CurrentPtr(p); // ours, not the game's
+        if (s_slotLogs++ < ModLog.Cap(30))
+        {
+            ModLog.Write($"Gadgets: P{p + 1} wheel place {place} -> {ClassName(target)}");
+        }
+        return true;
+    }
+
+    private static readonly int[] s_lastPlace = { -1, -1, -1, -1 };
     private static int s_slotLogs;
     private static int s_nativeLogs;
 
@@ -491,7 +570,16 @@ public sealed class SplitScreenGadgets : Script
         "RGooSprayBm" => "Explosive Gel",
         "RBatarang_Controllable" => "Remote Controlled Batarang",
         "RResonatorTunerBm" => "Cryptographic Sequencer",
-        "RSmokeBombBm" => "Smoke Pellet",
+        "RSmokeBombBm" or "MSmokeBombDK" or "MSmokeBombNB" => "Smoke Pellet",
+        "MGlueGrenadeBm" => "Glue Grenade",
+        "MStunGrenadeBm" => "Concussion Detonator",
+        "RBatDistract" => "Sonic Batarang",
+        "RBatarangRb" => "Shuriken",
+        "RBatarangRb_Controllable" => "Remote Shuriken",
+        "RGooSprayRb" => "Explosive Gel",
+        "RRobinBatClaw" => "Zip Kick",
+        "RRobinStaffShield" => "Bullet Shield",
+        "MHarpoonGunDk" or "MHarpoonGunDK" or "MNinjaBruceBatClaw" => "Batclaw",
         _ when cls.IndexOf("StickyBomb", StringComparison.OrdinalIgnoreCase) >= 0 => "Sticky Bomb",
         _ when cls.IndexOf("DeathStrokeBomb", StringComparison.OrdinalIgnoreCase) >= 0 => "Proximity Bomb",
         _ when cls.IndexOf("Forensic", StringComparison.OrdinalIgnoreCase) >= 0 => "Forensics Device",

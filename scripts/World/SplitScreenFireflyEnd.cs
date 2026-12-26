@@ -107,7 +107,12 @@ public sealed class SplitScreenFireflyEnd : Script
             return false;
         }
         Log($"DeathGuard: P{(i >= 0 ? (i + 1).ToString() : "?")} died ({cause}, health {self.Health}, killer {killer?.Name.ToString() ?? "none"}){Players()}");
-        return self.Died(killer, type, at);
+        var died = self.Died(killer, type, at);
+        if (died && i > 0)
+        {
+            SplitScreenSharedGameOver.PlayerDied(i, cause); // 2026-12-21: a P2-P4 death ends the fight for everyone
+        }
+        return died;
     }
 
     // ---------------------------------------------------------------- 3: bring a refused player back

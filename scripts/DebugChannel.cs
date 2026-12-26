@@ -52,13 +52,72 @@ namespace Etkramer.SplitScreen;
 [Script]
 public sealed class DebugChannel : Script
 {
+    // Simulated controllers: a small function that answers like XInputGetState from memory we write. code at 0, plugged in at +256, states at +512
+    [System.Runtime.InteropServices.DllImport("kernel32.dll")]
+    private static extern IntPtr VirtualAlloc(IntPtr at, nint size, uint type, uint protect);
+    private static IntPtr s_simPads;
+    private static IntPtr SimPads()
+    {
+        if (s_simPads != IntPtr.Zero) return s_simPads;
+        var m = VirtualAlloc(IntPtr.Zero, 4096, 0x3000, 0x40);
+        var code = new List<byte> { 0x8B, 0x44, 0x24, 0x04, 0x83, 0x3C, 0x85 }; // mov eax,[esp+4]; cmp dword [eax*4+plugged],0
+        code.AddRange(BitConverter.GetBytes(m.ToInt32() + 256));
+        code.AddRange(new byte[] { 0x00, 0x74, 0x1B, 0x56, 0x57, 0xC1, 0xE0, 0x04, 0x8D, 0xB0 }); // jz none; push esi; push edi; shl eax,4; lea esi,[eax+states]
+        code.AddRange(BitConverter.GetBytes(m.ToInt32() + 512));
+        code.AddRange(new byte[] { 0x8B, 0x7C, 0x24, 0x10, 0xFC, 0xA5, 0xA5, 0xA5, 0xA5, 0x5F, 0x5E, 0x33, 0xC0, 0xC2, 0x08, 0x00 }); // mov edi,[esp+16]; copy 16 bytes; pop; return 0
+        var none = code.Count;
+        code.AddRange(new byte[] { 0xB8, 0x8F, 0x04, 0x00, 0x00, 0xC2, 0x08, 0x00 }); // return 1167 (not connected)
+        code[12] = 0x74;
+        code[13] = (byte)(none - 14);
+        System.Runtime.InteropServices.Marshal.Copy(code.ToArray(), 0, m, code.Count);
+        return s_simPads = m;
+    }
+
     private static string? s_dir;
     private static long s_next;
 
     private static bool s_hooked;
 
+    private static readonly HashSet<int> s_hold = new();
+    private static readonly HashSet<int> s_mash = new();
+    private static long s_nextMash;
+    private static readonly Dictionary<int, Actor> s_face = new();
+
+    // hold / clawat, every frame
+    private static void HoldAndFace()
+    {
+        if (s_hold.Count == 0 && s_face.Count == 0 && s_mash.Count == 0)
+        {
+            return;
+        }
+        var players = Game.GetEngine().GamePlayers;
+        for (var p = 0; p < players.Count; p++)
+        {
+            if (players[p]?.Actor is not BmSDK.BmGame.RPlayerController pc)
+            {
+                continue;
+            }
+            if (s_hold.Contains(p) && pc.PlayerInput is BmSDK.BmGame.RPlayerInput input)
+            {
+                input.bReadyGadgetButton = 1;
+            }
+            if (s_mash.Contains(p) && Environment.TickCount64 >= s_nextMash)
+            {
+                s_nextMash = Environment.TickCount64 + 110;
+                // what an A press runs. Through the console: a C# call skips the versions the player's state has of these
+                pc.ConsoleCommand("StartRun | PressedContextSensitive");
+            }
+            if (s_face.TryGetValue(p, out var t) && t.IsValid && pc.PlayerCamera is { } cam)
+            {
+                var d = System.Numerics.Vector3.Normalize(t.Location - cam.CameraCache.POV.Location);
+                pc.SetRotation(new Rotator { Pitch = MathF.Asin(d.Z) * 180f / MathF.PI, Yaw = MathF.Atan2(d.Y, d.X) * 180f / MathF.PI, Roll = 0f });
+            }
+        }
+    }
+
     public override void OnTick()
     {
+        HoldAndFace();
         // OnTick stops while a menu pauses the game; the menu-input viewport tick keeps polling then (as Asylum's map did).
         if (!s_hooked)
         {
@@ -117,6 +176,62 @@ public sealed class DebugChannel : Script
 
         switch (parts[0])
         {
+            // 2026-12-24 busy-target guard tests: strike <player 1-4> runs that player's own strike (target picked by the game);
+            // moves = every player's current combat move and its target.
+            case "strike":
+            {
+                var si = (arg.Length > 0 ? int.Parse(arg) : 2) - 1;
+                if (si < 0 || si >= engine.GamePlayers.Count || engine.GamePlayers[si]?.Actor is not RPlayerControllerCombat spc) return "no such player";
+                var ok = spc.TryStrike(0f);
+                var sm = (spc.Pawn as RPawnCombat)?.CombatMove;
+                return $"P{si + 1} TryStrike -> {ok}; move {sm?.Class.Name ?? "none"} target {(sm as RCombatMove_BatmanAttack)?.Target?.Name ?? "none"}";
+            }
+            case "starts":
+            {
+                // starts [filter]: every player start in the loaded map (name, level package, location)
+                var sbs = new System.Text.StringBuilder();
+                foreach (var ps in Game.FindObjects<PlayerStart>())
+                {
+                    if (!ps.IsValid || ps.IsClassDefaultObject) continue;
+                    var full = ps.GetPathName().ToString();
+                    if (arg.Length > 0 && !full.Contains(arg, StringComparison.OrdinalIgnoreCase)) continue;
+                    sbs.AppendLine($"{ps.Name} tag={ps.Tag} [{ps.Class.Name}] {full} at {ps.Location}");
+                }
+                return sbs.Length > 0 ? sbs.ToString() : "none";
+            }
+            case "foes":
+            {
+                // enemies within 1500 of P1: their combat move and who has them in TargettedByPawnList
+                var sbf = new System.Text.StringBuilder();
+                var c = engine.GamePlayers[0]?.Actor?.Pawn?.Location ?? default;
+                foreach (var v in Game.FindObjects<RPawnVillain>())
+                {
+                    if (!v.IsValid || v.IsClassDefaultObject || v.bDeleteMe || v.Health <= 0) continue;
+                    if (System.Numerics.Vector3.Distance(v.Location, c) > 1500f) continue;
+                    var by = new List<string>();
+                    var list = v.TargettedByPawnList;
+                    for (var k = 0; k < list.Count; k++) by.Add(list[k]?.Name ?? "null");
+                    sbf.AppendLine($"{v.Name} hp={v.Health} move={v.CombatMove?.Class.Name ?? "none"} targettedBy=[{string.Join(",", by)}] isTargetted={v.IsTargetted()}");
+                }
+                for (var mi = 0; mi < engine.GamePlayers.Count; mi++)
+                {
+                    var mm = (engine.GamePlayers[mi]?.Actor?.Pawn as RPawnCombat)?.CombatMove;
+                    var cur = (mm as RCombatMove_BatmanStrike)?.GetCurrentTarget();
+                    sbf.AppendLine($"P{mi + 1} move {mm?.Class.Name ?? "none"} Target={(mm as RCombatMove_BatmanAttack)?.Target?.Name ?? "none"} GetCurrentTarget={cur?.Name ?? "none"} PrevTarget={(mm as RCombatMove_BatmanStrike)?.PrevTarget?.Name ?? "none"}");
+                }
+                return sbf.ToString();
+            }
+            case "moves":
+            {
+                var sbm = new System.Text.StringBuilder();
+                for (var mi = 0; mi < engine.GamePlayers.Count; mi++)
+                {
+                    var mp = engine.GamePlayers[mi]?.Actor?.Pawn as RPawnCombat;
+                    var mm = mp?.CombatMove;
+                    sbm.AppendLine($"P{mi + 1} {mp?.Class.Name}: move {mm?.Class.Name ?? "none"} target {(mm as RCombatMove_BatmanAttack)?.Target?.Name ?? "none"}");
+                }
+                return sbm.ToString();
+            }
             case "shot":
                 p1?.ConsoleCommand("shot");
                 return "ok";
@@ -236,6 +351,7 @@ public sealed class DebugChannel : Script
                 }
                 else
                 {
+                    pawn.Health = 0; // 2026-12-21: a real death (the death guard refuses kills of a player with health left)
                     pawn.Died(null!, pawn.Class, pawn.Location);
                 }
                 return $"P2 {pawn.Name} hp {before} -> {pawn.Health}";
@@ -267,6 +383,23 @@ public sealed class DebugChannel : Script
                 return $"boss name hold {(Rendering.SplitScreenHudLayout.s_holdBossNames ? "on" : "off")}";
             case "bossinst":
                 return Rendering.SplitScreenBossBarSpan.DebugInstances(arg);
+            case "dsfocus":
+                return World.SplitScreenBossFocus.DebugFocus(int.Parse(arg.Trim()) - 1);
+            case "dszip":
+            {
+                // dszip <amount> (2026-12-24): a zip-kick-type hit on Deathstroke from P2, to test deathstroke_fair_damage
+                var amt = int.TryParse(arg.Trim(), out var za) ? za : 10;
+                var p2 = engine.GamePlayers.Count > 1 ? engine.GamePlayers[1]?.Actor : null;
+                var sbz = new System.Text.StringBuilder();
+                foreach (var v in Game.FindObjects<BmSDK.BmScript.MPawnVillainDeathStroke>())
+                {
+                    if (!v.IsValid || v.IsClassDefaultObject || v.Health <= 0) continue;
+                    var hb = v.Health;
+                    v.TakeDamage(amt, p2!, v.Location, default, RDmgType_ZipKick.StaticClass(), default, p2?.Pawn!);
+                    sbz.Append($"{v.Name} hp {hb} -> {v.Health}; ");
+                }
+                return sbz.Length > 0 ? sbz.ToString() : "no live Deathstroke";
+            }
             case "hurtboss":
             {
                 // hurtboss <amount> [class regex] (2026-12-21): damage from P1 to every live villain whose class matches
@@ -453,6 +586,129 @@ public sealed class DebugChannel : Script
                 var m = parts[0] == "gfx" ? HudMovies(pc).FirstOrDefault() : PickMovie(pc, a[1]);
                 return m == null ? "no movie" : $"{m.Name}: '{m.GetVariableString(a[^1])}'";
             }
+            // gfxinv <player> <path.method> [args]: call an ActionScript function; gfxrect <player> <clip> x y w h: its scrollRect
+            // texs <name>: loaded textures with that in their name
+            case "gfxinv":
+            {
+                var a = arg.Split(' ');
+                var m = HudMovies(engine.GamePlayers[int.Parse(a[0])]?.Actor as RPlayerController).First();
+                var args = new TArray<BmSDK.GFxUI.GFxMoviePlayer.FASValue>();
+                foreach (var s in a.Skip(2))
+                {
+                    var v = new BmSDK.GFxUI.GFxMoviePlayer.FASValue();
+                    if (float.TryParse(s, System.Globalization.CultureInfo.InvariantCulture, out var n)) { v.Type = BmSDK.GFxUI.GFxMoviePlayer.ASType.AS_Number; v.N = n; }
+                    else { v.Type = BmSDK.GFxUI.GFxMoviePlayer.ASType.AS_String; v.S = new FString(s); }
+                    args.Add(v);
+                }
+                return $"-> {m.Invoke(a[1], args)}";
+            }
+            // hold <player> [off]: keep the aim button held for that player, as the pad does (the gadget's own AimGadget only
+            // flips a flag that the game resets every frame). fire <player>: the trigger. state <player>: what they are doing.
+            case "hold":
+            {
+                var a = arg.Split(' ');
+                var p = int.Parse(a[0]) - 1;
+                var hpc = (BmSDK.BmGame.RPlayerController)engine.GamePlayers[p].Actor;
+                if (a.Length > 1 && a[1] == "off")
+                {
+                    s_hold.Remove(p); s_face.Remove(p);
+                    if (hpc.PlayerInput is BmSDK.BmGame.RPlayerInput off) off.bReadyGadgetButton = 0;
+                    hpc.UnReadyGadget();
+                    return "released";
+                }
+                s_hold.Add(p);
+                hpc.ReadyGadget(true);
+                return "held";
+            }
+            case "fire":
+                ((BmSDK.BmGame.RPlayerController)engine.GamePlayers[int.Parse(arg.Trim()) - 1].Actor).SecondaryFireGadget(); // the pad's trigger
+                return "fired";
+            case "throw": // throw <player>: the button that throws the gadget being aimed
+                ((BmSDK.BmGame.RPlayerController)engine.GamePlayers[int.Parse(arg.Trim()) - 1].Actor).ConsoleCommand("StealthOrGadgetPressed");
+                return "thrown";
+            case "mash": // mash <player> [off]: the A button, pressed and let go over and over
+                if (arg.EndsWith("off")) s_mash.Clear(); else s_mash.Add(int.Parse(arg.Trim()) - 1);
+                return "ok";
+            case "state":
+            {
+                var spc = (BmSDK.BmGame.RPlayerController)engine.GamePlayers[int.Parse(arg.Trim()) - 1].Actor;
+                var sg = spc.GetCurrentGadget();
+                return $"player {spc.GetStateName()}, {sg?.Class.Name} {sg?.GetStateName()} aiming={sg?.bAiming} target={(sg as BmSDK.BmGame.RHarpoonGun)?.HarpoonTarget?.Name} at {spc.Pawn?.Location}";
+            }
+            // claws [name part]: objects a claw may pull. clawat <player> <name> [distance]: stand there, facing it
+            case "claws":
+                return string.Join("\n", Game.FindObjects<Actor>().Where(x => x.IsValid && !x.IsClassDefaultObject && !x.bDeleteMe
+                    && (x is BmSDK.BmGame.RRemoveableGrate or BmSDK.BmGame.RBatclawPipeCoverBase or BmSDK.BmGame.RHarpoonTriggerBase or BmSDK.BmGame.RFloatingRaft
+                        or BmSDK.BmGame.MPullAndBreakActorBase || x is BmSDK.BmGame.RPickupBase { bCanBeHarpooned: true })
+                    && x.Name.ToString().Contains(arg.Trim(), StringComparison.OrdinalIgnoreCase)).Take(60)
+                    .Select(x => $"{x.Name} at {x.Location} hidden={x.bHidden}"));
+            // face <player> <name part>: keep that player's view on the nearest actor of that name ("hold <player> off" ends it)
+            case "face":
+            {
+                var a = arg.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                var p = int.Parse(a[0]) - 1;
+                var me = engine.GamePlayers[p].Actor.Pawn.Location;
+                var t = Game.FindObjects<Actor>().Where(x => x.IsValid && !x.IsClassDefaultObject && !x.bDeleteMe && x.Name.ToString().Contains(a[1], StringComparison.OrdinalIgnoreCase))
+                    .OrderBy(x => (x.Location - me).Length()).FirstOrDefault();
+                if (t == null) return "no such object";
+                s_face[p] = t;
+                return $"facing {t.Name} at {t.Location}, {(t.Location - me).Length():0} away, rotation {t.Rotation}" + (t is BmSDK.BmGame.RRemoveableGrate g ? $", finished={g.bFinished} locked={g.Locked}" : "");
+            }
+            case "clawat":
+            {
+                var a = arg.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                var p = int.Parse(a[0]) - 1;
+                var cp = engine.GamePlayers[p].Actor.Pawn;
+                var t = Game.FindObjects<Actor>().FirstOrDefault(x => x.IsValid && x.Name.ToString().Equals(a[1], StringComparison.OrdinalIgnoreCase));
+                if (t == null) return "no such object";
+                var dist = a.Length > 2 ? float.Parse(a[2], System.Globalization.CultureInfo.InvariantCulture) : 400f;
+                for (var i = 0; i < 16; i++)
+                {
+                    var ang = i * MathF.PI / 8f;
+                    var dir = new System.Numerics.Vector3(MathF.Cos(ang), MathF.Sin(ang), 0f);
+                    var spot = t.Location + dir * dist;
+                    if (!cp.FastTrace(t.Location + dir * 45f, spot, default, false) || cp.FastTrace(spot - new System.Numerics.Vector3(0, 0, 600), spot, default, false)
+                        || !cp.SetLocation(spot))
+                    {
+                        continue;
+                    }
+                    s_face[p] = t;
+                    return $"{cp.Name} at {cp.Location}, facing {t.Name} at {t.Location}";
+                }
+                return "no free spot with a clear line and a floor";
+            }
+            case "gfxcopy":
+            {
+                // gfxcopy <player> <from> <to> [raw]: one value to another place, as an object or as a raw value
+                var a = arg.Split(' ');
+                var m = HudMovies(engine.GamePlayers[int.Parse(a[0])]?.Actor as RPlayerController).First();
+                var how = a.Length > 3 ? a[3] : "";
+                var cut = a[1].LastIndexOf('.');
+                if (how == "raw")
+                {
+                    var v = m.GetVariable(a[1]);
+                    m.SetVariable(a[2], v);
+                    return $"raw {v.Type}; now '{m.GetVariableString(a[2])}'";
+                }
+                var o = how == "member" ? m.GetVariableObject(a[1][..cut], BmSDK.GFxUI.GFxObject.StaticClass())?.GetObject(a[1][(cut + 1)..], BmSDK.GFxUI.GFxObject.StaticClass())
+                    : m.GetVariableObject(a[1], BmSDK.GFxUI.GFxObject.StaticClass());
+                if (o == null) return "null";
+                m.SetVariableObject(a[2], o);
+                return $"object {o.Name}; now '{m.GetVariableString(a[2])}'";
+            }
+            case "gfxrect":
+            {
+                var a = arg.Split(' ');
+                var m = HudMovies(engine.GamePlayers[int.Parse(a[0])]?.Actor as RPlayerController).First();
+                var r = m.CreateObject("flash.geom.Rectangle", BmSDK.GFxUI.GFxObject.StaticClass());
+                if (r == null) return "no rectangle";
+                var k = new[] { "x", "y", "width", "height" };
+                for (var i = 0; i < 4; i++) r.SetFloat(k[i], float.Parse(a[2 + i]));
+                m.SetVariableObject(a[1] + ".scrollRect", r);
+                return "set";
+            }
+            case "texs":
+                return string.Join("\n", Game.FindObjects<BmSDK.Engine.Texture2D>().Where(t => t.Name.ToString().Contains(arg)).Select(t => $"{t.GetPathName()} {t.SizeX}x{t.SizeY}").Take(40));
             case "gfxset":
             {
                 var a = arg.Split(' ');
@@ -537,6 +793,7 @@ public sealed class DebugChannel : Script
                 while (engine.GamePlayers.Any(p => p != null && p.ControllerId == id)) id++;
                 var error = new FString();
                 var np = Game.GetGameViewportClient().CreatePlayer(id, out error, true);
+                global::Etkramer.SplitScreen.AutoStart.GatherAgain();
                 return $"CreatePlayer({id}): {(np == null ? "null" : "ok")} error='{error}' players={engine.GamePlayers.Count}";
             }
             case "remove":
@@ -546,7 +803,7 @@ public sealed class DebugChannel : Script
                 var trace = parts[0] == "traceremove";
                 try
                 {
-                    Game.GetGameViewportClient().RemovePlayer(engine.GamePlayers[engine.GamePlayers.Count - 1]);
+                    global::Etkramer.SplitScreen.Characters.PlayerRemoval.RemoveLast();
                 }
                 finally
                 {
@@ -577,6 +834,54 @@ public sealed class DebugChannel : Script
                 if (e == null) return "no effect";
                 e.bShowInGame = a[2] == "on";
                 return $"P{int.Parse(a[0]) + 1} [{a[1]}] {e.Class.Name} {e.EffectName} game={e.bShowInGame}";
+            }
+            // wheel: every player's wheel places, current gadget, quickfire buttons; dpad <player> <mask 1 up 2 down 4 left 8 right>
+            case "wheel":
+            {
+                var sb = new System.Text.StringBuilder();
+                for (var p = 0; p < engine.GamePlayers.Count; p++)
+                {
+                    if (engine.GamePlayers[p]?.Actor?.Pawn is not BmSDK.BmGame.RPawnPlayer { InvManager: BmSDK.BmGame.RInventoryManager inv } pw)
+                        continue;
+                    var w = inv.BM2SelectableGadgets;
+                    sb.AppendLine($"P{p + 1} {pw.Class.Name} now={inv.CurrentGadget?.Class.Name} claw={pw.HarpoonGun?.Class.Name} drag={pw.HarpoonGun?.HarpoonDragTriggerMove != null}");
+                    sb.AppendLine("  wheel: " + string.Join(", ", Enumerable.Range(0, w.Count).Where(i => w[i].ToString() != "None").Select(i => $"{i} {w[i]}{(inv.GetGadgetByName(w[i], false) == null ? "(not held)" : "")}")));
+                    sb.AppendLine("  pc: " + string.Join(", ", Enumerable.Range(0, inv.PCSelectableGadgets.Count).Select(i => $"{i} {inv.PCSelectableGadgets[i]}")));
+                    sb.AppendLine("  list: " + string.Join(", ", Enumerable.Range(0, pw.GadgetList.Count).Where(i => pw.GadgetList[i] != null).Select(i => $"{i} {pw.GadgetList[i].Class.Name}")));
+                    sb.AppendLine("  quick: " + string.Join(", ", Enumerable.Range(0, pw.QuickGadgets.Count).Select(i => $"{i}={pw.QuickGadgets[i]}")));
+                }
+                return sb.ToString();
+            }
+            // press <player> <column 0-2> <row 0-2> [2]: the game's own wheel selection (1 1 = centre); 2 = pressed twice
+            case "press":
+            {
+                var a = arg.Split(' ');
+                var pc2 = (BmSDK.BmGame.RPlayerController)engine.GamePlayers[int.Parse(a[0]) - 1].Actor;
+                var sel = pc2.GadgetSelect;
+                if (pc2.PlayerInput is BmSDK.BmGame.RPlayerInput rin) rin.bUsingGamepad = true; // no pad in use = keyboard strip
+                sel.FadeTime = 5f;
+                sel.SelectedColumn = byte.Parse(a[1]);
+                sel.SelectedRow = byte.Parse(a[2]);
+                if (a.Length > 3) sel.DoubleGadget(sel.SelectedRow, sel.SelectedColumn);
+                else sel.GadgetSelected(sel.SelectedRow, sel.SelectedColumn);
+                return $"{pc2.GetCurrentGadget()?.Class.Name}";
+            }
+            // aim <player> [off] | aim <player> quick: the current gadget taken out, put away, quickfired
+            case "aim":
+            {
+                var a = arg.Split(' ');
+                var g = ((BmSDK.BmGame.RPlayerController)engine.GamePlayers[int.Parse(a[0]) - 1].Actor).GetCurrentGadget();
+                if (a.Length > 1 && a[1] == "off") g.UnequipSelf();
+                else if (a.Length > 1) g.QuickFire(false);
+                else g.AimGadget();
+                return $"{g.Class.Name} aiming={g.bAiming}";
+            }
+            case "dpad":
+            {
+                var a = arg.Split(' ');
+                var who = int.Parse(a[0]) - 1;
+                Characters.SplitScreenGadgets.SelectPlace(who, int.Parse(a[1]));
+                return $"{(engine.GamePlayers[who].Actor.Pawn.InvManager as BmSDK.BmGame.RInventoryManager)?.CurrentGadget?.Class.Name}";
             }
             case "inv":
             {
@@ -989,6 +1294,51 @@ public sealed class DebugChannel : Script
                 }
                 return sb.ToString();
             }
+            case "strtest": // strtest keep|free <count>: makes that much game text, with or without giving it back
+            {
+                var sa = arg.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                var free = sa[0] == "free";
+                var many = int.Parse(sa[1]);
+                for (var si = 0; si < many; si++)
+                {
+                    var made = new FString("Memory test text, about forty letters long");
+                    if (free) made.Dispose();
+                    var world = Game.GetWorldInfo()!.GetMapName(true);
+                    if (free) world.TakeText();
+                }
+                return $"{many} made, {(free ? "given back" : "kept")}; shared texts: {GameText.Kept}";
+            }
+            case "pads": // pads [real]: 4 simulated controllers (unplugged until "pad <n> in"), or the real ones again; tells the order
+                if (arg == "sim") Gameplay.SplitScreenControllerOrder.UseSource(SimPads());
+                if (arg == "real") Gameplay.SplitScreenControllerOrder.UseSource(IntPtr.Zero);
+                return Gameplay.SplitScreenControllerOrder.Describe();
+            case "pad": // pad <0-3> <hex buttons | off | in>: hold these buttons on a simulated controller (0 = let go), unplug it, plug it in
+            {
+                var pa = arg.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                var which = int.Parse(pa[0]);
+                var sim = SimPads();
+                if (pa[1] is "off" or "in") { System.Runtime.InteropServices.Marshal.WriteInt32(sim, 256 + which * 4, pa[1] == "in" ? 1 : 0); return $"pad {which} {pa[1]}"; }
+                var held = Convert.ToUInt16(pa[1], 16);
+                System.Runtime.InteropServices.Marshal.WriteInt16(sim, 512 + which * 16 + 4, unchecked((short)held));
+                System.Runtime.InteropServices.Marshal.WriteInt32(sim, 512 + which * 16, System.Runtime.InteropServices.Marshal.ReadInt32(sim, 512 + which * 16) + 1);
+                return $"pad {which} holds {held:X}";
+            }
+            case "stress":
+            {
+                var st = arg.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                return global::Etkramer.SplitScreen.World.MenuStress.Start(st.Length > 0 ? int.Parse(st[0]) : 60, st.Length > 1 ? int.Parse(st[1]) : 1);
+            }
+            case "newslot":
+            {
+                // newslot <1-4>: on the save slot screen, what the game does for an EMPTY slot (new blank game in memory, that slot
+                // active, on to the main menu). The first autosave then writes that slot: back the saves up first.
+                var screen = Game.FindObjects<BmSDK.BmScript.RGFxMovieUI_SaveSlotSelect>().FirstOrDefault(s => s.IsValid && !s.IsClassDefaultObject);
+                if (screen == null || engine.GamePlayers[0]?.Actor is not RPlayerController owner) return "the save slot screen is not up";
+                screen.CreateNewEmptyGame();
+                owner.Live_SetActiveSave(int.Parse(arg));
+                screen.TransitionForwards(new FString("FE_MainMenu"), true);
+                return "ok";
+            }
             case "menus":
             case "menuclick":
             case "menucall":
@@ -1030,7 +1380,7 @@ public sealed class DebugChannel : Script
                 if (a.Length < 2) return "usage: menuclick <class> <id> | menucall <class> <method> [args]";
                 var type = types.FirstOrDefault(t => t.Name.Equals(a[0], StringComparison.OrdinalIgnoreCase));
                 if (type == null) return $"no type {a[0]}";
-                var objs = Live(type).ToList();
+                var objs = Live(type).Where(o => o.GetType().GetProperty("bMovieIsOpen")?.GetValue(o) as bool? ?? true).ToList(); // closed ones linger until the next cleanup
                 if (objs.Count == 0) return $"no live {type.Name}";
                 var method = parts[0] == "menuclick" ? "OnClicked" : a[1];
                 var raw = parts[0] == "menuclick" ? a.Skip(1).ToArray() : a.Skip(2).ToArray();

@@ -2,6 +2,10 @@
 // effect muted whenever two or more players are in, whoever they play, without touching the game's
 // "player is Deathstroke" flag (RGameRI.bIsDeathStrokePlayer).
 //
+// 2026-12-26 (speed): the whole-world searches (every particle, emitter and actor, on each death and for 5 s after) were only
+// there to find the effect's name. They now run only with coop_death_fx_log = true (and mod_log), or, for particles and
+// emitters, when coop_death_fx_mute_names names something to look for. The three muted effects are always checked.
+//
 // What is known: enemies (RPawnVillain, a subclass of RBMPawnAI) carry DeadParticleFX, mTransitionParticle and a
 // spawned EmitterVFXInstance (from mEmitterVFX). Which of them is "the 3D effect" is not known yet, so for 5 s after
 // each enemy dies in co-op this:
@@ -31,6 +35,8 @@ public class SplitScreenDeathFx : Script
         public RPawnVillain Pawn = null!;
         public Vector3 Where;
         public long Until;
+        public bool Log;    // log everything seen (coop_death_fx_log)
+        public bool Search; // look through every particle and emitter
         public readonly HashSet<IntPtr> Seen = new();
         public string Mats = "";
         public readonly string[] Pp = new string[4];
@@ -82,6 +88,8 @@ public class SplitScreenDeathFx : Script
 
     private static bool Mute => !bool.TryParse(OptS("coop_death_fx_mute", "true"), out var b) || b;
 
+    private static bool Diag => ModLog.Enabled && bool.TryParse(OptS("coop_death_fx_log", "false"), out var b) && b;
+
     private static string[] MuteNames => OptS("coop_death_fx_mute_names", "")
         .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
@@ -125,7 +133,9 @@ public class SplitScreenDeathFx : Script
     private static bool VillainDied(RPawnVillain self, Controller killer, Class damageType, Vector3 hitLocation)
     {
         var coop = CoOp();
-        if (coop)
+        var diag = coop && Diag;
+        var search = diag || (coop && MuteNames.Length > 0);
+        if (search)
         {
             try
             {
@@ -133,7 +143,7 @@ public class SplitScreenDeathFx : Script
                 {
                     s_emittersBefore = Game.FindObjects<Emitter>().Select(e => e.Ptr).ToHashSet();
                     s_pscBefore = Game.FindObjects<ParticleSystemComponent>().Select(e => e.Ptr).ToHashSet();
-                    s_actorsBefore = Game.FindObjects<Actor>().Select(e => e.Ptr).ToHashSet();
+                    s_actorsBefore = diag ? Game.FindObjects<Actor>().Select(e => e.Ptr).ToHashSet() : new();
                 }
             }
             catch
@@ -150,10 +160,16 @@ public class SplitScreenDeathFx : Script
         {
             var now = Environment.TickCount64;
             s_lastDeath = now;
-            Log($"{self.Name} died (killer {killer?.Name}, {damageType?.Name}) -> {r}; DeadParticleFX={Name(self.DeadParticleFX?.Template)} transition={Name(self.mTransitionParticle?.Template)} mEmitterVFX={Name(self.mEmitterVFX)} instance={self.EmitterVFXInstance?.Name} override={Name(self.mOverrideParticle)} particlesOn={self.mIsParticleEnabled} deathMats={self.DeathMat.Count}");
-            s_watch.Add(new Watch { Pawn = self, Where = self.Location, Until = now + WatchMs, Mats = Mats(self) });
-            Log($"{self.Name}: mesh materials at death: {s_watch[^1].Mats}");
-            for (var p = 0; p < Game.GetEngine().GamePlayers.Count; p++)
+            if (diag)
+            {
+                Log($"{self.Name} died (killer {killer?.Name}, {damageType?.Name}) -> {r}; DeadParticleFX={Name(self.DeadParticleFX?.Template)} transition={Name(self.mTransitionParticle?.Template)} mEmitterVFX={Name(self.mEmitterVFX)} instance={self.EmitterVFXInstance?.Name} override={Name(self.mOverrideParticle)} particlesOn={self.mIsParticleEnabled} deathMats={self.DeathMat.Count}");
+            }
+            s_watch.Add(new Watch { Pawn = self, Where = self.Location, Until = now + WatchMs, Log = diag, Search = search, Mats = diag ? Mats(self) : "" });
+            if (diag)
+            {
+                Log($"{self.Name}: mesh materials at death: {s_watch[^1].Mats}");
+            }
+            for (var p = 0; diag && p < Game.GetEngine().GamePlayers.Count; p++)
             {
                 var chain = Game.GetEngine().GamePlayers[p]?.PlayerPostProcess;
                 s_watch[^1].Pp[p] = chain == null ? "" : string.Join(",", Enumerable.Range(0, chain.Effects.Count).Where(i => chain.Effects[i]?.bShowInGame == true).Select(i => $"{i}:{chain.Effects[i].EffectName}"));
@@ -173,7 +189,7 @@ public class SplitScreenDeathFx : Script
     private static bool IsPlayerDeathstroke(RGameInfo self)
     {
         var r = self.IsPlayerDeathstroke();
-        if (s_dsLogs < 200 && CoOp() && Environment.TickCount64 - s_lastDeath < WatchMs)
+        if (s_dsLogs < 200 && Environment.TickCount64 - s_lastDeath < WatchMs && Diag && CoOp())
         {
             s_dsLogs++;
             Log($"IsPlayerDeathstroke() -> {r}, {Environment.TickCount64 - s_lastDeath} ms after the last enemy death");
@@ -194,7 +210,7 @@ public class SplitScreenDeathFx : Script
                 if (p.mTransitionParticle is { } t && w.Seen.Add(t.Ptr)) Silence(t, "mTransitionParticle", who);
                 if (p.EmitterVFXInstance is { } e && w.Seen.Add(e.Ptr)) Silence(e.ParticleSystemComponent, "EmitterVFXInstance", who);
             }
-            foreach (var c in p.AllComponents)
+            foreach (var c in w.Search ? p.AllComponents.ToList() : [])
             {
                 if (c is not ParticleSystemComponent psc || !psc.IsValid || !w.Seen.Add(psc.Ptr))
                 {
@@ -210,7 +226,7 @@ public class SplitScreenDeathFx : Script
                 }
             }
         }
-        if (p.IsValid)
+        if (w.Log && p.IsValid)
         {
             var mats = Mats(p);
             if (mats != w.Mats)
@@ -218,6 +234,10 @@ public class SplitScreenDeathFx : Script
                 Log($"{who}: mesh materials changed to: {mats}");
                 w.Mats = mats;
             }
+        }
+        if (!w.Search)
+        {
+            return;
         }
         foreach (var c in Game.FindObjects<ParticleSystemComponent>())
         {
@@ -234,7 +254,7 @@ public class SplitScreenDeathFx : Script
                 Log($"{who}: new particle {c.Name} {Name(c.Template)} owner={c.Owner?.Name} active={c.bIsActive}");
             }
         }
-        foreach (var a in Game.FindObjects<Actor>())
+        foreach (var a in w.Log ? Game.FindObjects<Actor>() : [])
         {
             if (!a.IsValid || a.IsClassDefaultObject || s_actorsBefore.Contains(a.Ptr) || !w.Seen.Add(a.Ptr) || a is Emitter)
             {
@@ -243,7 +263,7 @@ public class SplitScreenDeathFx : Script
             var dist = Vector3.Distance(a.Location, w.Where);
             Log($"{who}: new actor {a.Class.Name} {a.Name} {dist / 100f:0.0} m away (owner {a.Owner?.Name}, hidden {a.bHidden})");
         }
-        for (var pi = 0; pi < Game.GetEngine().GamePlayers.Count && pi < 4; pi++)
+        for (var pi = 0; w.Log && pi < Game.GetEngine().GamePlayers.Count && pi < 4; pi++)
         {
             var chain = Game.GetEngine().GamePlayers[pi]?.PlayerPostProcess;
             var now = chain == null ? "" : string.Join(",", Enumerable.Range(0, chain.Effects.Count).Where(i => chain.Effects[i]?.bShowInGame == true).Select(i => $"{i}:{chain.Effects[i].EffectName}"));

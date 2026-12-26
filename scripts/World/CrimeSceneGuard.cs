@@ -470,7 +470,7 @@ public sealed class CrimeSceneGuard : Script
     {
         var movie = ext.HostMovie as BmSDK.GFxUI.GFxMoviePlayer;
         var root = ext.LocalRootStringPath.ToString();
-        if (movie == null || string.IsNullOrEmpty(root) || movie.GetVariableObject(root, null) == null)
+        if (movie == null || string.IsNullOrEmpty(root) || movie.GetVariableObject(GameText.Of(root), null) == null)
         {
             return false;
         }

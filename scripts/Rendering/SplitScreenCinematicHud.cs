@@ -114,17 +114,17 @@ public sealed class SplitScreenCinematicHud : Script
             {
                 if (s_hiddenMovie[i] != hud!.Ptr)
                 {
-                    s_wasVisible[i] = hud.GetVariableBool("_root._visible");
+                    s_wasVisible[i] = hud.GetVariableBool(GameText.Of("_root._visible"));
                     s_hiddenMovie[i] = hud.Ptr;
                     Log($"P{i + 1} HUD hidden ({why}; it was {(s_wasVisible[i] ? "shown" : "already hidden")})");
                 }
                 // kept hidden every tick in case the game shows it again meanwhile
-                hud.SetVariableBool("_root._visible", false);
+                hud.SetVariableBool(GameText.Of("_root._visible"), false);
             }
             else if (s_hiddenMovie[i] == hud!.Ptr)
             {
                 s_hiddenMovie[i] = IntPtr.Zero;
-                hud.SetVariableBool("_root._visible", s_wasVisible[i]);
+                hud.SetVariableBool(GameText.Of("_root._visible"), s_wasVisible[i]);
                 Log($"P{i + 1} HUD back ({(s_wasVisible[i] ? "shown" : "left hidden as it was")})");
             }
         }

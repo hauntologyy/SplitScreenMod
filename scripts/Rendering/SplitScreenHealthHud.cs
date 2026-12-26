@@ -428,7 +428,7 @@ public sealed class SplitScreenHealthHud : Script
                 var o = g;
                 foreach (var n in path.Split('.', StringSplitOptions.RemoveEmptyEntries))
                 {
-                    o = o?.GetObject(new FString(n), null);
+                    o = o?.GetObject(GameText.Of(n), null);
                 }
                 if (o == null)
                 {
@@ -436,7 +436,7 @@ public sealed class SplitScreenHealthHud : Script
                 }
                 foreach (var prop in new[] { "text", "htmlText" })
                 {
-                    var s = o.GetString(new FString(prop)).ToString();
+                    var s = o.GetString(GameText.Of(prop)).TakeText();
                     if (!string.IsNullOrWhiteSpace(s))
                     {
                         return $"{(path.Length > 0 ? path + "." : "")}{prop}=\"{s}\"";
@@ -459,13 +459,13 @@ public sealed class SplitScreenHealthHud : Script
         var parents = new List<(string Name, BmSDK.GFxUI.GFxObject Clip)> { ("root", root) };
         try
         {
-            if (root.GetObject(new FString("HealthAndXPMaster"), null) is { } m)
+            if (root.GetObject(GameText.Of("HealthAndXPMaster"), null) is { } m)
             {
                 parents.Add(("HealthAndXPMaster", m));
-                if (m.GetObject(new FString("WallClimb"), null) is { } wc)
+                if (m.GetObject(GameText.Of("WallClimb"), null) is { } wc)
                 {
                     s_probeLogs++;
-                    ModLog.Write($"HealthHud: level up probe ({when}, side {Get(ext, "PlayerSideIndex")}): WallClimb visible {wc.GetBool(new FString("_visible"))} alpha {wc.GetFloat(new FString("_alpha")):0}, {ClipText(wc)}");
+                    ModLog.Write($"HealthHud: level up probe ({when}, side {Get(ext, "PlayerSideIndex")}): WallClimb visible {wc.GetBool(GameText.Of("_visible"))} alpha {wc.GetFloat(GameText.Of("_alpha")):0}, {ClipText(wc)}");
                 }
             }
         }
@@ -478,13 +478,13 @@ public sealed class SplitScreenHealthHud : Script
             {
                 try
                 {
-                    if (p.GetObject(new FString(n), null) is not { } c)
+                    if (p.GetObject(GameText.Of(n), null) is not { } c)
                     {
                         continue;
                     }
                     s_probeLogs++;
-                    ModLog.Write($"HealthHud: level up probe ({when}, side {Get(ext, "PlayerSideIndex")}): {pn}.{n} visible {c.GetBool(new FString("_visible"))} alpha {c.GetFloat(new FString("_alpha")):0}"
-                        + $" at {c.GetFloat(new FString("_x")):0.0},{c.GetFloat(new FString("_y")):0.0} size {c.GetFloat(new FString("_width")):0}x{c.GetFloat(new FString("_height")):0}, {ClipText(c)}");
+                    ModLog.Write($"HealthHud: level up probe ({when}, side {Get(ext, "PlayerSideIndex")}): {pn}.{n} visible {c.GetBool(GameText.Of("_visible"))} alpha {c.GetFloat(GameText.Of("_alpha")):0}"
+                        + $" at {c.GetFloat(GameText.Of("_x")):0.0},{c.GetFloat(GameText.Of("_y")):0.0} size {c.GetFloat(GameText.Of("_width")):0}x{c.GetFloat(GameText.Of("_height")):0}, {ClipText(c)}");
                 }
                 catch
                 {
@@ -789,7 +789,7 @@ public sealed class SplitScreenHealthHud : Script
             GFxObject? c = null;
             try
             {
-                c = parent.GetObject(new FString(n), null);
+                c = parent.GetObject(GameText.Of(n), null);
             }
             catch
             {
@@ -803,15 +803,15 @@ public sealed class SplitScreenHealthHud : Script
             string text = "";
             float x = 0, y = 0, wd = 0, h = 0, xs = 0;
             bool vis = false;
-            try { text = c.GetString(new FString("text")).ToString() ?? ""; } catch { }
+            try { text = c.GetString(GameText.Of("text")).TakeText() ?? ""; } catch { }
             try
             {
-                x = c.GetFloat(new FString("_x"));
-                y = c.GetFloat(new FString("_y"));
-                wd = c.GetFloat(new FString("_width"));
-                h = c.GetFloat(new FString("_height"));
-                xs = c.GetFloat(new FString("_xscale"));
-                vis = c.GetBool(new FString("_visible"));
+                x = c.GetFloat(GameText.Of("_x"));
+                y = c.GetFloat(GameText.Of("_y"));
+                wd = c.GetFloat(GameText.Of("_width"));
+                h = c.GetFloat(GameText.Of("_height"));
+                xs = c.GetFloat(GameText.Of("_xscale"));
+                vis = c.GetBool(GameText.Of("_visible"));
             }
             catch { }
             ModLog.Write($"HealthHud: P2 piece {path}.{n}: x {x:0.0} y {y:0.0} w {wd:0.0} h {h:0.0} xscale {xs:0.0} visible {vis}{(text.Length > 0 ? $" text '{text}'" : "")}");
@@ -888,7 +888,7 @@ public sealed class SplitScreenHealthHud : Script
             }
             if (IsP2(ext) && clip is GFxObject gclip && s_pieceLogged.Add(ext.Ptr))
             {
-                ModLog.Write($"HealthHud: P2 health clip pieces (HealthAndXPMaster width {gclip.GetFloat(new FString("_width")):0.0}, x {gclip.GetFloat(new FString("_x")):0.0}):");
+                ModLog.Write($"HealthHud: P2 health clip pieces (HealthAndXPMaster width {gclip.GetFloat(GameText.Of("_width")):0.0}, x {gclip.GetFloat(GameText.Of("_x")):0.0}):");
                 LogPieces(gclip, "HealthAndXPMaster", 0);
             }
 

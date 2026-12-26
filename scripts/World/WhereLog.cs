@@ -192,7 +192,7 @@ public sealed class WhereLog : Script
     {
         try
         {
-            return Game.GetWorldInfo()?.GetMapName(true).ToString() ?? "";
+            return Game.GetWorldInfo()?.GetMapName(true).TakeText() ?? "";
         }
         catch
         {
