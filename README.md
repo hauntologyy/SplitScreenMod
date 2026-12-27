@@ -1,6 +1,6 @@
-# Split-Screen Mod (Arkham Origins)
+# Split-Screen Mod for Batman Arkham Origins
 
-**Version 1.0**
+<img width="910" height="512" alt="image2" src="20261227161238_1.jpg" />
 
 ##  About
 Adds up to 4 player splitscreen to Batman: Arkham Origins. Ported from the Arkham City split-screen mod and built for the Arkham Origins BmSDK mod.
@@ -51,11 +51,11 @@ If P2, P3 or P4 dies, every player gets the game over and the checkpoint reloads
   - `player_hooks`: some game moments that always used P1 now use the player who is acting.
 
 ## Crime scenes
-Only P1 is doing these at the moment, giving every player working evidence scanners is a possibility but for the moment this is what works.
+Tested in two player with success, any character should be able to do these but currently it's one at a time and some visuals depend on P1 having their detective mode on.
 
 ## Troubleshooting
 - Logging is off by default. Set `mod_log = true` in `mod.toml` to turn it on. The log is `Logs\SplitScreenMod-log.txt` inside this mod's folder. Each game session starts with a `===== session` line, and a log over 5 MB is moved to `SplitScreenMod-log.old.txt`. Send it when reporting a problem.
 
-## 📄 License
+##  License
 
 MIT License. See `LICENSE.md`.
