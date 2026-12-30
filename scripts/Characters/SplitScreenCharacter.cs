@@ -1,3 +1,6 @@
+// AO: PARKED (not compiled). Origins/Menu/SplitScreenCharacter.cs does this job (one row per extra player, the co-op menu's pick, cutscene stand-ins).
+// The repo's code below is unchanged, so this file still matches etkramer/SplitScreenMod.
+#if SPLITSCREEN_CITY
 using BmSDK.BmGame;
 using BmSDK.Engine;
 
@@ -15,20 +18,15 @@ public class SplitScreenCharacter : Script
         {
             Owner.PreBeginPlay();
 
-            var options = SplitScreen.Instance.Options;
-            var playerConfigs = (TomlArray)options["players"];
+            var players = SplitScreen.Config.Players;
 
             // Assign player slots from config
-            for (var i = 0; i < playerConfigs.Count; i++)
+            for (var i = 0; i < players.Count; i++)
             {
-                var playerConfig = (TomlArray)playerConfigs[i]!;
-                var characterName = (string)playerConfig[0]!;
-                var meshName = $"{characterName}_{(string)playerConfig[1]!}";
-
                 Owner.PlayerCharacters[i + 1] = new RGameRI.FLoadedPlayerCharacter()
                 {
-                    CharacterName = characterName,
-                    MeshName = meshName,
+                    CharacterName = players[i].Character,
+                    MeshName = players[i].MeshName,
                 };
             }
         }
@@ -40,8 +38,7 @@ public class SplitScreenCharacter : Script
         [ComponentRedirect(nameof(RGameInfo.GetPlayerCharacterIndex))]
         public int GetPlayerCharacterIndex(Controller C)
         {
-            var splitIndex = 0;
-            if (C is RPlayerController rpc && rpc.IsSplitscreenPlayer(out splitIndex))
+            if (C is RPlayerController rpc && rpc.IsSplitscreenPlayer(out _))
             {
                 return rpc.GetMultiplayerIndex();
             }
@@ -50,3 +47,5 @@ public class SplitScreenCharacter : Script
         }
     }
 }
+
+#endif

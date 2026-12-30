@@ -1,3 +1,6 @@
+// AO: PARKED (not compiled). Arkham City addresses and RLevelVolume.IsOverworldVolume, which Origins does not have. Origins loads districts around the other players in Origins/Core/SplitScreenDistricts.cs.
+// The repo's code below is unchanged, so this file still matches etkramer/SplitScreenMod.
+#if SPLITSCREEN_CITY
 using System.Numerics;
 using System.Runtime.InteropServices;
 using BmSDK;
@@ -23,13 +26,13 @@ public sealed class SplitScreenStreaming : Script
     [UnmanagedFunctionPointer(CallingConvention.ThisCall)]
     public delegate void RefreshLateAndFarLevelsDelegate(IntPtr self);
 
-    private static RefreshLateAndFarLevelsDelegate? _refreshLateAndFarLevelsOriginal = null;
+    private static RefreshLateAndFarLevelsDelegate? s_refreshLateAndFarLevelsOriginal = null;
 
     public override void Main()
     {
         PatchOctreeCapacity();
 
-        _refreshLateAndFarLevelsOriginal = DetourUtil.NewDetour<RefreshLateAndFarLevelsDelegate>(
+        s_refreshLateAndFarLevelsOriginal = DetourUtil.NewDetour<RefreshLateAndFarLevelsDelegate>(
             RefreshLateAndFarLevelsOffset,
             RefreshLateAndFarLevelsDetour
         );
@@ -103,13 +106,12 @@ public sealed class SplitScreenStreaming : Script
     // "right next to P2", so we suppress the refresh while a second player exists.
     private static void RefreshLateAndFarLevelsDetour(IntPtr self)
     {
-        var engine = Game.GetEngine();
-        if (engine != null && engine.GamePlayers.Count > 1)
+        if (GameState.IsMultiplayer())
         {
             return;
         }
 
-        _refreshLateAndFarLevelsOriginal!.Invoke(self);
+        s_refreshLateAndFarLevelsOriginal!.Invoke(self);
     }
 
     private static void SyncExpandedStreaming(RGameRI gri, WorldInfo originator)
@@ -437,11 +439,8 @@ public sealed class SplitScreenStreaming : Script
             return false;
         }
 
-        if (pawn.PlayerController is not RPlayerController pc)
-        {
-            return false;
-        }
-
-        return pc.GetMultiplayerIndex() != 0;
+        return pawn.PlayerController is RPlayerController pc && pc.GetMultiplayerIndex() != 0;
     }
 }
+
+#endif

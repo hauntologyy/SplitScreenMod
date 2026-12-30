@@ -1,3 +1,6 @@
+// AO: PARKED (not compiled). Arkham City's final boss: Origins has no RBMBehaviour_ClayfaceDrone classes.
+// The repo's code below is unchanged, so this file still matches etkramer/SplitScreenMod.
+#if SPLITSCREEN_CITY
 using System.Numerics;
 using BmSDK.BmGame;
 using BmSDK.BmScript;
@@ -30,7 +33,10 @@ public sealed class SplitScreenClayface : Script
         self.Tick(deltaTime);
     }
 
-    [Redirect(typeof(RBMBehaviour_ClayfaceDroneSmall), nameof(RBMBehaviour_ClayfaceDroneSmall.OnActivate))]
+    [Redirect(
+        typeof(RBMBehaviour_ClayfaceDroneSmall),
+        nameof(RBMBehaviour_ClayfaceDroneSmall.OnActivate)
+    )]
     private static void DroneSmallOnActivateRedirect(RBMBehaviour_ClayfaceDroneSmall self)
     {
         self.OnActivate();
@@ -39,8 +45,7 @@ public sealed class SplitScreenClayface : Script
 
     private static void Retarget(RBMPawnAI? host, RPawnPlayer? current, Action<RPawnPlayer> set)
     {
-        var players = Game.GetEngine().GamePlayers;
-        if (players.Count < 2 || host == null)
+        if (!GameState.IsMultiplayer() || host == null)
         {
             return;
         }
@@ -48,13 +53,8 @@ public sealed class SplitScreenClayface : Script
         RPawnPlayer? closest = null;
         var closestDistance = float.MaxValue;
         var currentDistance = float.MaxValue;
-        for (var i = 0; i < players.Count; i++)
+        foreach (var player in GameState.GetLivingPlayers())
         {
-            if (players[i]?.Actor?.Pawn is not RPawnPlayer player || player.Health <= 0)
-            {
-                continue;
-            }
-
             var distance = Vector3.Distance(host.Location, player.Location);
             if (ReferenceEquals(player, current))
             {
@@ -68,7 +68,11 @@ public sealed class SplitScreenClayface : Script
             }
         }
 
-        if (closest == null || ReferenceEquals(closest, current) || closestDistance + SwitchMargin > currentDistance)
+        if (
+            closest == null
+            || ReferenceEquals(closest, current)
+            || closestDistance + SwitchMargin > currentDistance
+        )
         {
             return;
         }
@@ -85,3 +89,5 @@ public sealed class SplitScreenClayface : Script
         }
     }
 }
+
+#endif

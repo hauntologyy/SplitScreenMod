@@ -1,3 +1,6 @@
+// AO: PARKED (not compiled). Origins has no line launcher.
+// The repo's code below is unchanged, so this file still matches etkramer/SplitScreenMod.
+#if SPLITSCREEN_CITY
 using BmSDK;
 using BmSDK.BmGame;
 using BmSDK.BmScript;
@@ -21,23 +24,8 @@ public class SplitScreenTightrope : Script
     [Redirect(typeof(RHidePoint_LineLauncherWire), nameof(RHidePoint_LineLauncherWire.Tick))]
     private static void TickRedirect(RHidePoint_LineLauncherWire self, float DeltaTime)
     {
-        var players = Game.GetEngine().GamePlayers;
-        var index = FindOwnerIndex(players, self);
-        if (index <= 0)
-        {
-            self.Tick(DeltaTime);
-            return;
-        }
-
-        (players[0], players[index]) = (players[index], players[0]);
-        try
-        {
-            self.Tick(DeltaTime);
-        }
-        finally
-        {
-            (players[0], players[index]) = (players[index], players[0]);
-        }
+        var index = FindOwnerIndex(Game.GetEngine().GamePlayers, self);
+        GameState.RunAsP1(index, () => self.Tick(DeltaTime));
     }
 
     /// <summary>
@@ -59,3 +47,5 @@ public class SplitScreenTightrope : Script
         return -1;
     }
 }
+
+#endif

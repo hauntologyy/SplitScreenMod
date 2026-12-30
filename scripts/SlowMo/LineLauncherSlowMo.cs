@@ -1,3 +1,6 @@
+// AO: PARKED (not compiled). Origins has no line launcher. It also uses state redirects, which Origins' BmSDK lacks.
+// The repo's code below is unchanged, so this file still matches etkramer/SplitScreenMod.
+#if SPLITSCREEN_CITY
 using System.Numerics;
 using BmSDK;
 using BmSDK.BmGame;
@@ -162,3 +165,5 @@ public sealed class SplitScreenLineLauncherComponent
         self.Tick(deltaTime * (component?._speedScale ?? 1f));
     }
 }
+
+#endif

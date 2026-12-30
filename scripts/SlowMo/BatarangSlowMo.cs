@@ -1,3 +1,6 @@
+// AO: PARKED (not compiled). Origins/Core/RemoveSlowMo.cs lets the game's own remote batarang slow-down play, so this is not needed. It also uses state redirects (State = ...), which Origins' BmSDK lacks.
+// The repo's code below is unchanged, so this file still matches etkramer/SplitScreenMod.
+#if SPLITSCREEN_CITY
 using System.Numerics;
 using BmSDK;
 using BmSDK.BmGame;
@@ -201,3 +204,5 @@ public static class SplitScreenBatarangCamera
         }
     }
 }
+
+#endif

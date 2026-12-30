@@ -2,25 +2,19 @@
 using BmSDK;
 using BmSDK.BmGame;
 using BmSDK.Engine;
-using EAspectRatioAxisConstraint = BmSDK.GameObject.EAspectRatioAxisConstraint;
 using ESplitScreenType = BmSDK.Engine.GameViewportClient.ESplitScreenType;
 
 namespace Etkramer.SplitScreen;
 
 [Script]
-public class SplitScreen : Script
+public partial class SplitScreen : Script // AO: partial, the Origins additions are in Origins/Core/SplitScreen.Origins.cs
 {
-    public static SplitScreen Instance { get; private set; } = null!;
-
-    public TomlTable Options => (TomlTable)Mod.Config["options"];
-    public bool UseHorizontalLayout => Convert.ToBoolean(Options["layout_horizontal"]);
-    public bool UseLetterboxing => Convert.ToBoolean(Options["letterboxing"]);
-    public float LetterboxAspect =>
-        Options.TryGetValue("letterbox_aspect", out var aspect) ? Convert.ToSingle(aspect) : 16f / 9f;
+    public static SplitScreenConfig Config { get; private set; } = null!;
 
     public SplitScreen()
     {
-        Instance ??= this;
+        Config = SplitScreenConfig.Parse(Mod.Config);
+        Instance ??= this; // AO
     }
 
     public override void Main()
@@ -33,6 +27,12 @@ public class SplitScreen : Script
     // Debug actions based on key press.
     public override void OnKeyDown(Keys key)
     {
+        // AO: Origins handles F2, G, O, L, T, Y and V itself (Origins/Core/SplitScreen.Origins.cs)
+        if (OriginsKeyDown(key))
+        {
+            return;
+        }
+
         if (Game.GetGameInfo().IsFrontend())
         {
             if (key == Keys.G)
@@ -41,14 +41,16 @@ public class SplitScreen : Script
 
                 var gameViewport = Game.GetGameViewportClient();
                 var error = new FString();
-                var newPlayer = gameViewport.CreatePlayer(
-                    engine.GamePlayers.Count,
-                    out error,
-                    true
-                );
+
+                // The first free one, since P1 can come back from a game with another controller than 0
+                var controllerId = Enumerable
+                    .Range(0, engine.GamePlayers.Count + 1)
+                    .First(id => engine.GamePlayers.All(player => player.ControllerId != id));
+
+                var newPlayer = gameViewport.CreatePlayer(controllerId, out error, true);
 
                 Debug.Log(
-                    $"CreatePlayer: newPlayer={(newPlayer == null ? "null" : "ok")}, error='{error}', playerCount={engine.GamePlayers.Count}"
+                    $"CreatePlayer: newPlayer={(newPlayer == null ? "null" : "ok")}, error='{error}', playerCount={engine.GamePlayers.Count}, pad={controllerId}"
                 );
             }
             else if (key == Keys.O)
@@ -63,7 +65,7 @@ public class SplitScreen : Script
 
                 // Remove the most recently added player, never P1
                 var gameViewport = Game.GetGameViewportClient();
-                gameViewport.RemovePlayer(engine.GamePlayers[engine.GamePlayers.Count - 1]);
+                gameViewport.RemovePlayer(engine.GamePlayers[^1]);
             }
         }
         else
@@ -166,7 +168,8 @@ public class SplitScreen : Script
         var splitType = engine.GamePlayers.Count switch
         {
             1 => ESplitScreenType.eSST_NONE,
-            2 => Instance.UseHorizontalLayout
+            2 when SingleView => ESplitScreenType.eSST_NONE, // AO: one full-screen view in menus and shared cutscene cameras
+            2 => Config.UseHorizontalLayout
                 ? ESplitScreenType.eSST_2P_HORIZONTAL
                 : ESplitScreenType.eSST_2P_VERTICAL,
             3 => ESplitScreenType.eSST_3P_FAVOR_TOP,
@@ -177,68 +180,44 @@ public class SplitScreen : Script
         self.ActiveSplitscreenType = splitType;
     }
 
+    /// <summary>
+    /// Letterboxes the views of two players: halves the side that the split left at full length and
+    /// centers it, so that each view has the shape of the window.
+    /// </summary>
+    /// <remarks>
+    /// Without letterboxing, <see cref="Rendering.SplitScreenAspect"/> prevents the stretching instead.
+    /// </remarks>
     [Redirect(typeof(GameViewportClient), nameof(GameViewportClient.LayoutPlayers))]
-    public static void LayoutPlayersRedirect(GameViewportClient self)
+    static void LayoutPlayersRedirect(GameViewportClient self)
     {
-        // Run original
         self.LayoutPlayers();
 
-        var engine = Game.GetEngine();
-        if (engine.GamePlayers.Count < 2)
+        // AO: single view, 4-player quarters and the full-screen 2-player panes (Origins/Core/SplitScreen.Origins.cs)
+        if (OriginsLayout(self))
         {
             return;
         }
 
-        // For 2-player horizontal, crop to maintain aspect ratio
-        if (
-            engine.GamePlayers.Count == 2
-            && self.ActiveSplitscreenType == ESplitScreenType.eSST_2P_HORIZONTAL
-        )
+        // Three views can't be letterboxed: the engine blacks out the whole screen if the views
+        // don't form a rectangle together. Four already have the shape of the window.
+        var players = Game.GetEngine().GamePlayers;
+        if (!Config.UseLetterboxing || players.Count != 2)
         {
-            var p1 = engine.GamePlayers[0];
-            var p2 = engine.GamePlayers[1];
-
-            if (Instance.UseLetterboxing)
-            {
-                // Width of a box with the configured aspect at half screen height
-                var viewportSize = new Vector2();
-                self.GetViewportSize(out viewportSize);
-                var screenAspect = viewportSize.X / viewportSize.Y;
-                var width = float.IsFinite(screenAspect) && screenAspect > 0f
-                    ? Math.Clamp(Instance.LetterboxAspect * 0.5f / screenAspect, 0.1f, 1f)
-                    : 0.5f;
-
-                p1.Size.X = width;
-                p1.Origin.X = (1f - width) / 2f;
-                p2.Size.X = width;
-                p2.Origin.X = (1f - width) / 2f;
-            }
-            else
-            {
-                p1.AspectRatioAxisConstraint = EAspectRatioAxisConstraint.AspectRatio_MaintainYFOV;
-                p2.AspectRatioAxisConstraint = EAspectRatioAxisConstraint.AspectRatio_MaintainYFOV;
-            }
+            return;
         }
-        // For 2-player vertical, crop to maintain aspect ratio
-        else if (
-            self.ActiveSplitscreenType == ESplitScreenType.eSST_2P_VERTICAL 
-            && engine.GamePlayers.Count == 2
-        ) 
-        {
-            var p1 = engine.GamePlayers[0];
-            var p2 = engine.GamePlayers[1];
 
-            if (Instance.UseLetterboxing) 
+        foreach (var player in players)
+        {
+            switch (self.ActiveSplitscreenType)
             {
-                p1.Size.Y = 0.5f;
-                p1.Origin.Y = 0.25f;
-                p2.Size.Y = 0.5f;
-                p2.Origin.Y = 0.25f;
-            }
-            else 
-            {
-                p1.AspectRatioAxisConstraint = EAspectRatioAxisConstraint.AspectRatio_MaintainYFOV;
-                p2.AspectRatioAxisConstraint = EAspectRatioAxisConstraint.AspectRatio_MaintainYFOV;
+                case ESplitScreenType.eSST_2P_HORIZONTAL:
+                    player.Size.X = 0.5f;
+                    player.Origin.X = 0.25f;
+                    break;
+                case ESplitScreenType.eSST_2P_VERTICAL:
+                    player.Size.Y = 0.5f;
+                    player.Origin.Y = 0.25f;
+                    break;
             }
         }
     }
@@ -255,14 +234,7 @@ public class SplitScreen : Script
         self.MovePlayerHere();
 
         // Manually move all other players
-        var engine = Game.GetEngine();
-        for (var i = 1; i < engine.GamePlayers.Count; i++)
-        {
-            var pawn = GameState.GetPlayerPawn(i);
-            pawn.SetLocationIgnoringCollision(self.Location);
-            pawn.SetRotation(self.Rotation);
-            pawn.Velocity = default;
-        }
+        GameState.TeleportOthers(GameState.P1, self.Location, self.Rotation);
     }
 
     // Ensure players aren't spawned in the void
@@ -279,26 +251,14 @@ public class SplitScreen : Script
         // Call base for P1
         self.SetPlayerLocation(PC, Pos, Rot, TellPlayerHesMoved, bForSavingOnly);
 
-        // Only saving the spot (e.g. sliding under a gap): nobody moves. Solo: the game already did it
+        // Only saving the spot: SplitScreenDoors brings the others along. Solo: the game already did it
         if (bForSavingOnly || !GameState.IsMultiplayer())
         {
             return;
         }
 
         // Manually move all other players
-        var engine = Game.GetEngine();
-        for (var i = 0; i < engine.GamePlayers.Count; i++)
-        {
-            if (ReferenceEquals(engine.GamePlayers[i]?.Actor, PC))
-            {
-                continue;
-            }
-
-            var pawn = GameState.GetPlayerPawn(i);
-            pawn.SetLocationIgnoringCollision(Pos);
-            pawn.SetRotation(Rot);
-            pawn.Velocity = default;
-        }
+        GameState.TeleportOthers(PC, Pos, Rot);
     }
 
     [Redirect(typeof(RPlayerController), nameof(RPlayerController.SetSaveLocation))]
@@ -329,12 +289,6 @@ public class SplitScreen : Script
             return false;
         }
 
-        var splitIndex = 0;
-        if (self.IsSplitscreenPlayer(out splitIndex))
-        {
-            return splitIndex == 0;
-        }
-
-        return true;
+        return !self.IsSplitscreenPlayer(out var splitIndex) || splitIndex == 0;
     }
 }

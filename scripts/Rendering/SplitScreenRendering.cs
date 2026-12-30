@@ -1,3 +1,6 @@
+// AO: PARKED (not compiled). City address and struct offsets. The same fix with Origins' address and offsets is Origins/Core/SplitScreenRendering.cs.
+// The repo's code below is unchanged, so this file still matches etkramer/SplitScreenMod.
+#if SPLITSCREEN_CITY
 using System.Runtime.InteropServices;
 using Etkramer.SplitScreen.Native;
 
@@ -25,11 +28,11 @@ public sealed class SplitScreenRendering : Script
         int Depth
     );
 
-    private static ProcessPrimitiveCullingDelegate? _ProcessPrimitiveCullingDetourBase = null;
+    private static ProcessPrimitiveCullingDelegate? s_processPrimitiveCullingDetourBase = null;
 
     public override void Main()
     {
-        _ProcessPrimitiveCullingDetourBase = DetourUtil.NewDetour<ProcessPrimitiveCullingDelegate>(
+        s_processPrimitiveCullingDetourBase = DetourUtil.NewDetour<ProcessPrimitiveCullingDelegate>(
             ProcessPrimitiveCullingOffset,
             ProcessPrimitiveCullingDetour
         );
@@ -46,7 +49,7 @@ public sealed class SplitScreenRendering : Script
     )
     {
         // Let the original path process the first view normally.
-        _ProcessPrimitiveCullingDetourBase!.Invoke(
+        s_processPrimitiveCullingDetourBase!.Invoke(
             self,
             Primitives,
             NumPrimitives,
@@ -82,7 +85,7 @@ public sealed class SplitScreenRendering : Script
             *viewCountField = 1;
             *familyViewCountField = 1;
 
-            _ProcessPrimitiveCullingDetourBase!.Invoke(
+            s_processPrimitiveCullingDetourBase!.Invoke(
                 self,
                 Primitives,
                 NumPrimitives,
@@ -97,3 +100,5 @@ public sealed class SplitScreenRendering : Script
         }
     }
 }
+
+#endif

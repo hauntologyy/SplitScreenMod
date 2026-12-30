@@ -1,3 +1,6 @@
+// AO: PARKED (not compiled). Origins keeps movement abilities in the player config (SpecialMovementFlags), not on the pawn: see Origins/Core/SplitScreenDiveBomb.cs.
+// The repo's code below is unchanged, so this file still matches etkramer/SplitScreenMod.
+#if SPLITSCREEN_CITY
 using BmSDK;
 using BmSDK.BmGame;
 using BmSDK.Engine;
@@ -45,7 +48,9 @@ public class SplitScreenGrappleBoost : Script
                 pawn.bCanDiveBoost = true;
                 if (s_logged.Add($"dive{i}:{pawn.GetType().Name}"))
                 {
-                    Debug.Log($"SplitScreenGrappleBoost: gave P{i + 1} ({pawn.GetType().Name}) dive bomb");
+                    Debug.Log(
+                        $"SplitScreenGrappleBoost: gave P{i + 1} ({pawn.GetType().Name}) dive bomb"
+                    );
                 }
             }
 
@@ -83,6 +88,10 @@ public class SplitScreenGrappleBoost : Script
         var slot = gameInfo.GetPlayerCharacterIndex(controller);
         return slot >= 0
             && slot < gri.PlayerCharacters.Count
-            && gri.PlayerCharacters[slot].CharacterName.ToString().StartsWith("Playable_Robin", StringComparison.OrdinalIgnoreCase);
+            && gri.PlayerCharacters[slot]
+                .CharacterName.ToString()
+                .StartsWith("Playable_Robin", StringComparison.OrdinalIgnoreCase);
     }
 }
+
+#endif

@@ -1,3 +1,6 @@
+// AO: PARKED (not compiled). Origins/Core/SplitScreenCutsceneIsolation.cs owns the other players' lock during P1's cutscenes; this script would release locks that one holds on purpose.
+// The repo's code below is unchanged, so this file still matches etkramer/SplitScreenMod.
+#if SPLITSCREEN_CITY
 using System.Numerics;
 using BmSDK;
 using BmSDK.BmGame;
@@ -42,13 +45,16 @@ public class SplitScreenCutscene : Script
         var now = Environment.TickCount64;
         if (IsLocked(p1) || p1.IsMatineePlaing())
         {
-            s_afterCutscene = p1.bCinematicMode || p1.bForceCinematicMode || p1.IsMatineePlaing();
+            s_afterCutscene = GameState.IsInCutscene(p1);
             s_p1FreeSince = now;
             s_checkedDistance = false;
             Array.Clear(s_lockedSince);
             for (var i = 1; i < players.Count && i < s_lockedInCutscene.Length; i++)
             {
-                if (players[i]?.Actor is RPlayerController other && (IsLocked(other) || other.IsMatineePlaing()))
+                if (
+                    players[i]?.Actor is RPlayerController other
+                    && (IsLocked(other) || other.IsMatineePlaing())
+                )
                 {
                     s_lockedInCutscene[i] = true;
                 }
@@ -144,9 +150,9 @@ public class SplitScreenCutscene : Script
             }
 
             Debug.Log($"SplitScreenCutscene: P{i + 1} left behind by cutscene, bringing to P1");
-            pawn.SetLocationIgnoringCollision(p1Pawn.Location);
-            pawn.SetRotation(p1Pawn.Rotation);
-            pawn.Velocity = default;
+            GameState.Teleport(pawn, p1Pawn.Location, p1Pawn.Rotation);
         }
     }
 }
+
+#endif

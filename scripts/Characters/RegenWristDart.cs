@@ -1,3 +1,6 @@
+// AO: PARKED (not compiled). Nightwing's wrist darts: Origins has no RNightwingWristDart class.
+// The repo's code below is unchanged, so this file still matches etkramer/SplitScreenMod.
+#if SPLITSCREEN_CITY
 using System.Numerics;
 using BmSDK;
 using BmSDK.BmGame;
@@ -163,3 +166,5 @@ sealed class RestockWristDartComponent : ScriptComponent<RNightwingWristDart>
         }
     }
 }
+
+#endif

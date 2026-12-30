@@ -1,3 +1,6 @@
+// AO: PARKED (not compiled). It cycles City's characters and saves to mod.toml; in Origins the pick is made in the co-op menu (Origins/Menu/SplitScreenCharacterSelect.cs).
+// The repo's code below is unchanged, so this file still matches etkramer/SplitScreenMod.
+#if SPLITSCREEN_CITY
 using System.IO;
 using System.Text.RegularExpressions;
 using BmSDK;
@@ -38,19 +41,13 @@ public class SplitScreenCharacterPicker : Script
             Keys.B => 2,
             _ => -1,
         };
-        if (slot < 0 || SplitScreen.Instance == null || !Game.GetGameInfo().IsFrontend())
+        if (slot < 0 || !Game.GetGameInfo().IsFrontend())
         {
             return;
         }
 
         var label = $"P{slot + 2}";
-        var playerConfigs = (TomlArray)SplitScreen.Instance.Options["players"];
-        if (slot >= playerConfigs.Count)
-        {
-            Show($"{label}: not set up in mod.toml");
-            return;
-        }
-
+        var players = SplitScreen.Config.Players;
         var choices = s_choices ??= FindChoices();
         if (choices.Count == 0)
         {
@@ -58,27 +55,35 @@ public class SplitScreenCharacterPicker : Script
             return;
         }
 
-        var current = (TomlArray)playerConfigs[slot]!;
+        var current = players[slot];
         var currentIndex = choices.FindIndex(c =>
-            c.Character.Equals((string)current[0]!, StringComparison.OrdinalIgnoreCase)
-            && c.Suit.Equals((string)current[1]!, StringComparison.OrdinalIgnoreCase)
+            c.Character.Equals(current.Character, StringComparison.OrdinalIgnoreCase)
+            && c.Suit.Equals(current.Suit, StringComparison.OrdinalIgnoreCase)
         );
 
         var nextIndex = (currentIndex + 1) % choices.Count;
         var next = choices[nextIndex];
-        playerConfigs[slot] = new TomlArray { next.Character, next.Suit };
+        players[slot] = new(next.Character, next.Suit);
         Save(slot, next);
 
         Show($"{label}: {Pretty(next)}  ({nextIndex + 1}/{choices.Count})");
         Debug.Log($"SplitScreenCharacterPicker: {label} is now {next.Character} {next.Suit}");
     }
 
-    [Redirect(typeof(GameViewportClient), nameof(GameViewportClient.PostRender), AllowSubtypes = true)]
+    [Redirect(
+        typeof(GameViewportClient),
+        nameof(GameViewportClient.PostRender),
+        AllowSubtypes = true
+    )]
     private static void PostRenderRedirect(GameViewportClient self, Canvas canvas)
     {
         self.PostRender(canvas);
 
-        if (canvas == null || s_message is not { } message || Environment.TickCount64 > s_messageUntil)
+        if (
+            canvas == null
+            || s_message is not { } message
+            || Environment.TickCount64 > s_messageUntil
+        )
         {
             return;
         }
@@ -112,7 +117,9 @@ public class SplitScreenCharacterPicker : Script
         var choices = new List<(string Character, string Suit)>();
         try
         {
-            var cooked = Path.GetFullPath(Path.Combine(Mod.DirectoryPath, "..", "..", "CookedPCConsole"));
+            var cooked = Path.GetFullPath(
+                Path.Combine(Mod.DirectoryPath, "..", "..", "CookedPCConsole")
+            );
             var names = Directory
                 .GetFiles(cooked, "Playable_*_SF.upk")
                 .Select(f => Path.GetFileNameWithoutExtension(f)[..^3])
@@ -132,7 +139,10 @@ public class SplitScreenCharacterPicker : Script
                     .Where(b => name.StartsWith(b + "_", StringComparison.OrdinalIgnoreCase))
                     .OrderByDescending(b => b.Length)
                     .FirstOrDefault();
-                if (character == null || character.Equals("Playable_BruceWayne", StringComparison.OrdinalIgnoreCase))
+                if (
+                    character == null
+                    || character.Equals("Playable_BruceWayne", StringComparison.OrdinalIgnoreCase)
+                )
                 {
                     continue;
                 }
@@ -155,9 +165,8 @@ public class SplitScreenCharacterPicker : Script
         return choices
             .OrderBy(c =>
             {
-                var order = Array.FindIndex(
-                    s_characterOrder,
-                    o => o.Equals(c.Character, StringComparison.OrdinalIgnoreCase)
+                var order = Array.FindIndex(s_characterOrder, o =>
+                    o.Equals(c.Character, StringComparison.OrdinalIgnoreCase)
                 );
                 return order < 0 ? s_characterOrder.Length : order;
             })
@@ -180,11 +189,17 @@ public class SplitScreenCharacterPicker : Script
             var text = File.ReadAllText(path);
             var players = Regex.Match(text, @"^\s*players\s*=\s*\[", RegexOptions.Multiline);
             var entries = players.Success
-                ? new Regex(@"\[\s*""([^""]*)""\s*,\s*""([^""]*)""\s*,?\s*\]").Matches(text, players.Index + players.Length)
+                ? new Regex(@"\[\s*""([^""]*)""\s*,\s*""([^""]*)""\s*,?\s*\]").Matches(
+                    text,
+                    players.Index + players.Length
+                )
                 : null;
-            if (entries == null || slot >= entries.Count)
+            // With any other count, the entries' positions may not match the player slots
+            if (entries is not { Count: 3 })
             {
-                Debug.LogWarning($"SplitScreenCharacterPicker: couldn't find P{slot + 2} in mod.toml, not saved");
+                Debug.LogWarning(
+                    $"SplitScreenCharacterPicker: expected 3 valid players in mod.toml, P{slot + 2} not saved"
+                );
                 return;
             }
 
@@ -215,8 +230,11 @@ public class SplitScreenCharacterPicker : Script
         };
         var suit =
             choice.Suit.Equals("Std", StringComparison.OrdinalIgnoreCase) ? "Default"
-            : choice.Suit.StartsWith("Std_", StringComparison.OrdinalIgnoreCase) ? $"Battle damaged {choice.Suit[4..]}"
+            : choice.Suit.StartsWith("Std_", StringComparison.OrdinalIgnoreCase)
+                ? $"Battle damaged {choice.Suit[4..]}"
             : choice.Suit.Replace('_', ' ');
         return $"{character} - {suit}";
     }
 }
+
+#endif

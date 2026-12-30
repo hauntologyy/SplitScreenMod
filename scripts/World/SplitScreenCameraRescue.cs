@@ -49,7 +49,7 @@ public class SplitScreenCameraRescue : Script
         }
 
         // Cutscenes move cameras on purpose
-        if (InCutscene(p1))
+        if (GameState.IsInCutscene(p1))
         {
             Array.Clear(s_watches);
             return;
@@ -62,7 +62,7 @@ public class SplitScreenCameraRescue : Script
                 players[i]?.Actor is not RPlayerController pc
                 || pc.Pawn is not Pawn pawn
                 || pc.PlayerCamera is not R3rdPersonCamera camera
-                || InCutscene(pc)
+                || GameState.IsInCutscene(pc)
             )
             {
                 s_watches[i] = default;
@@ -108,14 +108,17 @@ public class SplitScreenCameraRescue : Script
             var far = Vector3.Distance(cameraLoc, pawnLoc) > FarDistance;
             if (pawnMoved || far)
             {
-                Rescue(i, pc, pawn, camera, pawnMoved ? "frozen while player moved" : "frozen far away");
+                Rescue(
+                    i,
+                    pc,
+                    pawn,
+                    camera,
+                    pawnMoved ? "frozen while player moved" : "frozen far away"
+                );
                 watch = default;
             }
         }
     }
-
-    private static bool InCutscene(RPlayerController pc) =>
-        pc.bCinematicMode || pc.bForceCinematicMode || pc.IsMatineePlaing();
 
     private static void Rescue(
         int index,

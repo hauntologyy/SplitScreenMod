@@ -1,8 +1,11 @@
+// AO: PARKED (not compiled). Origins/Shared/SplitScreenGadgetIcons.cs handles the gadget icon sets.
+// The repo's code below is unchanged, so this file still matches etkramer/SplitScreenMod.
+#if SPLITSCREEN_CITY
 using BmSDK;
 using BmSDK.BmGame;
 using BmSDK.Engine;
 
-namespace Etkramer.SplitScreen.Rendering;
+namespace Etkramer.SplitScreen.Interfaces;
 
 // An extra player's gadget bar loads their own character's gadgets, but is told to
 // use P1's icon set (e.g. "Icons_BM" for Batman), so P2 as Robin got red question
@@ -17,7 +20,7 @@ public class SplitScreenCharacterHUD : Script
     private static void SetGadgetIconNameRedirect(RHudExtensionGadgets self, FString name)
     {
         var iconName = name.ToString() ?? "";
-        var index = PlayerIndex(self.RPC);
+        var index = GameState.GetPlayerIndex(self.RPC);
         var acronym = Acronym(index);
         if (
             index > 0
@@ -29,7 +32,9 @@ public class SplitScreenCharacterHUD : Script
             var ownIcons = $"Icons_{acronym}";
             if (s_logged.Add($"{index}:{ownIcons}"))
             {
-                Debug.Log($"SplitScreenCharacterHUD: P{index + 1} gadget icons {iconName} -> {ownIcons}");
+                Debug.Log(
+                    $"SplitScreenCharacterHUD: P{index + 1} gadget icons {iconName} -> {ownIcons}"
+                );
             }
 
             self.SetGadgetIconName(new FString(ownIcons));
@@ -50,7 +55,10 @@ public class SplitScreenCharacterHUD : Script
         }
 
         var slot = index;
-        if (players[index]?.Actor is Controller controller && Game.GetGameInfo() is RGameInfo gameInfo)
+        if (
+            players[index]?.Actor is Controller controller
+            && Game.GetGameInfo() is RGameInfo gameInfo
+        )
         {
             slot = gameInfo.GetPlayerCharacterIndex(controller);
         }
@@ -62,17 +70,6 @@ public class SplitScreenCharacterHUD : Script
 
         return gri.PlayerCharacters[slot].CharacterData?.CharacterAcronym.ToString() ?? "";
     }
-
-    private static int PlayerIndex(Controller? controller)
-    {
-        var players = Game.GetEngine().GamePlayers;
-        for (var i = 0; i < players.Count; i++)
-        {
-            if (controller != null && ReferenceEquals(players[i]?.Actor, controller))
-            {
-                return i;
-            }
-        }
-        return -1;
-    }
 }
+
+#endif

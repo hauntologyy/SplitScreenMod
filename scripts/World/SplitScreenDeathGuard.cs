@@ -1,3 +1,6 @@
+// AO: PARKED (not compiled). Origins covers the same deaths in Origins/Core (SplitScreenSharedGameOver, SplitScreenFallRescue) and Origins/Menu/PlayerRemoval.cs, and the Firefly script hooks the same Died function. Not covered there: players crushing each other, and an extra player taking P1's scene pawn.
+// The repo's code below is unchanged, so this file still matches etkramer/SplitScreenMod.
+#if SPLITSCREEN_CITY
 using System.Numerics;
 using BmSDK;
 using BmSDK.BmGame;
@@ -17,7 +20,12 @@ namespace Etkramer.SplitScreen.World;
 public class SplitScreenDeathGuard : Script
 {
     [Redirect(typeof(RPawnPlayer), nameof(RPawnPlayer.Died), AllowSubtypes = true)]
-    private static bool DiedRedirect(RPawnPlayer self, Controller killer, Class damageType, Vector3 hitLocation)
+    private static bool DiedRedirect(
+        RPawnPlayer self,
+        Controller killer,
+        Class damageType,
+        Vector3 hitLocation
+    )
     {
         var index = PlayerIndex(self);
         if (!GameState.IsMultiplayer() || index < 0)
@@ -32,7 +40,7 @@ public class SplitScreenDeathGuard : Script
         }
 
         var cause = damageType?.Name.ToString() ?? "none";
-        var reason = index > 0 ? RescueReason(self, cause) : null;
+        var reason = index > 0 ? RescueReason(cause) : null;
         Debug.Log(
             $"SplitScreenDeathGuard: P{index + 1} died: cause={cause}, killer={killer?.Name.ToString() ?? "none"}, "
                 + $"{Describe(self)}{(reason != null ? $"; saving them ({reason})" : "")}"
@@ -50,7 +58,7 @@ public class SplitScreenDeathGuard : Script
         // which runs the normal fade, game over and checkpoint reload.
         if (
             index > 0
-            && Game.GetEngine().GamePlayers[0]?.Actor is RPlayerController p1
+            && GameState.P1 is { } p1
             && p1.Pawn is RPawnPlayer p1Pawn
             && p1Pawn.Health > 0
         )
@@ -128,7 +136,9 @@ public class SplitScreenDeathGuard : Script
         var p1 = s_gameOverController;
         if (!pawn.bDeleteMe && pawn.Health > 0 && p1 != null)
         {
-            Debug.Log("SplitScreenDeathGuard: no game over through P1's controller, P1 goes down instead");
+            Debug.Log(
+                "SplitScreenDeathGuard: no game over through P1's controller, P1 goes down instead"
+            );
             if (pawn.Controller == null)
             {
                 p1.Possess(pawn, false);
@@ -142,7 +152,12 @@ public class SplitScreenDeathGuard : Script
     [Redirect(typeof(RPawnPlayer), nameof(RPawnPlayer.EncroachedBy), AllowSubtypes = true)]
     private static void EncroachedByRedirect(RPawnPlayer self, Actor other)
     {
-        if (GameState.IsMultiplayer() && other is Pawn otherPawn && PlayerIndex(otherPawn) >= 0 && PlayerIndex(self) >= 0)
+        if (
+            GameState.IsMultiplayer()
+            && other is Pawn otherPawn
+            && PlayerIndex(otherPawn) >= 0
+            && PlayerIndex(self) >= 0
+        )
         {
             return;
         }
@@ -161,13 +176,15 @@ public class SplitScreenDeathGuard : Script
         self.CrushedBy(otherPawn);
     }
 
-    [Redirect(typeof(Pawn), nameof(Pawn.FellOutOfWorld), AllowSubtypes = true)]
-    private static void FellOutOfWorldRedirect(Pawn self, Class dmgType)
+    [Redirect(typeof(RPawn), nameof(RPawn.FellOutOfWorld), AllowSubtypes = true)]
+    private static void FellOutOfWorldRedirect(RPawn self, Class dmgType)
     {
         var index = PlayerIndex(self);
         if (GameState.IsMultiplayer() && index > 0)
         {
-            Debug.Log($"SplitScreenDeathGuard: P{index + 1} fell out of the world, {Describe(self)}; bringing to P1");
+            Debug.Log(
+                $"SplitScreenDeathGuard: P{index + 1} fell out of the world, {Describe(self)}; bringing to P1"
+            );
             Rescue(self);
             return;
         }
@@ -175,13 +192,15 @@ public class SplitScreenDeathGuard : Script
         self.FellOutOfWorld(dmgType);
     }
 
-    [Redirect(typeof(Pawn), nameof(Pawn.OutsideWorldBounds), AllowSubtypes = true)]
-    private static void OutsideWorldBoundsRedirect(Pawn self)
+    [Redirect(typeof(RPawn), nameof(RPawn.OutsideWorldBounds), AllowSubtypes = true)]
+    private static void OutsideWorldBoundsRedirect(RPawn self)
     {
         var index = PlayerIndex(self);
         if (GameState.IsMultiplayer() && index > 0)
         {
-            Debug.Log($"SplitScreenDeathGuard: P{index + 1} outside world bounds, {Describe(self)}; bringing to P1");
+            Debug.Log(
+                $"SplitScreenDeathGuard: P{index + 1} outside world bounds, {Describe(self)}; bringing to P1"
+            );
             Rescue(self);
             return;
         }
@@ -190,14 +209,18 @@ public class SplitScreenDeathGuard : Script
     }
 
     // Logging only, so a game over that isn't a death (e.g. a scripted fail) shows up
-    [Redirect(typeof(RPlayerController), nameof(RPlayerController.TriggerGameOver), AllowSubtypes = true)]
+    [Redirect(
+        typeof(RPlayerController),
+        nameof(RPlayerController.TriggerGameOver),
+        AllowSubtypes = true
+    )]
     private static void TriggerGameOverRedirect(RPlayerController self)
     {
         if (GameState.IsMultiplayer())
         {
             s_gameOverPawn = null;
             Debug.Log(
-                $"SplitScreenDeathGuard: game over triggered on P{ControllerIndex(self) + 1} (state {self.GetStateName()}, "
+                $"SplitScreenDeathGuard: game over triggered on P{GameState.GetPlayerIndex(self) + 1} (state {self.GetStateName()}, "
                     + $"pawn={self.Pawn?.Name.ToString() ?? "none"}); {DescribeAll()}"
             );
         }
@@ -210,7 +233,9 @@ public class SplitScreenDeathGuard : Script
     {
         if (GameState.IsMultiplayer())
         {
-            Debug.Log($"SplitScreenDeathGuard: game over movie '{movieName}' on P{ControllerIndex(self) + 1}; {DescribeAll()}");
+            Debug.Log(
+                $"SplitScreenDeathGuard: game over movie '{movieName}' on P{GameState.GetPlayerIndex(self) + 1}; {DescribeAll()}"
+            );
         }
 
         self.GameOver(movieName);
@@ -222,7 +247,7 @@ public class SplitScreenDeathGuard : Script
         if (GameState.IsMultiplayer())
         {
             Debug.Log(
-                $"SplitScreenDeathGuard: P{ControllerIndex(self) + 1} PawnDied({inPawn?.Name.ToString() ?? "none"}), "
+                $"SplitScreenDeathGuard: P{GameState.GetPlayerIndex(self) + 1} PawnDied({inPawn?.Name.ToString() ?? "none"}), "
                     + $"{(inPawn != null ? Describe(inPawn) : "")}"
             );
         }
@@ -236,10 +261,12 @@ public class SplitScreenDeathGuard : Script
     [Redirect(typeof(RPlayerController), nameof(RPlayerController.UnPossess), AllowSubtypes = true)]
     private static void UnPossessRedirect(RPlayerController self)
     {
-        var index = ControllerIndex(self);
+        var index = GameState.GetPlayerIndex(self);
         if (GameState.IsMultiplayer() && index >= 0)
         {
-            Debug.Log($"SplitScreenDeathGuard: P{index + 1} UnPossess({self.Pawn?.Name.ToString() ?? "none"})");
+            Debug.Log(
+                $"SplitScreenDeathGuard: P{index + 1} UnPossess({self.Pawn?.Name.ToString() ?? "none"})"
+            );
             if (self.Pawn != null && index < s_previousPawn.Length)
             {
                 s_previousPawn[index] = self.Pawn;
@@ -254,16 +281,20 @@ public class SplitScreenDeathGuard : Script
     // left P1 with nothing and gave a game over. An extra player keeps their own pawn
     // instead of taking one another player is using.
     [Redirect(typeof(RPlayerController), nameof(RPlayerController.Possess), AllowSubtypes = true)]
-    private static void PossessRedirect(RPlayerController self, Pawn inPawn, bool bVehicleTransition)
+    private static void PossessRedirect(
+        RPlayerController self,
+        Pawn inPawn,
+        bool bVehicleTransition
+    )
     {
-        var index = ControllerIndex(self);
+        var index = GameState.GetPlayerIndex(self);
         if (!GameState.IsMultiplayer() || index < 0)
         {
             self.Possess(inPawn, bVehicleTransition);
             return;
         }
 
-        var owner = inPawn?.Controller != null ? ControllerIndex(inPawn.Controller) : -1;
+        var owner = inPawn?.Controller != null ? GameState.GetPlayerIndex(inPawn.Controller) : -1;
         Debug.Log(
             $"SplitScreenDeathGuard: P{index + 1} Possess({inPawn?.Name.ToString() ?? "none"}"
                 + $"{(owner >= 0 ? $", held by P{owner + 1}" : "")})"
@@ -277,14 +308,23 @@ public class SplitScreenDeathGuard : Script
 
         // Back into their own pawn if it's still around, otherwise a fresh one next to the owner
         var previous = index < s_previousPawn.Length ? s_previousPawn[index] : null;
-        if (previous != null && !previous.bDeleteMe && previous.Controller == null && previous.Health > 0)
+        if (
+            previous != null
+            && !previous.bDeleteMe
+            && previous.Controller == null
+            && previous.Health > 0
+        )
         {
-            Debug.Log($"SplitScreenDeathGuard: P{index + 1} keeps {previous.Name} instead of taking P{owner + 1}'s pawn");
+            Debug.Log(
+                $"SplitScreenDeathGuard: P{index + 1} keeps {previous.Name} instead of taking P{owner + 1}'s pawn"
+            );
             self.Possess(previous, bVehicleTransition);
             return;
         }
 
-        Debug.Log($"SplitScreenDeathGuard: P{index + 1} gets a new pawn instead of taking P{owner + 1}'s pawn");
+        Debug.Log(
+            $"SplitScreenDeathGuard: P{index + 1} gets a new pawn instead of taking P{owner + 1}'s pawn"
+        );
         Respawn(self, index);
     }
 
@@ -303,67 +343,52 @@ public class SplitScreenDeathGuard : Script
 
         if (buddy == null || Game.GetGameInfo() is not RGameInfo gameInfo)
         {
-            Debug.Log($"SplitScreenDeathGuard: no other player to respawn P{index + 1} next to, letting the game over happen");
+            Debug.Log(
+                $"SplitScreenDeathGuard: no other player to respawn P{index + 1} next to, letting the game over happen"
+            );
             return false;
         }
 
         gameInfo.RestartPlayer(pc);
-        if (pc.Pawn is not { } pawn)
+        if (pc.Pawn is not RPawn pawn)
         {
-            Debug.Log($"SplitScreenDeathGuard: couldn't respawn P{index + 1}, letting the game over happen");
+            Debug.Log(
+                $"SplitScreenDeathGuard: couldn't respawn P{index + 1}, letting the game over happen"
+            );
             return false;
         }
 
-        var target = buddy.Location + new Vector3(0f, 0f, 50f);
-        if (pawn is RPawn rpawn)
-        {
-            rpawn.SetLocationIgnoringCollision(target);
-        }
-        else
-        {
-            pawn.SetLocation(target);
-        }
-        pawn.SetRotation(buddy.Rotation);
-        pawn.Velocity = default;
+        GameState.Teleport(pawn, buddy.Location + new Vector3(0f, 0f, 50f), buddy.Rotation);
 
-        Debug.Log($"SplitScreenDeathGuard: respawned P{index + 1} next to another player instead of a game over");
+        Debug.Log(
+            $"SplitScreenDeathGuard: respawned P{index + 1} next to another player instead of a game over"
+        );
         return true;
     }
 
-    private static int ControllerIndex(Controller controller)
-    {
-        var players = Game.GetEngine().GamePlayers;
-        for (var i = 0; i < players.Count; i++)
-        {
-            if (ReferenceEquals(players[i]?.Actor, controller))
-            {
-                return i;
-            }
-        }
-        return -1;
-    }
-
     [Redirect(typeof(RGameInfo), nameof(RGameInfo.GameOver), AllowSubtypes = true)]
-    private static void GameInfoGameOverRedirect(RGameInfo self, float timeTillFade, bool playerDied)
+    private static void GameInfoGameOverRedirect(
+        RGameInfo self,
+        float timeTillFade,
+        bool playerDied
+    )
     {
         if (GameState.IsMultiplayer())
         {
-            Debug.Log($"SplitScreenDeathGuard: GameInfo.GameOver(playerDied={playerDied}); {DescribeAll()}");
+            Debug.Log(
+                $"SplitScreenDeathGuard: GameInfo.GameOver(playerDied={playerDied}); {DescribeAll()}"
+            );
         }
 
         self.GameOver(timeTillFade, playerDied);
     }
 
     // Why an extra player's death should be undone, or null to let it happen
-    private static string? RescueReason(Pawn pawn, string cause)
+    private static string? RescueReason(string cause)
     {
-        var players = Game.GetEngine().GamePlayers;
-        if (players[0]?.Actor is RPlayerController p1)
+        if (GameState.P1 is { } p1 && GameState.IsInCutscene(p1))
         {
-            if (p1.bCinematicMode || p1.bForceCinematicMode || p1.IsMatineePlaing())
-            {
-                return "P1 is in a cutscene";
-            }
+            return "P1 is in a cutscene";
         }
 
         if (
@@ -381,28 +406,22 @@ public class SplitScreenDeathGuard : Script
     }
 
     // Heal and put next to P1
-    private static void Rescue(Pawn pawn)
+    private static void Rescue(RPawn pawn)
     {
         pawn.Health = Math.Max(pawn.Health, pawn.HealthMax);
 
-        var p1Pawn = Game.GetEngine().GamePlayers[0]?.Actor?.Pawn;
+        var p1Pawn = GameState.P1?.Pawn;
         if (p1Pawn == null || ReferenceEquals(p1Pawn, pawn))
         {
             return;
         }
 
-        if (Vector3.Distance(pawn.Location, p1Pawn.Location) > 200f || pawn.Location.Z < p1Pawn.Location.Z - 500f)
+        if (
+            Vector3.Distance(pawn.Location, p1Pawn.Location) > 200f
+            || pawn.Location.Z < p1Pawn.Location.Z - 500f
+        )
         {
-            var target = p1Pawn.Location + new Vector3(0f, 0f, 50f);
-            if (pawn is RPawn rpawn)
-            {
-                rpawn.SetLocationIgnoringCollision(target);
-            }
-            else
-            {
-                pawn.SetLocation(target);
-            }
-            pawn.SetRotation(p1Pawn.Rotation);
+            GameState.Teleport(pawn, p1Pawn.Location + new Vector3(0f, 0f, 50f), p1Pawn.Rotation);
         }
 
         pawn.Velocity = default;
@@ -428,9 +447,11 @@ public class SplitScreenDeathGuard : Script
 
     private static string Describe(Pawn pawn)
     {
-        var p1Pawn = Game.GetEngine().GamePlayers[0]?.Actor?.Pawn;
+        var p1Pawn = GameState.P1?.Pawn;
         var distance = p1Pawn != null ? Vector3.Distance(pawn.Location, p1Pawn.Location) : -1f;
-        var cinematic = pawn.Controller is RPlayerController pc && (pc.bCinematicMode || pc.bForceCinematicMode);
+        var cinematic =
+            pawn.Controller is RPlayerController pc
+            && (pc.bCinematicMode || pc.bForceCinematicMode);
         return $"health={pawn.Health}, at {pawn.Location}, {distance:0} from P1, physics={pawn.Physics}, cinematic={cinematic}";
     }
 
@@ -448,3 +469,5 @@ public class SplitScreenDeathGuard : Script
         return text;
     }
 }
+
+#endif

@@ -1,10 +1,13 @@
+// AO: PARKED (not compiled). Origins builds the extra players' HUD in Origins/Hud/SplitScreenHUD.cs (Origins' HUD movie and extensions differ from City's).
+// The repo's code below is unchanged, so this file still matches etkramer/SplitScreenMod.
+#if SPLITSCREEN_CITY
 using System.Numerics;
 using BmSDK;
 using BmSDK.BmGame;
 using BmSDK.Engine;
 using BmSDK.GFxUI;
 
-namespace Etkramer.SplitScreen.Rendering;
+namespace Etkramer.SplitScreen.Interfaces;
 
 // Fixes a bug where P2 doesn't have any HUD
 [Script]
@@ -32,13 +35,11 @@ public sealed class SplitScreenHUD : Script
         }
 
         var gameViewport = Game.GetGameViewportClient();
-        var viewportSize = new Vector2();
-        gameViewport.GetViewportSize(out viewportSize);
+        gameViewport.GetViewportSize(out var viewportSize);
 
         foreach (var player in engine.GamePlayers)
         {
-            var controller = player.Actor as RPlayerController;
-            if (controller == null)
+            if (player.Actor is not RPlayerController controller)
             {
                 continue;
             }
@@ -68,6 +69,55 @@ public sealed class SplitScreenHUD : Script
         base.OnTick();
     }
 
+    /// <summary>
+    /// Hides every player's HUD behind menus, or it would stand out in color against the pause effect.
+    /// The game does this here too, but only for P1.
+    /// </summary>
+    /// <remarks>
+    /// <see cref="OnTick"/> wouldn't work, since it doesn't run while the game is paused.
+    /// </remarks>
+    [Redirect(typeof(RGFxGameViewportClient), nameof(RGFxGameViewportClient.DrawTransition))]
+    private static void DrawTransitionRedirect(RGFxGameViewportClient self, Canvas canvas)
+    {
+        self.DrawTransition(canvas);
+
+        if (!GameState.IsMultiplayer() || GameState.P1 is not { } p1)
+        {
+            return;
+        }
+
+        // bGFxHideHUD is set while the goals of a predator challenge are open
+        var isVisible = p1 is { PauseMenuMovie: null, BackScreenMovie: null, bGFxHideHUD: false };
+        foreach (var player in GameState.GetOtherPlayers())
+        {
+            player.HudMovieNew?.UpdateHudVisibility(isVisible);
+        }
+    }
+
+    /// <summary>
+    /// Shows the name of a new room to every player. The game only shows it to P1.
+    /// </summary>
+    [Redirect(typeof(RPlayerController), nameof(RPlayerController.ShowRoomName))]
+    private static void ShowRoomNameRedirect(
+        RPlayerController self,
+        FString roomName,
+        bool bForceInCinematicMode
+    )
+    {
+        self.ShowRoomName(roomName, bForceInCinematicMode);
+
+        // The calls below run this redirect again for each player, so only P1's may pass it on
+        if (self != GameState.P1)
+        {
+            return;
+        }
+
+        foreach (var player in GameState.GetOtherPlayers())
+        {
+            player.ShowRoomName(roomName, bForceInCinematicMode);
+        }
+    }
+
     // Force the cryptographic sequencer to render as a flat overlay instead of
     // onto the in-world hologram texture — sidesteps splitscreen stage-size
     // issues that broke the password cracker for P2. Solo keeps the hologram.
@@ -92,7 +142,7 @@ public sealed class SplitScreenHUD : Script
         // Run original first.
         self.Init(locPlay);
 
-        if (!s_hasEnteredGame || !(self is RGFxMovieHudExtendable))
+        if (!s_hasEnteredGame || self is not RGFxMovieHudExtendable)
         {
             return;
         }
@@ -105,8 +155,7 @@ public sealed class SplitScreenHUD : Script
 
         self.RPC = rpc;
 
-        var splitIndex = 0;
-        if (rpc.IsSplitscreenPlayer(out splitIndex))
+        if (rpc.IsSplitscreenPlayer(out var splitIndex))
         {
             self.iSplitscreenIndex = splitIndex;
             self.SetViewportSplitscreenIndex(0);
@@ -130,6 +179,49 @@ public sealed class SplitScreenHUD : Script
         return self.Init(rpc, extensionName, extensionPath);
     }
 
+    /// <summary>
+    /// Stretches the zoom's black frame to the player's view. The game draws it for a 16:9 screen,
+    /// which leaves black bars in wider or taller views.
+    /// </summary>
+    [Redirect(typeof(RHudExtensionGeneral), nameof(RHudExtensionGeneral.SetZoomMode))]
+    private static void SetZoomModeRedirect(
+        RHudExtensionGeneral self,
+        bool bEnabled,
+        float HeadAngle
+    )
+    {
+        self.SetZoomMode(bEnabled, HeadAngle);
+
+        if (self.RPC?.Player is not LocalPlayer player)
+        {
+            return;
+        }
+
+        Game.GetGameViewportClient().GetViewportSize(out var viewportSize);
+        var viewSize = player.Size * viewportSize;
+        if (viewSize.X <= 0f || viewSize.Y <= 0f)
+        {
+            return;
+        }
+
+        // The HUD's 4:3 stage is fitted inside the view, so a wide view shows more of it
+        // sideways and a tall one more of it vertically
+        const float stageAspect = 4f / 3f;
+        const float frameAspect = 16f / 9f;
+        var aspect = viewSize.X / viewSize.Y;
+        var scaleX = Math.Max(aspect, stageAspect) / frameAspect;
+        var scaleY = Math.Max(stageAspect / aspect, 1f);
+
+        // Solo too, or P1 would keep the split-screen scale after the others leave
+        var movie = self.HostMovie;
+        var frame = $"{self.LocalRootString}.HUD.Contents.ZoomGizmo";
+        movie.SetVariableNumber($"{frame}._xscale", 100f * scaleX);
+        movie.SetVariableNumber($"{frame}._yscale", 100f * scaleY);
+
+        // The clip's origin is 253.4 below the middle of the frame, so move it to keep that centred
+        movie.SetVariableNumber($"{frame}._y", 253.4f * scaleY - 1.3f);
+    }
+
     [Redirect(typeof(RPlayerController), nameof(RPlayerController.CreateBaseHud))]
     private static void CreateBaseHudRedirect(RPlayerController self)
     {
@@ -139,7 +231,7 @@ public sealed class SplitScreenHUD : Script
         if (
             !TryGetSplitHudContext(
                 self,
-                out var splitIndex,
+                out _,
                 out var multiplayerIndex,
                 out var localPlayer,
                 out var gri,
@@ -285,3 +377,5 @@ public sealed class SplitScreenHUD : Script
         };
     }
 }
+
+#endif

@@ -97,8 +97,7 @@ public sealed class SplitScreenPredator : Script
     [Redirect(typeof(RPawnPlayer), nameof(RPawnPlayer.V2PredTriggerSpotted))]
     private static void V2PredTriggerSpottedRedirect(RPawnPlayer self, RBMAIController spotter)
     {
-        var engine = Game.GetEngine();
-        if (engine != null && engine.GamePlayers.Count >= 2)
+        if (GameState.IsMultiplayer())
         {
             RetargetAttackCoordinator(self);
         }
@@ -120,7 +119,7 @@ public sealed class SplitScreenPredator : Script
             && self.CombatMove_Punch is { Target: RPawnPlayerCombat target, Villain: { } villain }
         )
         {
-            villain.SetTargetPlayer(target);
+            villain.SetTargetPawn(target); // AO: Origins has SetTargetPawn where City has SetTargetPlayer
         }
     }
 
@@ -142,8 +141,7 @@ public sealed class SplitScreenPredator : Script
         // --- Pre-processing: ensure every controller has an alert for each extra player ---
         for (var p = 1; p < engine.GamePlayers.Count; p++)
         {
-            var pawn = engine.GamePlayers[p]?.Actor?.Pawn as RPawnPlayer;
-            if (pawn == null || pawn.Health <= 0)
+            if (engine.GamePlayers[p]?.Actor?.Pawn is not RPawnPlayer pawn || pawn.Health <= 0)
             {
                 continue;
             }
@@ -174,8 +172,7 @@ public sealed class SplitScreenPredator : Script
         var gri = Game.GetGameRI();
         for (var p = 1; p < engine.GamePlayers.Count; p++)
         {
-            var pawn = engine.GamePlayers[p]?.Actor?.Pawn as RPawnPlayer;
-            if (pawn == null || pawn.Health <= 0)
+            if (engine.GamePlayers[p]?.Actor?.Pawn is not RPawnPlayer pawn || pawn.Health <= 0)
             {
                 continue;
             }

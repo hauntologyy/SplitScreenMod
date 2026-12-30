@@ -1,4 +1,7 @@
-﻿using BmSDK.BmGame;
+// AO: PARKED (not compiled). It needs the skeleton mesh from an Arkham City package (PDLCIN_B3_Anim2), which Origins does not ship.
+// The repo's code below is unchanged, so this file still matches etkramer/SplitScreenMod.
+#if SPLITSCREEN_CITY
+using BmSDK.BmGame;
 using BmSDK.Engine;
 
 namespace Etkramer.SplitScreen.Rendering;
@@ -43,3 +46,5 @@ public class SplitScreenSkeleton : Script
         }
     }
 }
+
+#endif

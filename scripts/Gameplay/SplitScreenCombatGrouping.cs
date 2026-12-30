@@ -13,11 +13,6 @@ public static class SplitScreenCombatGrouping
     private const float VisibleEntrantBonus = 10000.0f;
     private static readonly List<HashSet<RPawnPlayer>> SharedCombatPlayerGroups = [];
 
-    private static bool IsSplitScreenActive()
-    {
-        return Game.GetEngine()?.GamePlayers.Count >= 2;
-    }
-
     private static bool IsHiddenPlayer(RPawnPlayer player)
     {
         return player?.Controller is RPlayerController playerController
@@ -211,28 +206,8 @@ public static class SplitScreenCombatGrouping
         return false;
     }
 
-    private static List<RPawnPlayer> GetLocalPlayers()
-    {
-        var players = new List<RPawnPlayer>();
-        var engine = Game.GetEngine();
-        if (engine == null)
-        {
-            return players;
-        }
-
-        for (var i = 0; i < engine.GamePlayers.Count; i++)
-        {
-            var player = engine.GamePlayers[i]?.Actor?.Pawn as RPawnPlayer;
-            if (!IsActiveLocalPlayer(player))
-            {
-                continue;
-            }
-
-            players.Add(player);
-        }
-
-        return players;
-    }
+    private static List<RPawnPlayer> GetLocalPlayers() =>
+        [.. GameState.GetLivingPlayers().Where(player => !IsHiddenPlayer(player))];
 
     private static List<RPawnVillain> GetCombatantsForManager(RBMCombatManager manager)
     {
@@ -399,9 +374,8 @@ public static class SplitScreenCombatGrouping
 
     private static bool IsPlayerStillInGroup(RPawnPlayer player, List<RPawnVillain> group)
     {
-        return HasAssignedVillains(player, group) && player?.CurrentPylon == null
-            ? true
-            : IsPlayerLinkedToGroup(player, group);
+        return (HasAssignedVillains(player, group) && player?.CurrentPylon == null)
+            || IsPlayerLinkedToGroup(player, group);
     }
 
     private static List<RPawnPlayer> GetActivePlayers(
@@ -639,10 +613,8 @@ public static class SplitScreenCombatGrouping
 
         orderedGroup.Sort(
             (left, right) =>
-            {
-                return ScoreAssignment(right, (RPawnPlayer)right.GetTargetPlayer())
-                    .CompareTo(ScoreAssignment(left, (RPawnPlayer)left.GetTargetPlayer()));
-            }
+                ScoreAssignment(right, (RPawnPlayer)right.GetTargetPlayer())
+                    .CompareTo(ScoreAssignment(left, (RPawnPlayer)left.GetTargetPlayer()))
         );
 
         for (var i = 0; i < orderedGroup.Count; i++)
@@ -661,8 +633,12 @@ public static class SplitScreenCombatGrouping
         for (var i = 0; i < pending.Count; i++)
         {
             var villain = pending[i];
-            var assignedPlayer =
-                ChooseAssignedPlayer(villain, activePlayers, remainingQuota, restrictToQuota: true)
+            var assignedPlayer = ChooseAssignedPlayer(
+                villain,
+                activePlayers,
+                remainingQuota,
+                restrictToQuota: true
+            )
                 ?? ChooseAssignedPlayer(
                     villain,
                     activePlayers,
@@ -681,7 +657,7 @@ public static class SplitScreenCombatGrouping
 
             if (villain.GetTargetPlayer() != assignedPlayer)
             {
-                villain.SetTargetPlayer(assignedPlayer);
+                villain.SetTargetPawn(assignedPlayer); // AO: Origins has SetTargetPawn where City has SetTargetPlayer
             }
         }
     }
@@ -715,9 +691,10 @@ public static class SplitScreenCombatGrouping
         RPawnPlayer entrant
     )
     {
-        return entrant == null ? false
-            : GroupContainsVillain(group, sourceVillain) ? true
-            : IsPlayerLinkedToGroup(entrant, group);
+        return entrant != null
+            && (
+                GroupContainsVillain(group, sourceVillain) || IsPlayerLinkedToGroup(entrant, group)
+            );
     }
 
     private static void RebalanceCombatGroup(
@@ -779,7 +756,7 @@ public static class SplitScreenCombatGrouping
 
     public static void RebalanceActiveCombatAssignments()
     {
-        if (!IsSplitScreenActive())
+        if (!GameState.IsMultiplayer())
         {
             return;
         }
@@ -793,7 +770,7 @@ public static class SplitScreenCombatGrouping
 
     public static void RebalanceCombatAssignmentsFor(RPawnVillain villain)
     {
-        if (!IsSplitScreenActive() || villain?.CombatManager == null)
+        if (!GameState.IsMultiplayer() || villain?.CombatManager == null)
         {
             return;
         }

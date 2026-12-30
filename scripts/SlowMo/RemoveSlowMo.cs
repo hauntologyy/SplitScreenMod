@@ -1,4 +1,7 @@
-﻿using BmSDK.BmGame;
+// AO: PARKED (not compiled). Removing every slow-down makes Origins' boss showdowns unwinnable; Origins/Core/RemoveSlowMo.cs keeps the ones those need.
+// The repo's code below is unchanged, so this file still matches etkramer/SplitScreenMod.
+#if SPLITSCREEN_CITY
+using BmSDK.BmGame;
 
 namespace Etkramer.SplitScreen.SlowMo;
 
@@ -31,3 +34,5 @@ public sealed class RemoveSlowMoComponent : ScriptComponent<RGameInfo>
         }
     }
 }
+
+#endif

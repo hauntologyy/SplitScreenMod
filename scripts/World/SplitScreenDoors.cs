@@ -1,6 +1,5 @@
 using BmSDK;
 using BmSDK.BmGame;
-using BmSDK.Engine;
 
 namespace Etkramer.SplitScreen.World;
 
@@ -14,10 +13,13 @@ namespace Etkramer.SplitScreen.World;
 [Script]
 public class SplitScreenDoors : Script
 {
-    private static readonly Dictionary<
-        RLevelTransitionDoorBase,
-        RPlayerController
-    > InteractingByDoor = [];
+    /// <summary>
+    /// Who opened each door that is still opening or waiting for the level behind it to load.
+    /// </summary>
+    private static readonly Dictionary<RLevelTransitionDoorBase, RPlayerController> s_openers = [];
+
+    // Doors kept from the last world are freed with it
+    public override void OnEnterGame() => s_openers.Clear();
 
     [Redirect(
         typeof(RLevelTransitionDoorBase),
@@ -26,88 +28,75 @@ public class SplitScreenDoors : Script
     )]
     private static void InteractRedirect(RLevelTransitionDoorBase self, RPlayerController PC)
     {
-        var engine = Game.GetEngine();
-        if (self is BmSDK.BmScript.RLevelTransitionDoor && engine.GamePlayers[0]?.Actor is RPlayerController { Pawn: not null } p1)
+        if (self is BmSDK.BmScript.RLevelTransitionDoor && GameState.P1 is { Pawn: not null } p1)
         {
             PC = p1;
         }
 
-        InteractingByDoor[self] = PC;
+        GameState.RunAsP1(GameState.GetPlayerIndex(PC), () => self.Interact(PC));
 
-        var pcIndex = FindPlayerIndex(engine, PC);
-        var saved = engine.GamePlayers[0];
-        if (pcIndex > 0)
+        if (self.IsInState("WaitingForLoad") || self.IsInState("Entering"))
         {
-            engine.GamePlayers[0] = engine.GamePlayers[pcIndex];
-            engine.GamePlayers[pcIndex] = saved;
-        }
-
-        try
-        {
-            self.Interact(PC);
-        }
-        finally
-        {
-            if (pcIndex > 0)
-            {
-                engine.GamePlayers[pcIndex] = engine.GamePlayers[0];
-                engine.GamePlayers[0] = saved;
-            }
-
-            InteractingByDoor.Remove(self);
+            s_openers[self] = PC;
         }
     }
 
-    [Redirect(
-        typeof(RLevelTransitionDoorBase),
-        nameof(RLevelTransitionDoorBase.TriggerPlayerAnim),
-        AllowSubtypes = true
-    )]
-    private static void TriggerPlayerAnimRedirect(
-        RLevelTransitionDoorBase self,
-        RSpecialMoveConfig SpecialMove,
-        RPawnPlayer.EnvironmentAnimationDirection AnimDir,
-        SkeletalMeshComponent SyncSkelMeshComp,
-        FName SyncSkelMeshAnim
+    // AO: the repo redirects BeginState and EndState of the door's "Entering" state (State = "Entering"). Origins'
+    // BmSDK has no state redirects, so the door's state is watched from OnTick instead: once a door that was opened has
+    // left "WaitingForLoad" and "Entering", the repo's EndState clean-up runs. The BeginState half (playing the open
+    // animation on the opener when the level behind the door loaded late) is not ported; Interact already runs as the
+    // opener.
+    public override void OnTick()
+    {
+        base.OnTick();
+        if (s_openers.Count == 0)
+        {
+            return;
+        }
+
+        foreach (var door in s_openers.Keys.ToList())
+        {
+            if (door.IsValid && (door.IsInState("WaitingForLoad") || door.IsInState("Entering")))
+            {
+                continue;
+            }
+
+            s_openers.Remove(door);
+
+            // Clears the flags that opening a door sets on the player. The game clears them on P1 only,
+            // and while bOpeningDoor is set, no enemy can attack the player.
+            foreach (var player in GameState.GetOtherPlayers().Where(player => player.bOpeningDoor))
+            {
+                player.bOpeningDoor = false;
+                player.SetInvisibleToHelicopters(false);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Brings everyone else along once a player has gone through a door or another transition,
+    /// because the game unloads the room they came from.
+    /// </summary>
+    /// <remarks>
+    /// The game always saves as P1 here, no matter who opened the door.
+    /// </remarks>
+    [Redirect(typeof(RLevelTransition), nameof(RLevelTransition.SaveGame))]
+    private static void SaveGameRedirect(
+        RLevelTransition self,
+        RPlayerController PC,
+        float distInFront,
+        bool inFront,
+        RPlayerStartInLevel saveHere
     )
     {
-        if (!InteractingByDoor.TryGetValue(self, out var pc) || pc == null)
-        {
-            self.TriggerPlayerAnim(SpecialMove, AnimDir, SyncSkelMeshComp, SyncSkelMeshAnim);
-            return;
-        }
+        self.SaveGame(PC, distInFront, inFront, saveHere);
 
-        var engine = Game.GetEngine();
-        var pcIndex = FindPlayerIndex(engine, pc);
-        if (pcIndex <= 0)
+        var opener = self is RLevelTransitionDoorBase door
+            ? s_openers.GetValueOrDefault(door, PC)
+            : PC;
+        if (opener?.CombatPawn is { } openerPawn)
         {
-            self.TriggerPlayerAnim(SpecialMove, AnimDir, SyncSkelMeshComp, SyncSkelMeshAnim);
-            return;
+            GameState.TeleportOthers(opener, openerPawn.Location, openerPawn.Rotation);
         }
-
-        var saved = engine.GamePlayers[0];
-        engine.GamePlayers[0] = engine.GamePlayers[pcIndex];
-        engine.GamePlayers[pcIndex] = saved;
-        try
-        {
-            self.TriggerPlayerAnim(SpecialMove, AnimDir, SyncSkelMeshComp, SyncSkelMeshAnim);
-        }
-        finally
-        {
-            engine.GamePlayers[pcIndex] = engine.GamePlayers[0];
-            engine.GamePlayers[0] = saved;
-        }
-    }
-
-    private static int FindPlayerIndex(GameEngine engine, RPlayerController pc)
-    {
-        for (var i = 0; i < engine.GamePlayers.Count; i++)
-        {
-            if (ReferenceEquals(engine.GamePlayers[i]?.Actor, pc))
-            {
-                return i;
-            }
-        }
-        return -1;
     }
 }
